@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CommerceCollector — Local-First E-Commerce Sourcing, Asset Hub &amp; AI Creative Desktop Workspace (Windows x64)</title>
+  <title>CommerceCollector — Local-First E-Commerce Sourcing, Asset Hub &amp; AI Creative Workspace (Windows x64)</title>
   <meta name="description" content="CommerceCollector is a local-first Windows desktop workspace for e-commerce product sourcing (1688, Taobao, Shopify, PDF/Office supplier catalogs), 50K+ media asset management, FFmpeg video batch processing, AI 2x/4x upscaling, CapCut/Premiere FCPXML export, Eagle/Notion packs, and AI product analytics." />
   <meta name="keywords" content="CommerceCollector, e-commerce sourcing software, local-first digital asset manager, supplier PDF catalog image extractor, 1688 product collector, Shopify asset manager, CapCut FCPXML generator, Eagle alternative Windows, AI product scoring, batch image normalizer, Real-ESRGAN upscaler, offline HTML gallery" />
   <link rel="canonical" href="https://kmm331752-ai.github.io/CommerceCollector/" />
@@ -32,15 +32,19 @@
         "applicationSubCategory": "E-Commerce Sourcing & Digital Asset Management",
         "operatingSystem": "Windows 10, Windows 11 (64-bit x64)",
         "softwareVersion": "0.5.6-preview.20261228.2",
+        "fileSize": "571MB",
         "url": "https://kmm331752-ai.github.io/CommerceCollector/",
-        "downloadUrl": "https://github.com/kmm331752-ai/CommerceCollector/releases/latest",
+        "downloadUrl": "https://github.com/kmm331752-ai/CommerceCollector/releases/download/v0.5.6-preview.20261228.2/CommerceCollector-Setup-0.5.6-preview-x64.exe",
         "releaseNotes": "https://github.com/kmm331752-ai/CommerceCollector/blob/main/CHANGELOG.md",
         "screenshot": [
           "https://kmm331752-ai.github.io/CommerceCollector/images/01-overview.webp",
+          "https://kmm331752-ai.github.io/CommerceCollector/images/02-url-collection.webp",
           "https://kmm331752-ai.github.io/CommerceCollector/images/04-product-library-grid.webp",
           "https://kmm331752-ai.github.io/CommerceCollector/images/05-catalog-import-preview.webp",
+          "https://kmm331752-ai.github.io/CommerceCollector/images/07-asset-library-grid.webp",
           "https://kmm331752-ai.github.io/CommerceCollector/images/08-workflow-process.webp",
-          "https://kmm331752-ai.github.io/CommerceCollector/images/09-workflow-export.webp"
+          "https://kmm331752-ai.github.io/CommerceCollector/images/09-workflow-export.webp",
+          "https://kmm331752-ai.github.io/CommerceCollector/images/12-dark-mode.webp"
         ],
         "featureList": [
           "Multi-platform product & media collection (1688, Taobao, Tmall, Pinduoduo, Shopify, Schema.org storefronts, Bilibili, Xiaohongshu)",
@@ -107,234 +111,1977 @@
 
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #263449;
-      --text: #f1f5f9;
+      --bg: #050811;
+      --bg-elevated: rgba(15, 23, 42, 0.72);
+      --surface: rgba(17, 25, 45, 0.78);
+      --surface-solid: #0f172a;
+      --surface-hover: rgba(30, 41, 69, 0.85);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
       --muted: #94a3b8;
-      --brand: #3b82f6;
-      --brand-2: #22c55e;
-      --accent: #a78bfa;
+      --primary: #3b82f6;
+      --primary-glow: rgba(59, 130, 246, 0.35);
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-glow: rgba(16, 185, 129, 0.34);
+      --violet: #8b5cf6;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 18px 50px rgba(2, 6, 23, 0.45);
+      --shadow-window: 0 32px 90px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei", sans-serif;
-      background: radial-gradient(circle at top right, #1e293b 0%, var(--bg) 52%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.62;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: #60a5fa; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-    header {
-      padding: 20px 0;
+
+    /* Ambient background mesh + subtle grid */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 75% 50% at 15% -10%, rgba(59, 130, 246, 0.22), transparent 62%),
+        radial-gradient(ellipse 65% 45% at 85% 4%, rgba(16, 185, 129, 0.16), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 50% 48%, rgba(139, 92, 246, 0.10), transparent 65%),
+        var(--bg);
+    }
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 35%, transparent 100%);
+    }
+
+    a { color: #60a5fa; text-decoration: none; transition: color 0.18s ease; }
+    a:hover { color: #93c5fd; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 8, 17, 0.76);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand:hover { color: #fff; }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.35);
+      flex-shrink: 0;
+    }
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-menu a { color: var(--text-secondary); }
+    .nav-menu a:hover { color: #fff; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Language Switcher */
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .lang-btn:hover { color: #fff; }
+    .lang-btn.active {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.32), rgba(16, 185, 129, 0.28));
+      color: #fff;
+      box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.35);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(0); }
+    .btn-sm { padding: 8px 15px; font-size: 13.5px; border-radius: 10px; }
+    .btn-download {
+      background: linear-gradient(135deg, #10b981 0%, #059669 55%, #047857 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 28px var(--emerald-glow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .btn-download:hover {
+      color: #fff;
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #34d399 0%, #10b981 60%, #059669 100%);
+      box-shadow: 0 16px 36px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .btn-glass {
+      background: rgba(30, 41, 59, 0.65);
+      color: var(--text);
+      border-color: var(--border-strong);
+      backdrop-filter: blur(10px);
+    }
+    .btn-glass:hover {
+      color: #fff;
+      transform: translateY(-2px);
+      border-color: rgba(96, 165, 250, 0.65);
+      background: rgba(30, 41, 59, 0.92);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 68px 0 42px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.28);
+      color: #bfdbfe;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+    .hero h1 {
+      font-size: clamp(34px, 5.4vw, 58px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 0 auto 18px;
+      max-width: 920px;
+      background: linear-gradient(180deg, #ffffff 15%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      max-width: 760px;
+      margin: 0 auto 30px;
+      font-size: clamp(16px, 1.8vw, 18.5px);
+      color: var(--text-secondary);
+      line-height: 1.68;
+    }
+    .hero-ctas {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .hero-meta {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 42px;
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .meta-sep { opacity: 0.35; }
+
+    /* Hero Desktop Window Frame */
+    .hero-showcase {
+      position: relative;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .hero-glow {
+      position: absolute;
+      inset: -18px 4% -24px;
+      background: radial-gradient(ellipse at 50% 45%, rgba(59, 130, 246, 0.28), rgba(16, 185, 129, 0.14) 48%, transparent 72%);
+      filter: blur(36px);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .window-frame {
+      background: #0b1222;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      overflow: hidden;
+      box-shadow: var(--shadow-window);
+    }
+    .window-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.95));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-wrap: wrap;
+    }
+    .window-dots { display: flex; gap: 7px; align-items: center; }
+    .window-dots i {
+      width: 11px; height: 11px; border-radius: 50%; display: block;
+    }
+    .dot-r { background: #fb7185; }
+    .dot-y { background: #fbbf24; }
+    .dot-g { background: #34d399; }
+    .window-title {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+    .theme-toggle-pill {
+      display: inline-flex;
+      background: rgba(5, 8, 17, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .theme-opt {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .theme-opt.active {
+      background: #2563eb;
+      color: #fff;
+    }
+    .window-screen {
+      position: relative;
+      cursor: zoom-in;
+      background: #090d16;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+    .window-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.28s ease, transform 0.4s ease;
+    }
+    .window-screen:hover img { transform: scale(1.012); }
+    .zoom-hint {
+      position: absolute;
+      inset-inline-end: 16px;
+      bottom: 16px;
+      background: rgba(5, 8, 17, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(10px);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      pointer-events: none;
+    }
+
+    /* Metrics Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin: 44px 0 80px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .stat-card:hover {
+      border-color: rgba(96, 165, 250, 0.42);
+      transform: translateY(-2px);
+    }
+    .stat-value {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(135deg, #ffffff 20%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 4px;
+    }
+    .stat-label { font-size: 13.5px; color: var(--muted); }
+
+    /* Section Headers */
+    .section { padding: 24px 0 76px; }
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+    .section-kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      margin-bottom: 10px;
+    }
+    .section-head h2 {
+      font-size: clamp(26px, 3.6vw, 40px);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      margin: 0 0 12px;
+      color: #fff;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    /* Interactive Workflow Spotlight */
+    .spotlight-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .spot-tab {
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text-secondary);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .spot-tab:hover { border-color: var(--border-strong); color: #fff; }
+    .spot-tab.active {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.26), rgba(16, 185, 129, 0.22));
+      border-color: rgba(96, 165, 250, 0.55);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(59, 130, 246, 0.2);
+    }
+    .spotlight-panel {
+      display: grid;
+      grid-template-columns: 1.38fr 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+    }
+    .spotlight-media {
+      position: relative;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: zoom-in;
+      background: #090d16;
+    }
+    .spotlight-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .spotlight-media:hover img { transform: scale(1.02); }
+    .spotlight-info h3 {
+      margin: 0 0 12px;
+      font-size: 24px;
+      line-height: 1.26;
+      color: #fff;
+    }
+    .spotlight-info p {
+      margin: 0 0 18px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+    .spotlight-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      display: grid;
+      gap: 10px;
+    }
+    .spotlight-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+    .check-badge {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.18);
+      color: var(--emerald-bright);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Filterable 12-Screenshot Gallery */
+    .filter-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+    .filter-pill:hover { color: #fff; border-color: var(--border-strong); }
+    .filter-pill.active {
+      background: #fff;
+      color: #0f172a;
+      border-color: #fff;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+    .shot-card.hidden { display: none; }
+    .shot-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(96, 165, 250, 0.45);
+      box-shadow: 0 22px 48px rgba(2, 6, 23, 0.55);
+    }
+    .shot-thumb {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #0a0f1d;
+      border-bottom: 1px solid var(--border);
+    }
+    .shot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .shot-card:hover .shot-thumb img { transform: scale(1.035); }
+    .shot-tag {
+      position: absolute;
+      top: 10px;
+      inset-inline-start: 10px;
+      background: rgba(5, 8, 17, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .shot-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .shot-body h3 {
+      margin: 0;
+      font-size: 16px;
+      color: #fff;
+      line-height: 1.35;
+    }
+    .shot-body p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Dedicated Download Card */
+    .download-box {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(15, 23, 42, 0.92) 42%, rgba(59, 130, 246, 0.16) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      border-radius: 24px;
+      padding: 40px 36px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 32px;
+      align-items: center;
+      box-shadow: 0 28px 70px rgba(2, 6, 23, 0.55);
+      margin-bottom: 72px;
+    }
+    .download-box h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.2;
+      color: #fff;
+    }
+    .download-box p {
+      margin: 0 0 22px;
+      color: var(--text-secondary);
+      font-size: 15.5px;
+    }
+    .download-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .spec-panel {
+      background: rgba(5, 8, 17, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: grid;
+      gap: 12px;
+    }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      padding-bottom: 10px;
+    }
+    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-k { color: var(--muted); }
+    .spec-v { color: #fff; font-weight: 600; text-align: end; }
+    .sha-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 4px;
+    }
+    .sha-box code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: #93c5fd;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .copy-btn {
+      border: 1px solid var(--border-strong);
+      background: rgba(30, 41, 59, 0.85);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+    .copy-btn:hover { border-color: var(--emerald-bright); color: var(--emerald-bright); }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      transition: border-color 0.2s ease;
+    }
+    details.faq-item[open] { border-color: rgba(96, 165, 250, 0.42); }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 16px;
+      color: #fff;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 400;
+      color: #60a5fa;
+      transition: transform 0.2s ease;
+    }
+    details.faq-item[open] summary::after { transform: rotate(45deg); }
+    details.faq-item p {
+      margin: 12px 0 0;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      line-height: 1.68;
+    }
+
+    /* Contact Card */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 56px;
+    }
+    .contact-info { max-width: 660px; }
+    .contact-info h2 { margin: 0 0 10px; font-size: 26px; color: #fff; }
+    .contact-info p { margin: 0 0 14px; color: var(--text-secondary); font-size: 15px; }
+    .contact-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .qr-wrap {
+      text-align: center;
+      background: rgba(5, 8, 17, 0.55);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: 16px;
+    }
+    .qr-wrap img {
+      width: 154px;
+      height: 154px;
+      border-radius: 10px;
+      background: #fff;
+      padding: 6px;
+      display: block;
+    }
+    .qr-caption {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      max-width: 154px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .footer-inner {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
-    .brand { font-weight: 800; font-size: 20px; color: #fff; letter-spacing: -0.02em; }
-    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
-    .hero { text-align: center; padding: 56px 0 36px; }
-    .pill {
-      display: inline-block; padding: 4px 12px; border-radius: 999px;
-      background: rgba(59, 130, 246, 0.16); color: #93c5fd; font-size: 13px; font-weight: 600;
-      margin-bottom: 16px;
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 6, 14, 0.92);
+      backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
     }
-    h1 { font-size: clamp(32px, 5vw, 50px); margin: 0 0 14px; line-height: 1.15; letter-spacing: -0.02em; }
-    .subtitle { max-width: 760px; margin: 0 auto 28px; color: var(--muted); font-size: 17px; }
-    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px;
-      border-radius: 10px; font-weight: 700; font-size: 15px; border: 1px solid transparent;
+    .lightbox.open { display: flex; }
+    .lb-dialog {
+      position: relative;
+      max-width: 1220px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
     }
-    .btn-primary { background: var(--brand-2); color: #052e16; }
-    .btn-primary:hover { background: #4ade80; text-decoration: none; }
-    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
-    .btn-secondary:hover { border-color: #60a5fa; text-decoration: none; }
-    .hero-shot {
-      width: 100%; border-radius: 14px; border: 1px solid var(--border);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    .lb-img-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px; margin: 36px 0 56px;
+    .lb-img-wrap img {
+      max-width: 100%;
+      max-height: 78vh;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
     }
-    .stat {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 18px; text-align: center;
+    .lb-caption {
+      text-align: center;
+      max-width: 780px;
     }
-    .stat strong { display: block; font-size: 26px; color: #fff; }
-    .stat span { font-size: 13px; color: var(--muted); }
-    h2 { font-size: 28px; margin: 48px 0 20px; text-align: center; }
-    .gallery {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;
+    .lb-caption h4 { margin: 0 0 4px; color: #fff; font-size: 17px; }
+    .lb-caption p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+    .lb-btn {
+      position: fixed;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 20px;
+      transition: background 0.18s ease;
     }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; display: flex; flex-direction: column;
+    .lb-btn:hover { background: #2563eb; }
+    .lb-close { top: 20px; inset-inline-end: 24px; }
+    .lb-prev { top: 50%; inset-inline-start: 20px; transform: translateY(-50%); }
+    .lb-next { top: 50%; inset-inline-end: 20px; transform: translateY(-50%); }
+    .lb-counter {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 999px;
     }
-    .card img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
-    .card-body { padding: 16px 18px; }
-    .card-body h3 { margin: 0 0 6px; font-size: 17px; color: #fff; }
-    .card-body p { margin: 0; font-size: 14px; color: var(--muted); }
-    .faq { max-width: 820px; margin: 0 auto 56px; display: grid; gap: 12px; }
-    details {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      padding: 14px 18px;
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .spotlight-panel { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .download-box { grid-template-columns: 1fr; padding: 28px 24px; }
     }
-    summary { cursor: pointer; font-weight: 700; color: #fff; }
-    details p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
-    .contact {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
-      padding: 28px; display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 24px; margin-bottom: 56px;
-    }
-    .qr { width: 150px; border-radius: 10px; background: #fff; padding: 6px; }
-    footer {
-      border-top: 1px solid var(--border); padding: 24px 0 40px;
-      text-align: center; color: var(--muted); font-size: 13px;
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .nav-menu { display: none; }
+      .hero { padding: 44px 0 28px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .lb-prev { inset-inline-start: 8px; }
+      .lb-next { inset-inline-end: 8px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">CommerceCollector</div>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#features">Visual Tour</a>
-        <a href="#faq">FAQ</a>
-        <a href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/CHANGELOG.md">Changelog</a>
+  <div class="bg-mesh"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <path d="M14 17.5h7M17.5 14v7"></path>
+          </svg>
+        </span>
+        <span>CommerceCollector</span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Main navigation">
+        <a href="#spotlight" data-i18n="nav_workflow">Workflow</a>
+        <a href="#gallery" data-i18n="nav_screens">Screenshots</a>
+        <a href="#download" data-i18n="nav_download">Download</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button class="lang-btn active" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="zh">中文</button>
+          <button class="lang-btn" type="button" data-lang="ru">RU</button>
+          <button class="lang-btn" type="button" data-lang="ar">AR</button>
+          <button class="lang-btn" type="button" data-lang="it">IT</button>
+        </div>
+        <a class="btn btn-download btn-sm" href="https://github.com/kmm331752-ai/CommerceCollector/releases/download/v0.5.6-preview.20261228.2/CommerceCollector-Setup-0.5.6-preview-x64.exe" data-i18n="nav_cta">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Download</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        <span data-i18n="hero_badge">v0.5.6 Preview · Windows 10 / 11 x64 · 100% Local-First</span>
+      </div>
+      <h1 data-i18n="hero_title">E-Commerce Sourcing, Asset Hub &amp; AI Creative Studio — 100% Local.</h1>
+      <p class="hero-sub" data-i18n="hero_sub">
+        Collect products &amp; media from 1688, Taobao, Shopify &amp; social feeds, extract lossless original images from supplier PDF/PPTX catalogs, manage 50,000+ local assets at millisecond speed, batch-process video &amp; AI 2×/4× upscales, and export directly to CapCut/Premiere FCPXML, Eagle &amp; offline HTML galleries.
+      </p>
+
+      <div class="hero-ctas">
+        <a class="btn btn-download" href="https://github.com/kmm331752-ai/CommerceCollector/releases/download/v0.5.6-preview.20261228.2/CommerceCollector-Setup-0.5.6-preview-x64.exe">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span data-i18n="cta_primary">Download for Windows (x64)</span>
+        </a>
+        <a class="btn btn-glass" href="https://github.com/kmm331752-ai/CommerceCollector/releases/latest">
+          <span data-i18n="cta_releases">Release Notes &amp; Versions</span>
+        </a>
+        <a class="btn btn-glass" href="https://github.com/kmm331752-ai/CommerceCollector">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <div class="hero-meta">
+        <span data-i18n="meta_file">Installer: CommerceCollector-Setup-0.5.6-preview-x64.exe (571 MB)</span>
+        <span class="meta-sep">•</span>
+        <span data-i18n="meta_os">Windows 10 / 11 64-bit</span>
+        <span class="meta-sep">•</span>
+        <span data-i18n="meta_privacy">No Cloud Lock-In · Zero Telemetry</span>
+      </div>
+
+      <!-- Interactive Hero Desktop Frame -->
+      <div class="hero-showcase">
+        <div class="hero-glow"></div>
+        <div class="window-frame">
+          <div class="window-topbar">
+            <div class="window-dots" aria-hidden="true">
+              <i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i>
+            </div>
+            <div class="window-title" data-i18n="window_title">CommerceCollector Desktop — Real Windows App Screenshot</div>
+            <div class="theme-toggle-pill" role="group" aria-label="Preview light or dark mode">
+              <button class="theme-opt active" type="button" id="heroLightBtn" data-i18n="theme_light">Light UI</button>
+              <button class="theme-opt" type="button" id="heroDarkBtn" data-i18n="theme_dark">Dark UI</button>
+            </div>
+          </div>
+          <div class="window-screen" id="heroScreen" title="Click to view full resolution">
+            <img id="heroImg" src="./images/01-overview.webp" alt="CommerceCollector Windows desktop workspace real screenshot" />
+            <span class="zoom-hint" data-i18n="zoom_hint">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
+              <span>Click to Zoom</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Benchmarks -->
+    <section class="stats-grid" aria-label="Benchmarked metrics">
+      <div class="stat-card">
+        <div class="stat-value">11–12 ms</div>
+        <div class="stat-label" data-i18n="stat_1">SQLite pagination on 50,000+ local assets</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">~160 ms</div>
+        <div class="stat-label" data-i18n="stat_2">HTTP 206 streaming seek on 17-min video</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" data-i18n="stat_3_val">9 CLI Tools</div>
+        <div class="stat-label" data-i18n="stat_3">FFmpeg, yt-dlp, gallery-dl, Real-ESRGAN</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" data-i18n="stat_4_val">100% Local</div>
+        <div class="stat-label" data-i18n="stat_4">Online hot backup &amp; Windows DPAPI vault</div>
+      </div>
+    </section>
+
+    <!-- Interactive Workflow Spotlight -->
+    <section id="spotlight" class="section">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="spot_kicker">END-TO-END WORKFLOW</span>
+        <h2 data-i18n="spot_title">Built for Real E-Commerce &amp; Creative Teams</h2>
+        <p data-i18n="spot_sub">Switch tabs below to inspect real application screens across collection, supplier catalogs, asset management, and one-click delivery.</p>
+      </div>
+
+      <div class="spotlight-tabs" role="tablist">
+        <button class="spot-tab active" type="button" data-spot="0" data-i18n="spot_t0">01 · Collect &amp; Clip</button>
+        <button class="spot-tab" type="button" data-spot="1" data-i18n="spot_t1">02 · Supplier Catalogs</button>
+        <button class="spot-tab" type="button" data-spot="2" data-i18n="spot_t2">03 · 50K+ Asset Hub</button>
+        <button class="spot-tab" type="button" data-spot="3" data-i18n="spot_t3">04 · Batch &amp; Export</button>
+      </div>
+
+      <div class="spotlight-panel">
+        <div class="spotlight-media" id="spotMedia">
+          <img id="spotImg" src="./images/02-url-collection.webp" alt="Workflow real screenshot" />
+        </div>
+        <div class="spotlight-info">
+          <h3 id="spotHeading">Multi-Platform URL Collection &amp; Smart Routing</h3>
+          <p id="spotDesc">Drop links from 1688, Taobao, Tmall, Pinduoduo, Shopify, Schema.org storefronts, Bilibili, or Xiaohongshu—CommerceCollector auto-routes each URL, applies polite host throttling, and saves original media cleanly.</p>
+          <ul class="spotlight-bullets" id="spotBullets"></ul>
+          <button class="btn btn-glass btn-sm" type="button" id="spotZoomBtn" data-i18n="btn_inspect">Inspect Full Screenshot</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full 12 Real Screenshots Gallery -->
+    <section id="gallery" class="section">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="gal_kicker">REAL APPLICATION SCREENSHOTS</span>
+        <h2 data-i18n="gal_title">Every Module Captured Live on Windows</h2>
+        <p data-i18n="gal_sub">No mockups or synthetic renders—click any of the 12 real screenshots below to inspect full 1440×900 detail in the lightbox.</p>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filter screenshots">
+        <button class="filter-pill active" type="button" data-filter="all" data-i18n="f_all">All (12)</button>
+        <button class="filter-pill" type="button" data-filter="collect" data-i18n="f_collect">Collection &amp; Import</button>
+        <button class="filter-pill" type="button" data-filter="products" data-i18n="f_products">Products &amp; CRM</button>
+        <button class="filter-pill" type="button" data-filter="assets" data-i18n="f_assets">Assets &amp; Workflow</button>
+        <button class="filter-pill" type="button" data-filter="system" data-i18n="f_system">AI, Settings &amp; Dark UI</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <!-- Dedicated Download Section -->
+    <section id="download" class="download-box">
+      <div>
+        <span class="section-kicker" data-i18n="dl_kicker">LATEST PREVIEW RELEASE</span>
+        <h2 data-i18n="dl_title">Ready to Organize Your Sourcing &amp; Media Library Locally?</h2>
+        <p data-i18n="dl_sub">One Windows NSIS installer bundles the desktop UI and local engine. Upgrades preserve your existing database and archived files cleanly.</p>
+        <div class="download-actions">
+          <a class="btn btn-download" href="https://github.com/kmm331752-ai/CommerceCollector/releases/download/v0.5.6-preview.20261228.2/CommerceCollector-Setup-0.5.6-preview-x64.exe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span data-i18n="dl_btn_main">Download Setup (.exe)</span>
+          </a>
+          <a class="btn btn-glass" href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/CHANGELOG.md" data-i18n="dl_btn_changelog">What's New in v0.5.6</a>
+        </div>
+      </div>
+
+      <div class="spec-panel">
+        <div class="spec-row">
+          <span class="spec-k" data-i18n="spec_ver_k">Version</span>
+          <span class="spec-v">v0.5.6-preview.20261228.2</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k" data-i18n="spec_os_k">Platform</span>
+          <span class="spec-v">Windows 10 / 11 (x64)</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-k" data-i18n="spec_size_k">Installer Size</span>
+          <span class="spec-v">571 MB (598,656,227 B)</span>
+        </div>
+        <div>
+          <div class="spec-k" style="font-size:12.5px;margin-bottom:4px;">SHA-256</div>
+          <div class="sha-box">
+            <code id="shaCode">CE81B0A499AACF1D4D8A29F16742A81CC36256534E732754C7B55411BF7EB8CA</code>
+            <button class="copy-btn" type="button" id="copyShaBtn" data-i18n="copy_btn">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section" style="padding-top:0;">
+      <div class="section-head">
+        <span class="section-kicker" data-i18n="faq_kicker">FREQUENTLY ASKED QUESTIONS</span>
+        <h2 data-i18n="faq_title">Everything You Want to Know</h2>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-card">
+      <div class="contact-info">
+        <h2 data-i18n="contact_title">Feedback, Feature Ideas &amp; Developer Contact</h2>
+        <p data-i18n="contact_sub">Have suggestions, workflow requests, or issue reports? Email the developer directly, start a GitHub Discussion, or add WeChat below.</p>
+        <div class="contact-links">
+          <a class="btn btn-glass btn-sm" href="mailto:l3254366784@outlook.com">Email: l3254366784@outlook.com</a>
+          <a class="btn btn-glass btn-sm" href="https://github.com/kmm331752-ai/CommerceCollector/discussions">GitHub Discussions</a>
+          <a class="btn btn-glass btn-sm" href="https://github.com/kmm331752-ai/CommerceCollector/issues">GitHub Issues</a>
+        </div>
+      </div>
+      <div class="qr-wrap">
+        <img src="./images/wechat-qr.png" alt="Developer WeChat QR Code" />
+        <div class="qr-caption" data-i18n="qr_note">Scan WeChat QR (note "CommerceCollector")</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>CommerceCollector · <span data-i18n="footer_tag">Local-First E-Commerce Sourcing &amp; Asset Workspace</span></div>
+      <div class="footer-links">
+        <a href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/README.md">English</a>
         <a href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/README.zh-CN.md">简体中文</a>
         <a href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/README.ru.md">Русский</a>
         <a href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/README.ar.md">العربية</a>
         <a href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/README.it.md">Italiano</a>
-        <a href="https://github.com/kmm331752-ai/CommerceCollector">GitHub</a>
-      </nav>
-    </header>
-
-    <section class="hero">
-      <span class="pill">Windows 10 / 11 x64 · Local-First Desktop Workspace · v0.5.6 Preview</span>
-      <h1>E-Commerce Sourcing, Asset Hub &amp; AI Creative Workflows — 100% Local.</h1>
-      <p class="subtitle">
-        Collect products and media across 1688, Taobao, Shopify &amp; social platforms, extract lossless original images from supplier PDF/PPTX catalogs, curate 50,000+ local assets, batch-process video &amp; AI 2x/4x upscales, and export directly to CapCut/Premiere FCPXML, Eagle, Notion &amp; offline HTML galleries.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/kmm331752-ai/CommerceCollector/releases/latest">Download Windows x64 Installer</a>
-        <a class="btn btn-secondary" href="https://github.com/kmm331752-ai/CommerceCollector">View on GitHub</a>
-        <a class="btn btn-secondary" href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/CHANGELOG.md">What's New</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/LICENSE">LICENSE</a>
       </div>
-      <img class="hero-shot" src="./images/01-overview.webp" alt="CommerceCollector Windows desktop workspace overview" />
-    </section>
+    </div>
+  </footer>
 
-    <section class="stats" aria-label="Benchmarked metrics">
-      <div class="stat"><strong>11–12 ms</strong><span>SQLite pagination on 50,000+ assets</span></div>
-      <div class="stat"><strong>~160 ms</strong><span>HTTP 206 byte-range seek on 17-min video</span></div>
-      <div class="stat"><strong>9 CLI Tools</strong><span>Built-in + optional yt-dlp, FFmpeg, Real-ESRGAN</span></div>
-      <div class="stat"><strong>100% Local</strong><span>SQLite hot backup &amp; DPAPI key encryption</span></div>
-    </section>
-
-    <section id="features">
-      <h2>Visual Feature Tour</h2>
-      <div class="gallery">
-        <article class="card">
-          <img src="./images/02-url-collection.webp" alt="Multi-platform URL collection and routing" loading="lazy" />
-          <div class="card-body">
-            <h3>Multi-Platform URL Collection</h3>
-            <p>Auto-routes 1688, Taobao, Tmall, Pinduoduo, Shopify/Schema.org storefronts, Bilibili &amp; Xiaohongshu with host throttling and resumable downloads.</p>
-          </div>
-        </article>
-        <article class="card">
-          <img src="./images/04-product-library-grid.webp" alt="Product library grid view" loading="lazy" />
-          <div class="card-body">
-            <h3>Product Library &amp; Safe Deduplication</h3>
-            <p>Grid/Table views, CSV/XLSX/XLS bulk import, non-destructive duplicate merge, cross-platform matching, supplier CRM &amp; price history.</p>
-          </div>
-        </article>
-        <article class="card">
-          <img src="./images/05-catalog-import-preview.webp" alt="Supplier PDF and Office catalog import preview" loading="lazy" />
-          <div class="card-body">
-            <h3>Supplier Catalog &amp; Lossless PDF Image Extraction</h3>
-            <p>Parse PDF/DOCX/PPTX/XLSX quote catalogs into editable tables and extract embedded high-res originals via pypdf with SHA-256 deduplication.</p>
-          </div>
-        </article>
-        <article class="card">
-          <img src="./images/07-asset-library-grid.webp" alt="High-speed local asset library grid" loading="lazy" />
-          <div class="card-body">
-            <h3>High-Speed Asset Library &amp; Color Search</h3>
-            <p>320px WebP LRU thumbnail cache, dominant color palette filters, smart collections, RapidOCR confirmation, and Spacebar fast review.</p>
-          </div>
-        </article>
-        <article class="card">
-          <img src="./images/08-workflow-process.webp" alt="Batch video processing, collages and AI 2x/4x upscaling" loading="lazy" />
-          <div class="card-body">
-            <h3>Creative Toolbox &amp; AI 2×/4× Upscaling</h3>
-            <p>FFmpeg video batch (mute B-roll, MP3/WAV, MP4, GIF), moodboards/detail strips, cutout, EXIF strip/watermark, and Real-ESRGAN/Lanczos upscaling.</p>
-          </div>
-        </article>
-        <article class="card">
-          <img src="./images/09-workflow-export.webp" alt="One-click platform kits, FCPXML, Eagle and offline HTML gallery export" loading="lazy" />
-          <div class="card-body">
-            <h3>One-Click Downstream Delivery</h3>
-            <p>Export Taobao/Xiaohongshu/Amazon listing kits, CapCut/Premiere FCPXML timelines, Eagle/Notion packs &amp; offline HTML galleries.</p>
-          </div>
-        </article>
-        <article class="card">
-          <img src="./images/11-settings-tools-rss.webp" alt="9-tool probe, cookie-free clipper bridge and RSS sync" loading="lazy" />
-          <div class="card-body">
-            <h3>9-Tool Probe · Cookie-Free Clipper · RSS Sync</h3>
-            <p>Loopback 127.0.0.1 browser clipper bridge (zero cookie reading), 9 CDN original-image upgraders, RSS/RSSHub auto-sync &amp; hot folders.</p>
-          </div>
-        </article>
-        <article class="card">
-          <img src="./images/12-dark-mode.webp" alt="CommerceCollector Dark Theme showcase" loading="lazy" />
-          <div class="card-body">
-            <h3>Dark Theme &amp; Local Privacy</h3>
-            <p>Full Light/Dark/System themes, SQLite online hot backup/restore, redacted diagnostics, DPAPI credential storage &amp; unified SSRF guards.</p>
-          </div>
-        </article>
+  <!-- Fullscreen Image Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+    <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Close">×</button>
+    <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Previous">‹</button>
+    <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Next">›</button>
+    <div class="lb-dialog">
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="" />
       </div>
-    </section>
-
-    <section id="faq">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq">
-        <details>
-          <summary>What is CommerceCollector best used for?</summary>
-          <p>E-commerce sourcing teams, cross-border sellers, short-video editors, and visual merchandisers who want one local Windows app to collect products/media, extract supplier PDF catalog images, run batch video/image processing, compare suppliers with AI, and export directly to CapCut/Premiere (FCPXML), Eagle, or marketplace kits.</p>
-        </details>
-        <details>
-          <summary>Do I need an AI API key to use CommerceCollector?</summary>
-          <p>No. Product cataloging, PDF/Office image extraction, local asset management, batch normalization, cutouts, AI/Lanczos upscaling, FFmpeg video processing, FCPXML/Eagle/offline HTML exports, supplier CRM, and price history all work 100% locally without any API key.</p>
-        </details>
-        <details>
-          <summary>How is my data stored and protected?</summary>
-          <p>Everything is stored locally in SQLite and your chosen archive folder. API keys are encrypted via Windows DPAPI, the browser clipper bridge listens strictly on 127.0.0.1 with Bearer tokens and never reads cookies, and online hot backups let you migrate or restore safely.</p>
-        </details>
+      <div class="lb-caption">
+        <h4 id="lbTitle"></h4>
+        <p id="lbDesc"></p>
       </div>
-    </section>
-
-    <section class="contact" id="contact">
-      <div>
-        <h2 style="margin:0 0 8px;text-align:left;font-size:22px;">Feedback, Ideas &amp; Contact Developer</h2>
-        <p style="margin:0 0 12px;color:var(--muted);">Have feature ideas, workflow suggestions, or bug reports? Reach out directly:</p>
-        <p style="margin:0 0 6px;"><strong>Email:</strong> <a href="mailto:l3254366784@outlook.com">l3254366784@outlook.com</a></p>
-        <p style="margin:0 0 6px;"><strong>GitHub:</strong> <a href="https://github.com/kmm331752-ai/CommerceCollector/discussions">Discussions</a> · <a href="https://github.com/kmm331752-ai/CommerceCollector/issues">Issues</a></p>
-        <p style="margin:0;font-size:13px;color:var(--muted);">Latest SHA-256: <code>CE81B0A499AACF1D4D8A29F16742A81CC36256534E732754C7B55411BF7EB8CA</code></p>
-      </div>
-      <div style="text-align:center;">
-        <img class="qr" src="./images/wechat-qr.png" alt="Developer WeChat QR Code" />
-        <div style="font-size:12px;color:var(--muted);margin-top:6px;">WeChat (note "CommerceCollector")</div>
-      </div>
-    </section>
-
-    <footer>
-      CommerceCollector · <a href="./llms.txt">llms.txt</a> · <a href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/LICENSE">LICENSE</a> · <a href="https://github.com/kmm331752-ai/CommerceCollector/releases/latest">Latest Release</a>
-    </footer>
+      <div class="lb-counter" id="lbCounter">1 / 12</div>
+    </div>
   </div>
+
+  <script>
+    const SHOTS = [
+      { id: 0, file: "./images/01-overview.webp", cat: "system" },
+      { id: 1, file: "./images/02-url-collection.webp", cat: "collect" },
+      { id: 2, file: "./images/03-local-import.webp", cat: "collect" },
+      { id: 3, file: "./images/04-product-library-grid.webp", cat: "products" },
+      { id: 4, file: "./images/05-catalog-import-preview.webp", cat: "products" },
+      { id: 5, file: "./images/06-suppliers-crm.webp", cat: "products" },
+      { id: 6, file: "./images/07-asset-library-grid.webp", cat: "assets" },
+      { id: 7, file: "./images/08-workflow-process.webp", cat: "assets" },
+      { id: 8, file: "./images/09-workflow-export.webp", cat: "assets" },
+      { id: 9, file: "./images/10-ai-task-center.webp", cat: "system" },
+      { id: 10, file: "./images/11-settings-tools-rss.webp", cat: "system" },
+      { id: 11, file: "./images/12-dark-mode.webp", cat: "system" }
+    ];
+
+    const SPOT_SHOTS = [1, 4, 6, 8];
+
+    const I18N = {
+      en: {
+        dir: "ltr",
+        pageTitle: "CommerceCollector — Local-First E-Commerce Sourcing, Asset Hub & AI Creative Workspace (Windows x64)",
+        nav_workflow: "Workflow",
+        nav_screens: "Screenshots",
+        nav_download: "Download",
+        nav_faq: "FAQ",
+        nav_contact: "Contact",
+        nav_cta: "Download",
+        hero_badge: "v0.5.6 Preview · Windows 10 / 11 x64 · 100% Local-First",
+        hero_title: "E-Commerce Sourcing, Asset Hub & AI Creative Studio — 100% Local.",
+        hero_sub: "Collect products & media from 1688, Taobao, Shopify & social feeds, extract lossless original images from supplier PDF/PPTX catalogs, manage 50,000+ local assets at millisecond speed, batch-process video & AI 2×/4× upscales, and export directly to CapCut/Premiere FCPXML, Eagle & offline HTML galleries.",
+        cta_primary: "Download for Windows (x64)",
+        cta_releases: "Release Notes & Versions",
+        meta_file: "Installer: CommerceCollector-Setup-0.5.6-preview-x64.exe (571 MB)",
+        meta_os: "Windows 10 / 11 64-bit",
+        meta_privacy: "No Cloud Lock-In · Zero Telemetry",
+        window_title: "CommerceCollector Desktop — Real Windows App Screenshot",
+        theme_light: "Light UI",
+        theme_dark: "Dark UI",
+        zoom_hint: "Click to Zoom",
+        stat_1: "SQLite pagination on 50,000+ local assets",
+        stat_2: "HTTP 206 streaming seek on 17-min video",
+        stat_3_val: "9 CLI Tools",
+        stat_3: "FFmpeg, yt-dlp, gallery-dl, Real-ESRGAN",
+        stat_4_val: "100% Local",
+        stat_4: "Online hot backup & Windows DPAPI vault",
+        spot_kicker: "END-TO-END WORKFLOW",
+        spot_title: "Built for Real E-Commerce & Creative Teams",
+        spot_sub: "Switch tabs below to inspect real application screens across collection, supplier catalogs, asset management, and one-click delivery.",
+        spot_t0: "01 · Collect & Clip",
+        spot_t1: "02 · Supplier Catalogs",
+        spot_t2: "03 · 50K+ Asset Hub",
+        spot_t3: "04 · Batch & Export",
+        btn_inspect: "Inspect Full Screenshot",
+        spotlights: [
+          {
+            title: "Multi-Platform URL Collection & Cookie-Free Clipper",
+            desc: "Drop product or media URLs from 1688, Taobao, Tmall, Pinduoduo, Shopify/Schema.org storefronts, Bilibili, or Xiaohongshu—auto-routed with host throttling and resumable downloads.",
+            bullets: [
+              "Automatic provider routing with 9 CDN original-image upgraders",
+              "Loopback 127.0.0.1 browser clipper bridge (Bearer token, zero cookie reading)",
+              "RSS / RSSHub auto-sync and local watch hot folders"
+            ]
+          },
+          {
+            title: "Supplier PDF / Office Catalogs & Lossless Image Extraction",
+            desc: "Turn messy supplier PDF, PPTX, DOCX, and XLSX quote catalogs into clean editable product tables while pulling full-resolution embedded original photos directly via pypdf.",
+            bullets: [
+              "One-click MarkItDown parsing into editable SKU, Price, Currency & MOQ tables",
+              "Lossless embedded image extraction with automatic SHA-256 deduplication",
+              "High-DPI crisp numeric inputs verified at 100%, 150% & 200% scaling"
+            ]
+          },
+          {
+            title: "Millisecond Local Asset Library & Smart Visual Curation",
+            desc: "Browse 50,000+ product images and videos with 320px WebP LRU thumbnail caching, dominant color palette filtering, Spacebar quick review, and ~160ms HTTP 206 video seeking.",
+            bullets: [
+              "11–12 ms SQLite pagination even on page 900 of 50,000+ assets",
+              "Dominant color swatches, smart saved collections & Spacebar rapid review",
+              "Local RapidOCR text extraction, faster-whisper subtitles & barcode/QR scan"
+            ]
+          },
+          {
+            title: "Batch Processing, AI 2×/4× Upscaling & One-Click Delivery",
+            desc: "Run FFmpeg video presets, PySceneDetect shot splitting, batch image normalization, cutout & Real-ESRGAN upscaling, then export directly into editing or marketplace workflows.",
+            bullets: [
+              "FFmpeg mute B-roll, MP3/WAV audio, 1080p MP4, covers & GIF presets",
+              "AI 2×/4× upscaling (Real-ESRGAN with Pillow Lanczos fallback) & lineage tracking",
+              "One-click CapCut/Premiere FCPXML, Eagle/Notion packs & offline HTML galleries"
+            ]
+          }
+        ],
+        gal_kicker: "REAL APPLICATION SCREENSHOTS",
+        gal_title: "Every Module Captured Live on Windows",
+        gal_sub: "No mockups or synthetic renders—click any of the 12 real screenshots below to inspect full 1440×900 detail in the lightbox.",
+        f_all: "All (12)",
+        f_collect: "Collection & Import",
+        f_products: "Products & CRM",
+        f_assets: "Assets & Workflow",
+        f_system: "AI, Settings & Dark UI",
+        cats: { collect: "Collect", products: "Products", assets: "Assets", system: "System" },
+        shots: [
+          ["Workspace Overview", "Live KPIs for products, assets, queue status, AI progress & quick workflow entry."],
+          ["Multi-Platform URL Collection", "Auto-routing for 1688, Taobao, Shopify, Bilibili & Xiaohongshu with host rate limits."],
+          ["Local Import & Watch Folders", "Drag-and-drop folders, hot-folder monitoring & direct supplier catalog entry."],
+          ["Product Library Grid & Dedupe", "Visual grid/table views, CSV/XLSX/XLS import, safe merge & cross-platform matching."],
+          ["Supplier Catalog Preview", "Parse PDF/DOCX/PPTX/XLSX catalogs, edit prices/MOQ & extract lossless original images."],
+          ["Supplier CRM & Price History", "Track factory contacts, quote timelines, MOQ tiers & historical price changes."],
+          ["50K+ Local Asset Library", "320px WebP thumbnail cache, dominant color filter, smart collections & Spacebar review."],
+          ["Creative Batch & AI Upscaling", "FFmpeg video presets, detail strips, cutout, EXIF strip, watermark & AI 2×/4× upscaling."],
+          ["One-Click Downstream Delivery", "Taobao/Xiaohongshu/Amazon kits, CapCut/Premiere FCPXML, Eagle & offline HTML galleries."],
+          ["AI Task Center & Analytics", "Multi-model AI sourcing scorecards, RapidOCR, Whisper SRT subtitles & barcode scan."],
+          ["9-Tool Probe, Clipper & RSS", "Detect 9 external CLI tools, manage 127.0.0.1 browser clipper & RSS/RSSHub feeds."],
+          ["Full Dark Theme Showcase", "Consistent Light/Dark/System themes across all modules with crisp contrast."]
+        ],
+        dl_kicker: "LATEST PREVIEW RELEASE",
+        dl_title: "Ready to Organize Your Sourcing & Media Library Locally?",
+        dl_sub: "One Windows NSIS installer bundles the desktop UI and local engine. Upgrades preserve your existing database and archived files cleanly.",
+        dl_btn_main: "Download Setup (.exe)",
+        dl_btn_changelog: "What's New in v0.5.6",
+        spec_ver_k: "Version",
+        spec_os_k: "Platform",
+        spec_size_k: "Installer Size",
+        copy_btn: "Copy",
+        copied_btn: "Copied!",
+        faq_kicker: "FREQUENTLY ASKED QUESTIONS",
+        faq_title: "Everything You Want to Know",
+        faqs: [
+          ["What is CommerceCollector best used for?", "E-commerce sourcing teams, cross-border sellers, short-video editors, and visual merchandisers who want one local Windows app to collect products & media, extract supplier PDF catalog images, run batch video/image processing, compare suppliers with AI, and export directly to CapCut/Premiere (FCPXML), Eagle, or marketplace listing kits."],
+          ["Do I need an AI API key to use CommerceCollector?", "No. Product cataloging, supplier PDF/Office lossless image extraction, local asset management, batch normalization, cutout, AI/Lanczos upscaling, FFmpeg video processing, FCPXML/Eagle/offline HTML exports, supplier CRM, and price history all work 100% locally without any API key."],
+          ["How is my data stored and protected?", "Everything stays locally in SQLite and your chosen archive directory. Optional AI API keys are encrypted via Windows DPAPI, the browser clipper listens strictly on 127.0.0.1 with Bearer token auth and never reads cookies, and built-in online hot backups let you migrate or restore safely."],
+          ["Can I upgrade safely from an older version without losing data?", "Yes. The NSIS installer upgrades in-place while running automatic SQLite schema migrations, keeping all existing products, supplier quotes, and bound media assets intact."]
+        ],
+        contact_title: "Feedback, Feature Ideas & Developer Contact",
+        contact_sub: "Have suggestions, workflow requests, or issue reports? Email the developer directly, start a GitHub Discussion, or add WeChat below.",
+        qr_note: "Scan WeChat QR (note \"CommerceCollector\")",
+        footer_tag: "Local-First E-Commerce Sourcing & Asset Workspace"
+      },
+      zh: {
+        dir: "ltr",
+        pageTitle: "CommerceCollector — 本地优先电商选品、素材库与 AI 创意工作台（Windows x64）",
+        nav_workflow: "核心工作流",
+        nav_screens: "真实界面",
+        nav_download: "立即下载",
+        nav_faq: "常见问题",
+        nav_contact: "联系作者",
+        nav_cta: "下载客户端",
+        hero_badge: "v0.5.6 预览版 · Windows 10 / 11 64位 · 100% 本地数据自主",
+        hero_title: "电商选品、5 万级本地素材库与 AI 创意工作台 — 全部在本地流畅运行。",
+        hero_sub: "支持 1688、淘宝、Shopify 与社媒链接采集，一键解析供应商 PDF/PPTX/Word 画册并无损提取内嵌原图，毫秒级管理 50,000+ 本地图文视频，内置 FFmpeg 批处理、AI 2×/4× 超分，以及剪映/PR FCPXML、Eagle、离线 HTML 画廊一键交付。",
+        cta_primary: "免费下载 Windows 安装包 (x64)",
+        cta_releases: "更新解析与历史版本",
+        meta_file: "安装包：CommerceCollector-Setup-0.5.6-preview-x64.exe（571 MB）",
+        meta_os: "支持 Windows 10 / 11 64位",
+        meta_privacy: "数据 100% 本地存储 · 零云端锁定",
+        window_title: "CommerceCollector 桌面端 — Windows 实机界面截图",
+        theme_light: "浅色界面",
+        theme_dark: "深色界面",
+        zoom_hint: "点击放大看原图",
+        stat_1: "50,000+ 素材库 SQLite 翻页实测耗时",
+        stat_2: "17 分钟长视频 HTTP 206 拖动跳转耗时",
+        stat_3_val: "9 项外部工具",
+        stat_3: "自动探测 FFmpeg、yt-dlp、gallery-dl、Real-ESRGAN",
+        stat_4_val: "100% 本地",
+        stat_4: "SQLite 在线热备份与 Windows DPAPI 密钥加密",
+        spot_kicker: "全链路工作流",
+        spot_title: "为真实电商选品与短视频素材团队打造",
+        spot_sub: "点击下方标签，切换查看采集、画册解析、5 万级素材库与批量交付的真实桌面界面。",
+        spot_t0: "01 · 多平台采集与剪藏",
+        spot_t1: "02 · 供应商画册无损抽图",
+        spot_t2: "03 · 5 万级高速素材库",
+        spot_t3: "04 · 批处理与一键交付",
+        btn_inspect: "放大查看高清实机截图",
+        spotlights: [
+          {
+            title: "多平台 URL 智能采集与无 Cookie 浏览器剪藏",
+            desc: "粘贴 1688、淘宝、天猫、拼多多、Shopify/Schema.org 独立站、B站或小红书链接，自动识别路由、按域名限速退避并落盘原图与视频。",
+            bullets: [
+              "内置 9 类常见图床/CDN 原图升级规则，尽量获取无压缩高清大图",
+              "127.0.0.1 本地回环剪藏桥接（Bearer Token 鉴权，绝不读取浏览器 Cookie）",
+              "支持 RSS / RSSHub 订阅追更与本地热文件夹自动监听入库"
+            ]
+          },
+          {
+            title: "供应商 PDF / PPTX / Word 画册解析与原图无损提取",
+            desc: "把杂乱的供应商报价单、PDF/PPTX 画册自动转成可编辑商品建档表，同时通过 pypdf 与 Office 媒体层无损提取内嵌高分辨率原图。",
+            bullets: [
+              "MarkItDown 自动解析 SKU、价格、币种与起订量，支持入库前在线微调",
+              "pypdf 直接提取原图并按 SHA-256 自动去重，彻底告别截图模糊",
+              "100% / 150% / 200% 高 DPI 缩放实机验收通过，数字清晰不截断"
+            ]
+          },
+          {
+            title: "毫秒级 50,000+ 本地素材库与视觉检索",
+            desc: "320px WebP LRU 缩略图缓存 + 主色板色系筛选 + 空格键极速审图 + HTTP 206 流式拖动播放，大库依然丝滑响应。",
+            bullets: [
+              "50,000+ 条素材第 1 页与第 900 页翻页均稳定在 11–12 ms",
+              "主色卡筛选、智能保存视图、相似图聚合与 RapidOCR 局部文字识别",
+              "本地 faster-whisper 字幕提取与 zxing-cpp 包装条码/二维码识别"
+            ]
+          },
+          {
+            title: "视频/图片批量加工、AI 超分与下游一键交付",
+            desc: "集成 FFmpeg 视频批处理、PySceneDetect 自动拆镜、图片规范化/白底抠图/Real-ESRGAN 2×/4× 超分，完成后直出剪辑或上架物料包。",
+            bullets: [
+              "视频静音空镜、提 MP3/WAV、1080p 压制、抽封面、转 GIF 一键批处理",
+              "AI 2×/4× 超分（Real-ESRGAN + Pillow Lanczos 兜底）并自动记录衍生血缘",
+              "一键导出淘宝/小红书/亚马逊上架包、剪映/PR FCPXML、Eagle 包与离线 HTML 画廊"
+            ]
+          }
+        ],
+        gal_kicker: "实机界面全览",
+        gal_title: "12 张 Windows 真实软件截图",
+        gal_sub: "全部截自打包后的真实 Windows 安装版（零概念渲染图）。点击任意图片可打开 1440×900 高清灯箱左右翻阅。",
+        f_all: "全部 (12)",
+        f_collect: "采集与导入",
+        f_products: "商品库与供应商",
+        f_assets: "素材库与工作流",
+        f_system: "AI、设置与深色模式",
+        cats: { collect: "采集", products: "商品", assets: "素材", system: "系统" },
+        shots: [
+          ["工作台总览", "商品总数、素材统计、采集队列、AI 进度与高频快捷入口一目了然。"],
+          ["多平台 URL 采集", "自动识别 1688、淘宝、Shopify、B站、小红书链接，支持限速退避与断点续传。"],
+          ["本地导入与热文件夹", "拖拽本地文件夹、监听热目录与一级入口直达供应商画册导入。"],
+          ["商品库网格与安全去重", "网格/表格双视图、CSV/XLSX/XLS 导入、安全合并重复项与跨平台同款聚合。"],
+          ["供应商画册解析预览", "解析 PDF/DOCX/PPTX/XLSX 报价表，在线核对起订量与价格并无损抽图。"],
+          ["供应商 CRM 与价格历史", "管理工厂联系人、多档起订价与历史价格走势记录。"],
+          ["5 万级高速本地素材库", "320px WebP 缩略图缓存、主色卡筛选、智能视图与空格键极速审图。"],
+          ["素材加工与 AI 超分", "FFmpeg 视频批处理、拼图长图、白底抠图、清 EXIF/水印与 2×/4× 超分。"],
+          ["一键下游交付导出", "导出淘宝/小红书/亚马逊上架包、剪映/PR FCPXML 时间线、Eagle 包与离线 HTML 画廊。"],
+          ["AI 任务中心与分析", "多模型选品打分对比、本地 RapidOCR、Whisper SRT 字幕与条码扫描。"],
+          ["9 项工具探测、剪藏与 RSS", "一键检测外部 CLI 工具、管理 127.0.0.1 剪藏桥接与 RSS/RSSHub 追更。"],
+          ["全局深色主题实机效果", "浅色/深色/跟随系统三态切换，全模块对比度与层次经过实机核验。"]
+        ],
+        dl_kicker: "最新预览版下载",
+        dl_title: "把选品资料与素材库真正握在自己手里",
+        dl_sub: "单文件 Windows NSIS 安装包已内置桌面界面与本地引擎。覆盖升级会自动迁移老库，完整保留历史商品与素材绑定。",
+        dl_btn_main: "直接下载安装包 (.exe)",
+        dl_btn_changelog: "查看 v0.5.6 更新解析",
+        spec_ver_k: "当前版本",
+        spec_os_k: "支持系统",
+        spec_size_k: "安装包大小",
+        copy_btn: "复制",
+        copied_btn: "已复制",
+        faq_kicker: "常见问题",
+        faq_title: "你可能关心的几个问题",
+        faqs: [
+          ["CommerceCollector 最适合哪些人使用？", "适合电商选品团队、跨境卖家、短视频带货剪辑师与视觉买手：用一个纯本地 Windows 桌面软件打通多平台采集、供应商 PDF 画册抽图、5 万级素材整理、音视频/图片批处理、AI 选品分析，并一键导出到剪映/PR（FCPXML）、Eagle 或电商上架包。"],
+          ["没有 AI API Key 也能正常使用吗？", "完全可以。商品建档、PDF/Office 画册解析与无损抽图、本地素材库、主色检索、批量裁切压缩抠图、超分、FFmpeg 视频批处理、FCPXML/Eagle/离线 HTML 导出、供应商 CRM 与价格历史均 100% 本地离线可用，无需填写任何 API Key。"],
+          ["供应商报价和素材会上传到云端吗？", "不会。所有商品信息、报价、图片视频与 SQLite 数据库全部保存在你的 Windows 电脑本地；可选填写的 AI API Key 通过 Windows DPAPI 加密保存；浏览器剪藏仅监听 127.0.0.1 且绝不读取 Cookie。"],
+          ["老版本覆盖升级会丢失已有数据吗？", "不会。NSIS 安装包支持覆盖升级并在启动时自动执行 SQLite 迁移，原有商品、报价、素材文件与绑定关系都会完整保留，同时也内置 SQLite 在线热备份方便随时迁移还原。"]
+        ],
+        contact_title: "意见反馈、功能建议与联系开发者",
+        contact_sub: "有任何使用想法、需求建议或问题反馈，欢迎直接发邮件、在 GitHub Discussions 交流，或扫码添加开发者微信：",
+        qr_note: "微信扫码联系（请备注 CommerceCollector）",
+        footer_tag: "本地优先电商选品与素材工作台"
+      },
+      ru: {
+        dir: "ltr",
+        pageTitle: "CommerceCollector — Локальный центр закупок, медиатеки и AI-инструментов для Windows x64",
+        nav_workflow: "Процесс",
+        nav_screens: "Скриншоты",
+        nav_download: "Скачать",
+        nav_faq: "FAQ",
+        nav_contact: "Контакты",
+        nav_cta: "Скачать",
+        hero_badge: "v0.5.6 Preview · Windows 10 / 11 x64 · 100% Локально",
+        hero_title: "Закупки для e-commerce, медиатека 50K+ и AI-студия — 100% локально.",
+        hero_sub: "Собирайте товары и медиа с 1688, Taobao, Shopify и соцсетей, извлекайте оригиналы изображений из PDF/PPTX каталогов поставщиков, управляйте 50 000+ файлами за миллисекунды, обрабатывайте видео через FFmpeg, масштабируйте фото AI 2×/4× и экспортируйте в CapCut/Premiere FCPXML, Eagle и офлайн-HTML галереи.",
+        cta_primary: "Скачать для Windows (x64)",
+        cta_releases: "История версий и релизы",
+        meta_file: "Установщик: CommerceCollector-Setup-0.5.6-preview-x64.exe (571 МБ)",
+        meta_os: "Windows 10 / 11 64-bit",
+        meta_privacy: "Без облачной привязки · Без телеметрии",
+        window_title: "CommerceCollector Desktop — Реальный скриншот приложения Windows",
+        theme_light: "Светлая тема",
+        theme_dark: "Тёмная тема",
+        zoom_hint: "Нажмите для увеличения",
+        stat_1: "Пагинация SQLite на базе 50 000+ медиафайлов",
+        stat_2: "HTTP 206 перемотка 17-минутного видео",
+        stat_3_val: "9 CLI-инструментов",
+        stat_3: "FFmpeg, yt-dlp, gallery-dl, Real-ESRGAN",
+        stat_4_val: "100% Локально",
+        stat_4: "Горячий бэкап SQLite и шифрование DPAPI",
+        spot_kicker: "ПОЛНЫЙ ЦИКЛ РАБОТЫ",
+        spot_title: "Создано для команд e-commerce и видеопроизводства",
+        spot_sub: "Переключайте вкладки, чтобы увидеть реальные экраны сбора товаров, разбора каталогов, медиатеки и экспорта.",
+        spot_t0: "01 · Сбор и клиппер",
+        spot_t1: "02 · Каталоги поставщиков",
+        spot_t2: "03 · Медиатека 50K+",
+        spot_t3: "04 · Пакетная обработка",
+        btn_inspect: "Открыть в полном размере",
+        spotlights: [
+          {
+            title: "Мультиплатформенный сбор URL и клиппер без Cookie",
+            desc: "Вставляйте ссылки 1688, Taobao, Shopify, Bilibili и Xiaohongshu — автоматическая маршрутизация, ограничение частоты и докачка оригиналов.",
+            bullets: [
+              "Автовыбор провайдера и 9 правил повышения качества CDN-изображений",
+              "Локальный мост клиппера 127.0.0.1 (Bearer-токен, без чтения Cookie)",
+              "Автосинхронизация RSS / RSSHub и мониторинг локальных папок"
+            ]
+          },
+          {
+            title: "Разбор PDF/PPTX/Word каталогов и извлечение оригиналов",
+            desc: "Преобразуйте прайс-листы и каталоги поставщиков в редактируемые таблицы товаров и извлекайте встроенные оригинальные фото через pypdf без потерь.",
+            bullets: [
+              "Разбор SKU, цен, валюты и MOQ через MarkItDown",
+              "Прямое извлечение встроенных оригиналов с дедупликацией SHA-256",
+              "Проверенная чёткость числовых полей при масштабировании 150% и 200% DPI"
+            ]
+          },
+          {
+            title: "Мгновенная медиатека 50 000+ и поиск по цвету",
+            desc: "Кэш WebP-миниатюр 320px, фильтр по доминирующим цветам, быстрый просмотр по Пробелу и потоковая перемотка видео ~160 мс.",
+            bullets: [
+              "11–12 мс на страницу даже при 50 000+ локальных ассетов",
+              "Палитра цветов, умные коллекции и локальный RapidOCR",
+              "Субтитры faster-whisper и сканирование штрихкодов zxing-cpp"
+            ]
+          },
+          {
+            title: "Пакетная обработка, AI 2×/4× апскейл и экспорт",
+            desc: "Пресеты FFmpeg, нарезка сцен PySceneDetect, вырезка фона, водяные знаки, Real-ESRGAN и экспорт в монтажные и маркетплейс-пакеты.",
+            bullets: [
+              "Пакетный FFmpeg: B-roll без звука, MP3/WAV, 1080p MP4, обложки, GIF",
+              "AI-апскейл 2×/4× (Real-ESRGAN + резерв Pillow Lanczos)",
+              "Экспорт в CapCut/Premiere FCPXML, Eagle, Notion и офлайн-HTML галереи"
+            ]
+          }
+        ],
+        gal_kicker: "РЕАЛЬНЫЕ СКРИНШОТЫ",
+        gal_title: "Все 12 модулей — живые снимки Windows-версии",
+        gal_sub: "Никаких макетов — нажмите на любой скриншот, чтобы открыть оригинал 1440×900 в просмотрщике.",
+        f_all: "Все (12)",
+        f_collect: "Сбор и импорт",
+        f_products: "Товары и CRM",
+        f_assets: "Медиа и экспорт",
+        f_system: "AI, настройки и Dark UI",
+        cats: { collect: "Сбор", products: "Товары", assets: "Медиа", system: "Система" },
+        shots: [
+          ["Обзор рабочего пространства", "Ключевые метрики товаров, медиатеки, очереди задач и AI-аналитики."],
+          ["Сбор по URL", "Умная маршрутизация 1688, Taobao, Shopify, Bilibili и Xiaohongshu."],
+          ["Локальный импорт и папки", "Перетаскивание папок, мониторинг горячих каталогов и импорт прайсов."],
+          ["Каталог товаров и дедупликация", "Сетка и таблица, импорт CSV/XLSX/XLS и безопасное слияние дублей."],
+          ["Предпросмотр каталога поставщика", "Разбор PDF/PPTX/DOCX/XLSX, правка цен/MOQ и извлечение оригиналов."],
+          ["CRM поставщиков и история цен", "Контакты фабрик, уровни MOQ и динамика закупочных цен."],
+          ["Медиатека 50 000+ файлов", "Кэш WebP, фильтр по цвету, умные подборки и просмотр по Пробелу."],
+          ["Обработка и AI-апскейл 2×/4×", "FFmpeg-пресеты, коллажи, вырезка фона, очистка EXIF и Real-ESRGAN."],
+          ["Экспорт в один клик", "Комплекты для маркетплейсов, CapCut/Premiere FCPXML, Eagle и HTML-галереи."],
+          ["AI-центр задач", "AI-оценка товаров, RapidOCR, субтитры Whisper SRT и штрихкоды."],
+          ["9 CLI-инструментов, клиппер и RSS", "Проверка инструментов, локальный клиппер 127.0.0.1 и RSS-подписки."],
+          ["Тёмная тема интерфейса", "Единая тёмная и светлая тема для всех экранов с высокой читаемостью."]
+        ],
+        dl_kicker: "АКТУАЛЬНЫЙ РЕЛИЗ",
+        dl_title: "Готовы навести порядок в товарах и медиатеке локально?",
+        dl_sub: "Единый NSIS-установщик для Windows включает интерфейс и локальный движок. Обновление бережно сохраняет вашу базу данных.",
+        dl_btn_main: "Скачать установщик (.exe)",
+        dl_btn_changelog: "Что нового в v0.5.6",
+        spec_ver_k: "Версия",
+        spec_os_k: "Платформа",
+        spec_size_k: "Размер файла",
+        copy_btn: "Копировать",
+        copied_btn: "Скопировано!",
+        faq_kicker: "ЧАСТЫЕ ВОПРОСЫ",
+        faq_title: "Ответы на главные вопросы",
+        faqs: [
+          ["Для кого создан CommerceCollector?", "Для команд e-commerce закупок, продавцов маркетплейсов и видеомонтажёров, которым нужен единый локальный инструмент Windows для сбора товаров, извлечения фото из PDF-каталогов, пакетной обработки и экспорта в CapCut/Premiere (FCPXML) или Eagle."],
+          ["Нужен ли API-ключ AI для работы?", "Нет. Все функции каталогизации, извлечения фото из PDF/Office, медиатеки, FFmpeg, апскейла, CRM и экспорта работают на 100% локально без API-ключей."],
+          ["Как защищены мои данные?", "Все базы SQLite и медиафайлы хранятся только на вашем ПК. Ключи AI шифруются через Windows DPAPI, а локальный клиппер работает только на 127.0.0.1 без доступа к Cookie."],
+          ["Безопасно ли обновляться поверх старой версии?", "Да. Установщик автоматически мигрирует схему SQLite и сохраняет все существующие товары, цены и привязки файлов."]
+        ],
+        contact_title: "Обратная связь и контакты разработчика",
+        contact_sub: "Есть идеи, предложения или отчёт об ошибке? Напишите на почту, откройте обсуждение на GitHub или добавьте WeChat:",
+        qr_note: "WeChat QR (укажите «CommerceCollector»)",
+        footer_tag: "Локальное рабочее пространство для e-commerce и медиа"
+      },
+      ar: {
+        dir: "rtl",
+        pageTitle: "CommerceCollector — مساحة عمل محلية لتوريد التجارة الإلكترونية وإدارة الوسائط والذكاء الاصطناعي (Windows x64)",
+        nav_workflow: "سير العمل",
+        nav_screens: "لقطات حقيقية",
+        nav_download: "تحميل",
+        nav_faq: "الأسئلة الشائعة",
+        nav_contact: "تواصل معنا",
+        nav_cta: "تحميل البرنامج",
+        hero_badge: "إصدار معاينة v0.5.6 · ويندوز 10 / 11 (64-bit) · محلي 100%",
+        hero_title: "توريد المنتجات، مكتبة 50 ألف وسائط وأدوات الذكاء الاصطناعي — محلياً بالكامل.",
+        hero_sub: "اجمع المنتجات والوسائط من 1688 وTaobao وShopify والمنصات الاجتماعية، واستخرج الصور الأصلية دون فقدان جودة من كتالوجات PDF وPPTX، وأدر أكثر من 50,000 ملف بسرعة فائقة مع معالجة FFmpeg وتكبير AI 2×/4× والتصدير المباشر إلى CapCut/Premiere FCPXML وEagle ومعارض HTML بدون إنترنت.",
+        cta_primary: "تحميل لنظام Windows (x64)",
+        cta_releases: "ملاحظات الإصدار والتحديثات",
+        meta_file: "ملف التثبيت: CommerceCollector-Setup-0.5.6-preview-x64.exe (571 MB)",
+        meta_os: "Windows 10 / 11 64-bit",
+        meta_privacy: "تخزين محلي بالكامل · بدون سحابة إلزامية",
+        window_title: "CommerceCollector Desktop — لقطة شاشة حقيقية لبرنامج ويندوز",
+        theme_light: "الوضع الفاتح",
+        theme_dark: "الوضع الداكن",
+        zoom_hint: "اضغط للتكبير",
+        stat_1: "تصفح قاعدة SQLite لأكثر من 50,000 ملف وسائط",
+        stat_2: "التقديم الفوري HTTP 206 لفيديو بطول 17 دقيقة",
+        stat_3_val: "9 أدوات CLI",
+        stat_3: "دعم FFmpeg وyt-dlp وgallery-dl وReal-ESRGAN",
+        stat_4_val: "محلي 100%",
+        stat_4: "نسخ احتياطي فوري SQLite وتشفير Windows DPAPI",
+        spot_kicker: "سير عمل متكامل",
+        spot_title: "مصمم لفرق التجارة الإلكترونية وصناع المحتوى",
+        spot_sub: "بدّل بين التبويبات أدناه لاستعراض لقطات حقيقية من التطبيق في الجمع واستخراج الكتالوجات وإدارة الوسائط والتصدير.",
+        spot_t0: "01 · الجمع والقص",
+        spot_t1: "02 · كتالوجات الموردين",
+        spot_t2: "03 · مكتبة 50K+ وسائط",
+        spot_t3: "04 · المعالجة والتصدير",
+        btn_inspect: "عرض اللقطة بالدقة الكاملة",
+        spotlights: [
+          {
+            title: "جمع الروابط متعدد المنصات وجسر المتصفح بدون Cookie",
+            desc: "ألصق روابط 1688 وTaobao وShopify وBilibili وXiaohongshu للتوجيه التلقائي وتنزيل الصور والفيديوهات الأصلية بأمان.",
+            bullets: [
+              "توجيه ذكي مع 9 قواعد لترقية صور CDN إلى الدقة الأصلية",
+              "جسر متصفح محلي 127.0.0.1 بمصادقة Bearer دون قراءة ملفات تعريف الارتباط",
+              "مزامنة RSS / RSSHub التلقائية ومراقبة المجلدات المحلية"
+            ]
+          },
+          {
+            title: "تحليل كتالوجات PDF / PPTX / Word واستخراج الصور الأصلية",
+            desc: "حوّل ملفات عروض أسعار الموردين إلى جداول منتجات قابلة للتعديل واستخرج الصور المضمنة عالية الدقة مباشرة عبر pypdf.",
+            bullets: [
+              "تحليل تلقائي لرمز المنتج والسعر والعملة والحد الأدنى للطلب (MOQ)",
+              "استخراج الصور الأصلية دون ضغط مع إزالة التكرار عبر SHA-256",
+              "عرض واضح ودقيق للأرقام مع تكبير الشاشة 150% و200% DPI"
+            ]
+          },
+          {
+            title: "مكتبة وسائط محلية فائقة السرعة والبحث بالألوان",
+            desc: "تصفح 50,000+ صورة وفيديو مع ذاكرة مصغرات WebP 320px، والفلترة بالألوان السائدة، والمعاينة السريعة بمفتاح المسافة.",
+            bullets: [
+              "زمن استجابة 11–12 مللي ثانية حتى في الصفحة 900",
+              "فلترة لوحة الألوان والمجموعات الذكية واستخراج النص المحلي RapidOCR",
+              "توليد ترجمات faster-whisper ومسح الباركود وQR عبر zxing-cpp"
+            ]
+          },
+          {
+            title: "المعالجة الجماعية وتكبير AI 2×/4× والتصدير بنقرة واحدة",
+            desc: "شغّل قوالب FFmpeg وتقسيم المشاهد وإزالة الخلفية وتكبير Real-ESRGAN ثم صدّر مباشرة لبرامج المونتاج والمتاجر.",
+            bullets: [
+              "معالجة فيديو FFmpeg: كتم الصوت، استخراج MP3/WAV، ضغط 1080p وGIF",
+              "تكبير AI 2×/4× (Real-ESRGAN مع بديل Lanczos) وتتبع الأصل",
+              "تصدير CapCut/Premiere FCPXML وحزم Eagle/Notion ومعارض HTML بدون إنترنت"
+            ]
+          }
+        ],
+        gal_kicker: "لقطات حقيقية من البرنامج",
+        gal_title: "12 لقطة شاشة حقيقية من نسخة Windows",
+        gal_sub: "صور فعلية من التطبيق دون نماذج مصطنعة — اضغط على أي صورة لعرضها بدقة 1440×900 كاملة.",
+        f_all: "الكل (12)",
+        f_collect: "الجمع والاستيراد",
+        f_products: "المنتجات والموردون",
+        f_assets: "الوسائط والتصدير",
+        f_system: "الذكاء والإعدادات والداكن",
+        cats: { collect: "جمع", products: "منتجات", assets: "وسائط", system: "النظام" },
+        shots: [
+          ["نظرة عامة على مساحة العمل", "إحصائيات المنتجات والوسائط وحالة المهام والوصول السريع."],
+          ["جمع الروابط متعدد المنصات", "توجيه تلقائي لروابط 1688 وTaobao وShopify وBilibili وXiaohongshu."],
+          ["الاستيراد المحلي والمجلدات المراقبة", "سحب وإفلات المجلدات ومراقبة التحديثات واستيراد كتالوجات الموردين."],
+          ["مكتبة المنتجات وإزالة التكرار", "عرض الشبكة والجدول، استيراد CSV/XLSX/XLS ودمج التكرارات بأمان."],
+          ["معاينة استيراد كتالوج المورد", "تحليل ملفات PDF/PPTX/DOCX/XLSX وتعديل الأسعار واستخراج الصور الأصلية."],
+          ["إدارة الموردين وسجل الأسعار", "حفظ بيانات المصانع وتطور الأسعار وشرائح الحد الأدنى للطلب."],
+          ["مكتبة 50 ألف وسائط محلية", "مصغرات WebP سريعة، فلترة الألوان السائدة والمجموعات الذكية."],
+          ["المعالجة الجماعية وتكبير AI", "قوالب FFmpeg وتفريغ الخلفية وإزالة EXIF والعلامات المائية وتكبير 2×/4×."],
+          ["التصدير والتسليم بنقرة واحدة", "حزم المتاجر، ملفات FCPXML لـ CapCut/Premiere، حزم Eagle ومعارض HTML."],
+          ["مركز مهام الذكاء الاصطناعي", "تقييم المنتجات متعدد النماذج وRapidOCR وترجمات Whisper ومسح الباركود."],
+          ["فحص 9 أدوات وجسر المتصفح وRSS", "فحص الأدوات الخارجية وإدارة جسر 127.0.0.1 وخلاصات RSS/RSSHub."],
+          ["الوضع الداكن الكامل", "تصميم متناسق للوضع الفاتح والداكن بتباين واضح في جميع الشاشات."]
+        ],
+        dl_kicker: "أحدث إصدار متاح",
+        dl_title: "جاهز لتنظيم التوريد ومكتبة الوسائط محلياً على جهازك؟",
+        dl_sub: "مثبّت Windows NSIS واحد يجمع الواجهة والمحرك المحلي، مع ترقية آمنة تحافظ على قاعدة بياناتك وملفاتك.",
+        dl_btn_main: "تحميل المثبّت (.exe)",
+        dl_btn_changelog: "ما الجديد في v0.5.6",
+        spec_ver_k: "الإصدار",
+        spec_os_k: "النظام",
+        spec_size_k: "حجم الملف",
+        copy_btn: "نسخ",
+        copied_btn: "تم النسخ!",
+        faq_kicker: "الأسئلة الشائعة",
+        faq_title: "كل ما تحتاج معرفته",
+        faqs: [
+          ["لمن صُمم CommerceCollector؟", "لفرق توريد التجارة الإلكترونية وبائعي المتاجر العالمية ومحرري الفيديو القصير الذين يريدون تطبيق Windows محلي واحد لجمع المنتجات واستخراج صور كتالوجات PDF ومعالجة الوسائط والتصدير إلى CapCut/Premiere وEagle."],
+          ["هل أحتاج إلى مفتاح AI API لاستخدام البرنامج؟", "لا. جميع ميزات إدارة المنتجات واستخراج صور PDF/Office ومكتبة الوسائط وFFmpeg والتكبير والتصدير تعمل محلياً 100% دون أي مفتاح API."],
+          ["كيف يتم حفظ وحماية بياناتي؟", "تبقى جميع البيانات والملفات محلياً في قاعدة SQLite على حاسوبك، وتُشفّر مفاتيح API الاختيارية عبر Windows DPAPI، ولا يقرأ جسر المتصفح أي ملفات Cookie."],
+          ["هل الترقية من إصدار قديم آمنة على بياناتي؟", "نعم، يقوم المثبّت بالترقية الموضعية مع ترحيل تلقائي لقاعدة SQLite والحفاظ الكامل على منتجاتك وملفاتك."]
+        ],
+        contact_title: "الملاحظات والأفكار والتواصل مع المطور",
+        contact_sub: "هل لديك اقتراح أو فكرة ميزة أو بلاغ خطأ؟ تواصل مباشرة عبر البريد أو GitHub Discussions أو رمز WeChat:",
+        qr_note: "امسح رمز WeChat (اكتب CommerceCollector)",
+        footer_tag: "مساحة عمل محلية لتوريد التجارة الإلكترونية والوسائط"
+      },
+      it: {
+        dir: "ltr",
+        pageTitle: "CommerceCollector — Sourcing E-Commerce, Hub Asset 50K+ e Studio Creativo AI Locale (Windows x64)",
+        nav_workflow: "Flusso",
+        nav_screens: "Screenshot",
+        nav_download: "Scarica",
+        nav_faq: "FAQ",
+        nav_contact: "Contatti",
+        nav_cta: "Scarica",
+        hero_badge: "v0.5.6 Preview · Windows 10 / 11 x64 · 100% Locale",
+        hero_title: "Sourcing E-Commerce, Hub Asset 50K+ e Studio Creativo AI — 100% Locale.",
+        hero_sub: "Raccogli prodotti e media da 1688, Taobao, Shopify e social, estrai immagini originali senza perdite da cataloghi PDF/PPTX, gestisci oltre 50.000 asset in pochi millisecondi, elabora video con FFmpeg, esegui upscale AI 2×/4× ed esporta verso CapCut/Premiere FCPXML, Eagle e gallerie HTML offline.",
+        cta_primary: "Scarica per Windows (x64)",
+        cta_releases: "Note di rilascio e versioni",
+        meta_file: "Installer: CommerceCollector-Setup-0.5.6-preview-x64.exe (571 MB)",
+        meta_os: "Windows 10 / 11 64-bit",
+        meta_privacy: "Nessun vincolo cloud · Zero telemetria",
+        window_title: "CommerceCollector Desktop — Screenshot reale dell'app Windows",
+        theme_light: "Tema Chiaro",
+        theme_dark: "Tema Scuro",
+        zoom_hint: "Clicca per ingrandire",
+        stat_1: "Paginazione SQLite su oltre 50.000 asset locali",
+        stat_2: "Seek streaming HTTP 206 su video da 17 minuti",
+        stat_3_val: "9 Tool CLI",
+        stat_3: "FFmpeg, yt-dlp, gallery-dl, Real-ESRGAN",
+        stat_4_val: "100% Locale",
+        stat_4: "Backup a caldo SQLite e cifratura Windows DPAPI",
+        spot_kicker: "FLUSSO COMPLETO",
+        spot_title: "Progettato per team E-Commerce e creativi reali",
+        spot_sub: "Esplora le schede qui sotto per vedere schermate reali di raccolta, cataloghi fornitori, libreria asset ed esportazione rapida.",
+        spot_t0: "01 · Raccolta e Clipper",
+        spot_t1: "02 · Cataloghi Fornitori",
+        spot_t2: "03 · Hub Asset 50K+",
+        spot_t3: "04 · Batch ed Export",
+        btn_inspect: "Apri screenshot completo",
+        spotlights: [
+          {
+            title: "Raccolta URL multipiattaforma e Clipper senza Cookie",
+            desc: "Incolla link da 1688, Taobao, Shopify, Bilibili o Xiaohongshu: routing automatico, limitazione per dominio e download riprendibili.",
+            bullets: [
+              "Routing automatico con 9 regole di upgrade immagini CDN originali",
+              "Bridge browser locale 127.0.0.1 (token Bearer, nessuna lettura Cookie)",
+              "Sincronizzazione RSS / RSSHub e cartelle sorvegliate locali"
+            ]
+          },
+          {
+            title: "Cataloghi PDF / PPTX / Word ed estrazione immagini lossless",
+            desc: "Trasforma cataloghi e listini fornitori in tabelle prodotto modificabili ed estrai le foto originali integrate ad alta risoluzione con pypdf.",
+            bullets: [
+              "Parsing MarkItDown in tabelle SKU, Prezzo, Valuta e MOQ",
+              "Estrazione lossless delle immagini con deduplicazione SHA-256",
+              "Campi numerici nitidi verificati su Windows a 150% e 200% DPI"
+            ]
+          },
+          {
+            title: "Libreria locale da 50.000+ asset e ricerca per colore",
+            desc: "Cache miniature WebP 320px, filtro palette colori dominanti, revisione rapida con barra spaziatrice e seek video ~160 ms.",
+            bullets: [
+              "11–12 ms per pagina anche a pagina 900 su 50.000+ asset",
+              "Filtri colore, raccolte intelligenti e RapidOCR locale",
+              "Sottotitoli faster-whisper e scansione codici a barre zxing-cpp"
+            ]
+          },
+          {
+            title: "Elaborazione batch, Upscale AI 2×/4× ed Export 1-Click",
+            desc: "Preset FFmpeg, split scene PySceneDetect, scontorno, rimozione EXIF, Real-ESRGAN ed esportazione immediata per editing e store.",
+            bullets: [
+              "FFmpeg: B-roll muto, audio MP3/WAV, 1080p MP4, copertine e GIF",
+              "Upscale AI 2×/4× (Real-ESRGAN con fallback Pillow Lanczos)",
+              "Export CapCut/Premiere FCPXML, pacchetti Eagle/Notion e gallerie HTML offline"
+            ]
+          }
+        ],
+        gal_kicker: "SCREENSHOT REALI DELL'APPLICAZIONE",
+        gal_title: "Tutti i 12 moduli catturati dal vivo su Windows",
+        gal_sub: "Nessun mockup fittizio: clicca su qualsiasi screenshot per ispezionare il dettaglio reale 1440×900 nella lightbox.",
+        f_all: "Tutti (12)",
+        f_collect: "Raccolta e Import",
+        f_products: "Prodotti e CRM",
+        f_assets: "Asset e Flussi",
+        f_system: "AI, Impostazioni e Dark UI",
+        cats: { collect: "Raccolta", products: "Prodotti", assets: "Asset", system: "Sistema" },
+        shots: [
+          ["Panoramica Workspace", "Metriche live su prodotti, asset, coda attività e avanzamento AI."],
+          ["Raccolta URL multipiattaforma", "Routing automatico per 1688, Taobao, Shopify, Bilibili e Xiaohongshu."],
+          ["Import locale e cartelle watch", "Drag & drop, monitoraggio cartelle locali e accesso diretto cataloghi."],
+          ["Libreria prodotti e deduplica", "Vista griglia/tabella, import CSV/XLSX/XLS e unione sicura duplicati."],
+          ["Anteprima catalogo fornitore", "Parsing PDF/PPTX/DOCX/XLSX, modifica prezzi/MOQ ed estrazione immagini."],
+          ["CRM fornitori e storico prezzi", "Gestione contatti fabbrica, fasce MOQ e andamento storico prezzi."],
+          ["Libreria locale 50.000+ asset", "Cache WebP 320px, filtro colori dominanti e revisione con barra spaziatrice."],
+          ["Batch creativo e Upscale AI", "Preset FFmpeg, collage, scontorno, pulizia EXIF, watermark e 2×/4×."],
+          ["Consegna 1-Click verso valle", "Kit marketplace, timeline FCPXML per CapCut/Premiere, Eagle e HTML offline."],
+          ["Centro attività AI", "Schede punteggio prodotti AI, RapidOCR, sottotitoli Whisper e barcode."],
+          ["Probe 9 Tool, Clipper e RSS", "Rilevamento strumenti CLI, clipper 127.0.0.1 e feed RSS/RSSHub."],
+          ["Tema Scuro completo", "Temi Chiaro/Scuro/Sistema coerenti su ogni schermata con alto contrasto."]
+        ],
+        dl_kicker: "ULTIMA VERSIONE PREVIEW",
+        dl_title: "Pronto a gestire sourcing e libreria media in locale?",
+        dl_sub: "Un unico installer Windows NSIS include interfaccia desktop e motore locale. Gli aggiornamenti preservano database e file esistenti.",
+        dl_btn_main: "Scarica Installer (.exe)",
+        dl_btn_changelog: "Novità della v0.5.6",
+        spec_ver_k: "Versione",
+        spec_os_k: "Piattaforma",
+        spec_size_k: "Dimensione",
+        copy_btn: "Copia",
+        copied_btn: "Copiato!",
+        faq_kicker: "DOMANDE FREQUENTI",
+        faq_title: "Tutto quello che c'è da sapere",
+        faqs: [
+          ["A chi è rivolto CommerceCollector?", "A team di sourcing e-commerce, venditori internazionali e video editor che desiderano un'unica app Windows locale per raccogliere prodotti, estrarre immagini da cataloghi PDF, elaborare media in batch ed esportare in CapCut/Premiere (FCPXML) o Eagle."],
+          ["Serve una chiave API AI per usarlo?", "No. Catalogazione, estrazione lossless da PDF/Office, libreria asset, FFmpeg, upscale, CRM ed esportazioni funzionano al 100% in locale senza alcuna chiave API."],
+          ["Come vengono protetti i miei dati?", "Tutto resta in locale su SQLite e nella tua cartella di archivio. Le chiavi API opzionali sono cifrate via Windows DPAPI e il clipper locale 127.0.0.1 non legge mai i Cookie."],
+          ["Posso aggiornare una versione precedente senza perdere dati?", "Sì, l'installer NSIS aggiorna in-place con migrazioni SQLite automatiche mantenendo intatti prodotti, quotazioni e asset collegati."]
+        ],
+        contact_title: "Feedback, idee e contatti sviluppatore",
+        contact_sub: "Hai suggerimenti, richieste di funzionalità o segnalazioni? Scrivici via email, su GitHub Discussions o aggiungi WeChat:",
+        qr_note: "Scansiona QR WeChat (nota \"CommerceCollector\")",
+        footer_tag: "Workspace locale per sourcing e-commerce e asset creativi"
+      }
+    };
+
+    let currentLang = "en";
+    let currentSpot = 0;
+    let currentFilter = "all";
+    let heroMode = "light";
+    let lightboxIdx = 0;
+
+    function detectInitialLang() {
+      const params = new URLSearchParams(window.location.search);
+      const q = (params.get("lang") || "").toLowerCase();
+      if (I18N[q]) return q;
+      const saved = localStorage.getItem("cc_landing_lang");
+      if (saved && I18N[saved]) return saved;
+      const nav = (navigator.language || "en").toLowerCase();
+      if (nav.startsWith("zh")) return "zh";
+      if (nav.startsWith("ru")) return "ru";
+      if (nav.startsWith("ar")) return "ar";
+      if (nav.startsWith("it")) return "it";
+      return "en";
+    }
+
+    function renderSpotlight() {
+      const t = I18N[currentLang];
+      const item = t.spotlights[currentSpot];
+      const shotIdx = SPOT_SHOTS[currentSpot];
+      document.getElementById("spotImg").src = SHOTS[shotIdx].file;
+      document.getElementById("spotImg").alt = item.title;
+      document.getElementById("spotHeading").textContent = item.title;
+      document.getElementById("spotDesc").textContent = item.desc;
+      const ul = document.getElementById("spotBullets");
+      ul.innerHTML = item.bullets.map(b =>
+        `<li><span class="check-badge">✓</span><span>${b}</span></li>`
+      ).join("");
+      document.querySelectorAll(".spot-tab").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.spot) === currentSpot);
+      });
+    }
+
+    function renderGallery() {
+      const t = I18N[currentLang];
+      const grid = document.getElementById("galleryGrid");
+      grid.innerHTML = SHOTS.map((s, idx) => {
+        const [title, desc] = t.shots[idx];
+        const hidden = currentFilter !== "all" && s.cat !== currentFilter ? " hidden" : "";
+        return `
+          <article class="shot-card${hidden}" data-idx="${idx}" tabindex="0" role="button" aria-label="${title}">
+            <div class="shot-thumb">
+              <img src="${s.file}" alt="${title}" loading="lazy" />
+              <span class="shot-tag">${t.cats[s.cat]}</span>
+            </div>
+            <div class="shot-body">
+              <h3>${title}</h3>
+              <p>${desc}</p>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderFaq() {
+      const t = I18N[currentLang];
+      document.getElementById("faqList").innerHTML = t.faqs.map(([q, a], idx) => `
+        <details class="faq-item"${idx === 0 ? " open" : ""}>
+          <summary>${q}</summary>
+          <p>${a}</p>
+        </details>
+      `).join("");
+    }
+
+    function applyLanguage(lang) {
+      if (!I18N[lang]) lang = "en";
+      currentLang = lang;
+      localStorage.setItem("cc_landing_lang", lang);
+      const t = I18N[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+      document.documentElement.dir = t.dir;
+      document.title = t.pageTitle;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (!t[key]) return;
+        const span = el.querySelector(":scope > span:last-child");
+        if (span && el.querySelector(":scope > svg")) {
+          span.textContent = t[key];
+        } else {
+          el.textContent = t[key];
+        }
+      });
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      renderSpotlight();
+      renderGallery();
+      renderFaq();
+      if (document.getElementById("lightbox").classList.contains("open")) {
+        updateLightboxContent();
+      }
+    }
+
+    function updateLightboxContent() {
+      const t = I18N[currentLang];
+      const s = SHOTS[lightboxIdx];
+      const [title, desc] = t.shots[lightboxIdx];
+      document.getElementById("lbImg").src = s.file;
+      document.getElementById("lbImg").alt = title;
+      document.getElementById("lbTitle").textContent = title;
+      document.getElementById("lbDesc").textContent = desc;
+      document.getElementById("lbCounter").textContent = `${lightboxIdx + 1} / ${SHOTS.length}`;
+    }
+
+    function openLightbox(idx) {
+      lightboxIdx = (idx + SHOTS.length) % SHOTS.length;
+      updateLightboxContent();
+      document.getElementById("lightbox").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    // Event bindings
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    document.getElementById("heroLightBtn").addEventListener("click", () => {
+      heroMode = "light";
+      document.getElementById("heroImg").src = "./images/01-overview.webp";
+      document.getElementById("heroLightBtn").classList.add("active");
+      document.getElementById("heroDarkBtn").classList.remove("active");
+    });
+    document.getElementById("heroDarkBtn").addEventListener("click", () => {
+      heroMode = "dark";
+      document.getElementById("heroImg").src = "./images/12-dark-mode.webp";
+      document.getElementById("heroDarkBtn").classList.add("active");
+      document.getElementById("heroLightBtn").classList.remove("active");
+    });
+    document.getElementById("heroScreen").addEventListener("click", () => {
+      openLightbox(heroMode === "light" ? 0 : 11);
+    });
+
+    document.querySelectorAll(".spot-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentSpot = Number(btn.dataset.spot);
+        renderSpotlight();
+      });
+    });
+    document.getElementById("spotMedia").addEventListener("click", () => openLightbox(SPOT_SHOTS[currentSpot]));
+    document.getElementById("spotZoomBtn").addEventListener("click", () => openLightbox(SPOT_SHOTS[currentSpot]));
+
+    document.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll(".filter-pill").forEach(b => b.classList.toggle("active", b === btn));
+        renderGallery();
+      });
+    });
+
+    document.getElementById("galleryGrid").addEventListener("click", e => {
+      const card = e.target.closest(".shot-card");
+      if (card) openLightbox(Number(card.dataset.idx));
+    });
+    document.getElementById("galleryGrid").addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        const card = e.target.closest(".shot-card");
+        if (card) { e.preventDefault(); openLightbox(Number(card.dataset.idx)); }
+      }
+    });
+
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", () => openLightbox(lightboxIdx - 1));
+    document.getElementById("lbNext").addEventListener("click", () => openLightbox(lightboxIdx + 1));
+    document.getElementById("lightbox").addEventListener("click", e => {
+      if (e.target.id === "lightbox") closeLightbox();
+    });
+    document.addEventListener("keydown", e => {
+      if (!document.getElementById("lightbox").classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") openLightbox(lightboxIdx - 1);
+      else if (e.key === "ArrowRight") openLightbox(lightboxIdx + 1);
+    });
+
+    document.getElementById("copyShaBtn").addEventListener("click", async () => {
+      const sha = document.getElementById("shaCode").textContent.trim();
+      const btn = document.getElementById("copyShaBtn");
+      try {
+        await navigator.clipboard.writeText(sha);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = sha;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      btn.textContent = I18N[currentLang].copied_btn;
+      setTimeout(() => { btn.textContent = I18N[currentLang].copy_btn; }, 1800);
+    });
+
+    applyLanguage(detectInitialLang());
+  </script>
 </body>
 </html>
