@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CommerceCollector — Local-First E-Commerce Sourcing, Asset Hub &amp; AI Creative Desktop Workspace (Windows x64)</title>
+  <meta name="description" content="CommerceCollector is a local-first Windows desktop workspace for e-commerce product sourcing (1688, Taobao, Shopify, PDF/Office supplier catalogs), 50K+ media asset management, FFmpeg video batch processing, AI 2x/4x upscaling, CapCut/Premiere FCPXML export, Eagle/Notion packs, and AI product analytics." />
+  <meta name="keywords" content="CommerceCollector, e-commerce sourcing software, local-first digital asset manager, supplier PDF catalog image extractor, 1688 product collector, Shopify asset manager, CapCut FCPXML generator, Eagle alternative Windows, AI product scoring, batch image normalizer, Real-ESRGAN upscaler, offline HTML gallery" />
+  <link rel="canonical" href="https://kmm331752-ai.github.io/CommerceCollector/" />
+
+  <!-- OpenGraph / Twitter Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CommerceCollector — Local-First E-Commerce Sourcing &amp; Asset Hub (Windows x64)" />
+  <meta property="og:description" content="Collect products &amp; media, extract lossless images from supplier PDF/PPTX catalogs, curate 50K+ local assets, batch-process video/images &amp; export FCPXML / Eagle / offline HTML galleries." />
+  <meta property="og:url" content="https://kmm331752-ai.github.io/CommerceCollector/" />
+  <meta property="og:image" content="https://kmm331752-ai.github.io/CommerceCollector/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CommerceCollector — Local-First E-Commerce Sourcing &amp; Asset Hub" />
+  <meta name="twitter:description" content="Windows desktop workspace for product sourcing, PDF catalog extraction, 50K+ asset curation, AI 2x/4x upscaling &amp; CapCut FCPXML export." />
+  <meta name="twitter:image" content="https://kmm331752-ai.github.io/CommerceCollector/og-cover.png" />
+
+  <!-- Structured Data: SoftwareApplication + FAQPage for Google Rich Results & AI Search (GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "CommerceCollector",
+        "alternateName": "商品采集与分析助手",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "E-Commerce Sourcing & Digital Asset Management",
+        "operatingSystem": "Windows 10, Windows 11 (64-bit x64)",
+        "softwareVersion": "0.5.6-preview.20261228.2",
+        "url": "https://kmm331752-ai.github.io/CommerceCollector/",
+        "downloadUrl": "https://github.com/kmm331752-ai/CommerceCollector/releases/latest",
+        "releaseNotes": "https://github.com/kmm331752-ai/CommerceCollector/blob/main/CHANGELOG.md",
+        "screenshot": [
+          "https://kmm331752-ai.github.io/CommerceCollector/images/01-overview.webp",
+          "https://kmm331752-ai.github.io/CommerceCollector/images/04-product-library-grid.webp",
+          "https://kmm331752-ai.github.io/CommerceCollector/images/05-catalog-import-preview.webp",
+          "https://kmm331752-ai.github.io/CommerceCollector/images/08-workflow-process.webp",
+          "https://kmm331752-ai.github.io/CommerceCollector/images/09-workflow-export.webp"
+        ],
+        "featureList": [
+          "Multi-platform product & media collection (1688, Taobao, Tmall, Pinduoduo, Shopify, Schema.org storefronts, Bilibili, Xiaohongshu)",
+          "Supplier PDF, DOCX, PPTX, XLSX catalog parsing and lossless embedded original image extraction via pypdf",
+          "Local-first SQLite asset library with 320px WebP thumbnail cache and 11ms pagination on 50,000+ assets",
+          "Streaming HTTP 206 byte-range video playback (~160ms seek on 17-minute video)",
+          "Batch image normalization (crop, compress, strip EXIF, watermark), white/transparent cutout, AI 2x/4x upscaling with lineage",
+          "FFmpeg video batch processing (mute B-roll, MP3/WAV audio, 1080p MP4, covers, GIF) and PySceneDetect scene splitting",
+          "One-click exports: Taobao/Xiaohongshu/Amazon listing kits, CapCut/Premiere FCPXML timelines, Eagle/Notion packs, offline HTML galleries",
+          "Local RapidOCR text extraction, faster-whisper SRT subtitles, zxing-cpp barcode/QR scanning, and multi-model AI sourcing scorecards",
+          "Cookie-free 127.0.0.1 browser clipper bridge, RSS/RSSHub auto-sync, supplier CRM, price history, and online SQLite hot backup"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "CommerceCollector Developer",
+          "email": "mailto:l3254366784@outlook.com"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is CommerceCollector?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CommerceCollector is a local-first Windows desktop application that unifies e-commerce product sourcing, multi-platform media collection, supplier PDF/Office catalog image extraction, creative batch processing, AI product analysis, and editing/listing exports inside one local SQLite workspace."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does CommerceCollector extract original images from supplier PDF or PPTX catalogs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open Catalog Import from Product Library or Local Import to parse PDF, DOCX, PPTX, or XLSX catalogs into editable product and quote tables via MarkItDown, and click lossless image extraction to pull full-resolution embedded images directly via pypdf and Office media layers with automatic SHA-256 deduplication."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does CommerceCollector upload supplier prices or media to the cloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. CommerceCollector is 100% local-first. All products, supplier quotes, images, videos, and SQLite databases stay on your Windows PC with built-in online hot backup and Windows DPAPI encryption for optional AI API keys."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can CommerceCollector export directly to CapCut, Premiere Pro, Eagle, or offline review galleries?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. From the Asset Library Workflow Hub, you can export standard FCPXML timelines for CapCut, Premiere Pro, and Final Cut Pro, Eagle library packs, Notion/Feishu packs, marketplace listing kits (Taobao, Xiaohongshu, Amazon/Shopify), and self-contained offline HTML delivery galleries."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #263449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --brand: #3b82f6;
+      --brand-2: #22c55e;
+      --accent: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top right, #1e293b 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 20px; color: #fff; letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    .hero { text-align: center; padding: 56px 0 36px; }
+    .pill {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16); color: #93c5fd; font-size: 13px; font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(32px, 5vw, 50px); margin: 0 0 14px; line-height: 1.15; letter-spacing: -0.02em; }
+    .subtitle { max-width: 760px; margin: 0 auto 28px; color: var(--muted); font-size: 17px; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px;
+      border-radius: 10px; font-weight: 700; font-size: 15px; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--brand-2); color: #052e16; }
+    .btn-primary:hover { background: #4ade80; text-decoration: none; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { border-color: #60a5fa; text-decoration: none; }
+    .hero-shot {
+      width: 100%; border-radius: 14px; border: 1px solid var(--border);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px; margin: 36px 0 56px;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; text-align: center;
+    }
+    .stat strong { display: block; font-size: 26px; color: #fff; }
+    .stat span { font-size: 13px; color: var(--muted); }
+    h2 { font-size: 28px; margin: 48px 0 20px; text-align: center; }
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card img { width: 100%; height: auto; display: block; border-bottom: 1px solid var(--border); }
+    .card-body { padding: 16px 18px; }
+    .card-body h3 { margin: 0 0 6px; font-size: 17px; color: #fff; }
+    .card-body p { margin: 0; font-size: 14px; color: var(--muted); }
+    .faq { max-width: 820px; margin: 0 auto 56px; display: grid; gap: 12px; }
+    details {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 18px;
+    }
+    summary { cursor: pointer; font-weight: 700; color: #fff; }
+    details p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
+    .contact {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 28px; display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 24px; margin-bottom: 56px;
+    }
+    .qr { width: 150px; border-radius: 10px; background: #fff; padding: 6px; }
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 0 40px;
+      text-align: center; color: var(--muted); font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">CommerceCollector</div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Visual Tour</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/README.zh-CN.md">简体中文</a>
+        <a href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/README.ru.md">Русский</a>
+        <a href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/README.ar.md">العربية</a>
+        <a href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/README.it.md">Italiano</a>
+        <a href="https://github.com/kmm331752-ai/CommerceCollector">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Windows 10 / 11 x64 · Local-First Desktop Workspace · v0.5.6 Preview</span>
+      <h1>E-Commerce Sourcing, Asset Hub &amp; AI Creative Workflows — 100% Local.</h1>
+      <p class="subtitle">
+        Collect products and media across 1688, Taobao, Shopify &amp; social platforms, extract lossless original images from supplier PDF/PPTX catalogs, curate 50,000+ local assets, batch-process video &amp; AI 2x/4x upscales, and export directly to CapCut/Premiere FCPXML, Eagle, Notion &amp; offline HTML galleries.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/kmm331752-ai/CommerceCollector/releases/latest">Download Windows x64 Installer</a>
+        <a class="btn btn-secondary" href="https://github.com/kmm331752-ai/CommerceCollector">View on GitHub</a>
+        <a class="btn btn-secondary" href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/CHANGELOG.md">What's New</a>
+      </div>
+      <img class="hero-shot" src="./images/01-overview.webp" alt="CommerceCollector Windows desktop workspace overview" />
+    </section>
+
+    <section class="stats" aria-label="Benchmarked metrics">
+      <div class="stat"><strong>11–12 ms</strong><span>SQLite pagination on 50,000+ assets</span></div>
+      <div class="stat"><strong>~160 ms</strong><span>HTTP 206 byte-range seek on 17-min video</span></div>
+      <div class="stat"><strong>9 CLI Tools</strong><span>Built-in + optional yt-dlp, FFmpeg, Real-ESRGAN</span></div>
+      <div class="stat"><strong>100% Local</strong><span>SQLite hot backup &amp; DPAPI key encryption</span></div>
+    </section>
+
+    <section id="features">
+      <h2>Visual Feature Tour</h2>
+      <div class="gallery">
+        <article class="card">
+          <img src="./images/02-url-collection.webp" alt="Multi-platform URL collection and routing" loading="lazy" />
+          <div class="card-body">
+            <h3>Multi-Platform URL Collection</h3>
+            <p>Auto-routes 1688, Taobao, Tmall, Pinduoduo, Shopify/Schema.org storefronts, Bilibili &amp; Xiaohongshu with host throttling and resumable downloads.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="./images/04-product-library-grid.webp" alt="Product library grid view" loading="lazy" />
+          <div class="card-body">
+            <h3>Product Library &amp; Safe Deduplication</h3>
+            <p>Grid/Table views, CSV/XLSX/XLS bulk import, non-destructive duplicate merge, cross-platform matching, supplier CRM &amp; price history.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="./images/05-catalog-import-preview.webp" alt="Supplier PDF and Office catalog import preview" loading="lazy" />
+          <div class="card-body">
+            <h3>Supplier Catalog &amp; Lossless PDF Image Extraction</h3>
+            <p>Parse PDF/DOCX/PPTX/XLSX quote catalogs into editable tables and extract embedded high-res originals via pypdf with SHA-256 deduplication.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="./images/07-asset-library-grid.webp" alt="High-speed local asset library grid" loading="lazy" />
+          <div class="card-body">
+            <h3>High-Speed Asset Library &amp; Color Search</h3>
+            <p>320px WebP LRU thumbnail cache, dominant color palette filters, smart collections, RapidOCR confirmation, and Spacebar fast review.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="./images/08-workflow-process.webp" alt="Batch video processing, collages and AI 2x/4x upscaling" loading="lazy" />
+          <div class="card-body">
+            <h3>Creative Toolbox &amp; AI 2×/4× Upscaling</h3>
+            <p>FFmpeg video batch (mute B-roll, MP3/WAV, MP4, GIF), moodboards/detail strips, cutout, EXIF strip/watermark, and Real-ESRGAN/Lanczos upscaling.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="./images/09-workflow-export.webp" alt="One-click platform kits, FCPXML, Eagle and offline HTML gallery export" loading="lazy" />
+          <div class="card-body">
+            <h3>One-Click Downstream Delivery</h3>
+            <p>Export Taobao/Xiaohongshu/Amazon listing kits, CapCut/Premiere FCPXML timelines, Eagle/Notion packs &amp; offline HTML galleries.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="./images/11-settings-tools-rss.webp" alt="9-tool probe, cookie-free clipper bridge and RSS sync" loading="lazy" />
+          <div class="card-body">
+            <h3>9-Tool Probe · Cookie-Free Clipper · RSS Sync</h3>
+            <p>Loopback 127.0.0.1 browser clipper bridge (zero cookie reading), 9 CDN original-image upgraders, RSS/RSSHub auto-sync &amp; hot folders.</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="./images/12-dark-mode.webp" alt="CommerceCollector Dark Theme showcase" loading="lazy" />
+          <div class="card-body">
+            <h3>Dark Theme &amp; Local Privacy</h3>
+            <p>Full Light/Dark/System themes, SQLite online hot backup/restore, redacted diagnostics, DPAPI credential storage &amp; unified SSRF guards.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>What is CommerceCollector best used for?</summary>
+          <p>E-commerce sourcing teams, cross-border sellers, short-video editors, and visual merchandisers who want one local Windows app to collect products/media, extract supplier PDF catalog images, run batch video/image processing, compare suppliers with AI, and export directly to CapCut/Premiere (FCPXML), Eagle, or marketplace kits.</p>
+        </details>
+        <details>
+          <summary>Do I need an AI API key to use CommerceCollector?</summary>
+          <p>No. Product cataloging, PDF/Office image extraction, local asset management, batch normalization, cutouts, AI/Lanczos upscaling, FFmpeg video processing, FCPXML/Eagle/offline HTML exports, supplier CRM, and price history all work 100% locally without any API key.</p>
+        </details>
+        <details>
+          <summary>How is my data stored and protected?</summary>
+          <p>Everything is stored locally in SQLite and your chosen archive folder. API keys are encrypted via Windows DPAPI, the browser clipper bridge listens strictly on 127.0.0.1 with Bearer tokens and never reads cookies, and online hot backups let you migrate or restore safely.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div>
+        <h2 style="margin:0 0 8px;text-align:left;font-size:22px;">Feedback, Ideas &amp; Contact Developer</h2>
+        <p style="margin:0 0 12px;color:var(--muted);">Have feature ideas, workflow suggestions, or bug reports? Reach out directly:</p>
+        <p style="margin:0 0 6px;"><strong>Email:</strong> <a href="mailto:l3254366784@outlook.com">l3254366784@outlook.com</a></p>
+        <p style="margin:0 0 6px;"><strong>GitHub:</strong> <a href="https://github.com/kmm331752-ai/CommerceCollector/discussions">Discussions</a> · <a href="https://github.com/kmm331752-ai/CommerceCollector/issues">Issues</a></p>
+        <p style="margin:0;font-size:13px;color:var(--muted);">Latest SHA-256: <code>CE81B0A499AACF1D4D8A29F16742A81CC36256534E732754C7B55411BF7EB8CA</code></p>
+      </div>
+      <div style="text-align:center;">
+        <img class="qr" src="./images/wechat-qr.png" alt="Developer WeChat QR Code" />
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;">WeChat (note "CommerceCollector")</div>
+      </div>
+    </section>
+
+    <footer>
+      CommerceCollector · <a href="./llms.txt">llms.txt</a> · <a href="https://github.com/kmm331752-ai/CommerceCollector/blob/main/LICENSE">LICENSE</a> · <a href="https://github.com/kmm331752-ai/CommerceCollector/releases/latest">Latest Release</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kmm331752-ai.github.io/CommerceCollector/sitemap.xml

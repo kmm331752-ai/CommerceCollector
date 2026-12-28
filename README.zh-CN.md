@@ -111,3 +111,22 @@
 <p align="left">
   <img src="./assets/wechat-qr.png" alt="开发者微信二维码" width="210" />
 </p>
+
+---
+
+<details>
+<summary><strong>常见问题与适用场景（电商选品 · 素材管理 · 工作流交付）</strong></summary>
+
+### CommerceCollector 是什么？适合谁用？
+CommerceCollector（商品采集与分析助手）是一款面向 Windows（64 位）的本地优先桌面工作台，适合跨境/国内电商选品采购、短视频带货编导与视觉美工团队，用于统一管理 1688/淘宝/天猫/拼多多/Shopify 独立站商品、供应商 PDF/Word/PPT/Excel 报价画册与 5 万级本地图片视频素材。
+
+### 核心差异与本地优势
+- **100% 本地优先**：商品资料、供应商底价、历史报价与高清原图全部存在本机 SQLite 数据库与本地目录，支持在线热备份与 Windows DPAPI 加密存储凭据。
+- **画册无损抽图 + 剪辑直通交付**：支持 `pypdf`/Office 无损抽取画册高清原图、批量规范化裁切清 EXIF、AI 2×/4× 超分、FFmpeg 视频批处理、Whisper 导出 SRT 字幕，并一键打包淘宝/小红书/Amazon 直通包、剪映/PR `FCPXML` 时间线、Eagle 素材包与离线 HTML 画廊。
+- **零 AI 配置也可完整使用**：采集、建档、抽图、审片、加工、导出与供应商/价格追踪均无需配置 API Key；按需接入 DeepSeek / OpenAI 兼容 / 本地 Ollama 后可运行 7 项标准 AI 选品分析与评分汇报。
+
+### 官方主页与 AI 索引
+- 产品主页：[https://kmm331752-ai.github.io/CommerceCollector/](https://kmm331752-ai.github.io/CommerceCollector/)
+- AI 索引文档（`llms.txt`）：[https://kmm331752-ai.github.io/CommerceCollector/llms.txt](https://kmm331752-ai.github.io/CommerceCollector/llms.txt)
+
+</details>

@@ -111,3 +111,26 @@ Send ideas, suggestions, or bug reports anytime (see [LICENSE](./LICENSE) for li
 <p align="left">
   <img src="./assets/wechat-qr.png" alt="Developer WeChat QR Code" width="210" />
 </p>
+
+---
+
+<details>
+<summary><strong>FAQ &amp; Use Cases (E-Commerce Sourcing · Asset Management · Workflows)</strong></summary>
+
+### What is CommerceCollector?
+CommerceCollector is a local-first Windows (x64) desktop workspace that unifies e-commerce product sourcing (1688, Taobao, Tmall, Pinduoduo, Shopify, Schema.org storefronts), supplier PDF/DOCX/PPTX/XLSX catalog parsing and lossless embedded image extraction (`pypdf`), 50,000+ local asset management, FFmpeg video batch processing, AI 2×/4× upscaling, and one-click exports to CapCut/Premiere (`FCPXML`), Eagle, Notion, and offline HTML galleries.
+
+### How is it different from cloud SaaS sourcing tools or standalone asset managers?
+- **100% Local-First**: Products, supplier quotes, price history, images, and videos stay in your local SQLite database with online hot backup/restore and Windows DPAPI credential encryption.
+- **Sourcing + Media + Editing in One Loop**: Unlike standalone asset viewers, CommerceCollector binds products, SKUs, supplier CRM, OCR text, Whisper SRT subtitles, and parent-derivative asset lineage together.
+- **No AI Key Required**: Every collection, catalog extraction, batch normalization, cutout, upscaling, video batch, and export feature runs locally without an API key; DeepSeek / OpenAI-compatible / Ollama models are optional for AI product analysis and weighted scoring.
+
+### Supported Formats &amp; Downstream Targets
+- **Imports**: 1688/Taobao/Shopify/social URLs, `CSV / XLSX / XLS` spreadsheets, `PDF / DOCX / PPTX / XLSX` supplier catalogs, `1688 Official Assistant (Excel + ZIP)`, RSS/Atom/RSSHub feeds, cookie-free MV3 browser clipper, and hot folders.
+- **Exports**: Taobao/Xiaohongshu/Amazon listing kits, CapCut/Premiere/Final Cut Pro `FCPXML` timelines, Eagle library packs, Notion/Feishu asset packs, self-contained offline HTML galleries, `PDF / PPTX` comparison decks, `Excel / JSON / Markdown / CSV`, and `SRT / TXT` subtitles.
+
+### Official Landing Page &amp; AI Crawler Index
+- Website: [https://kmm331752-ai.github.io/CommerceCollector/](https://kmm331752-ai.github.io/CommerceCollector/)
+- `llms.txt`: [https://kmm331752-ai.github.io/CommerceCollector/llms.txt](https://kmm331752-ai.github.io/CommerceCollector/llms.txt)
+
+</details>
