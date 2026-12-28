@@ -1,0 +1,25 @@
+Copyright (c) 2026 CommerceCollector Author (l3254366784@outlook.com).
+All Rights Reserved.
+
+This repository is strictly for distributing pre-built binary installers,
+release notes, and collecting user feedback for CommerceCollector.
+
+1. Closed-Source Notice:
+   The source code of CommerceCollector is proprietary and is NOT open source.
+
+2. Permitted Use:
+   You may download and install the official installer from this repository's
+   GitHub Releases for personal or internal evaluation/use.
+
+3. Restrictions:
+   Without prior written permission from the author, you may not:
+   - Reverse engineer, decompile, or disassemble the software;
+   - Redistribute, repackage, mirror, or resell the installer or bundled binaries;
+   - Remove or alter any copyright or attribution notices.
+
+4. Disclaimer:
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR
+   OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
+
+Contact: l3254366784@outlook.com
