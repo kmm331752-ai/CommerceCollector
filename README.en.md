@@ -10,7 +10,7 @@
 
 <p align="center">
   <strong>Local-First E-Commerce Sourcing · Multi-Platform Asset Hub · Batch Creative Toolbox · AI Analytics (Windows x64)</strong><br/>
-  <sub>Official Closed-Source Distribution Portal · Windows Installers & Update Breakdowns Only · Source Code Not Open Source</sub>
+  <sub>Official Windows Release Hub · Installers, Update Breakdowns & Community Feedback</sub>
 </p>
 
 <p align="center">
@@ -102,7 +102,7 @@ Light/Dark/System themes; benchmarked at **11–12 ms pagination** on 10,000+ pr
 
 ## Feedback & Contact Developer
 
-Closed-source software ([All Rights Reserved](./LICENSE)). Send ideas, suggestions, or bug reports anytime:
+Send ideas, suggestions, or bug reports anytime (see [LICENSE](./LICENSE) for license terms):
 
 - **Email**: [`l3254366784@outlook.com`](mailto:l3254366784@outlook.com)
 - **GitHub Issues**: [Open an Issue](https://github.com/kmm331752-ai/CommerceCollector/issues)

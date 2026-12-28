@@ -10,7 +10,7 @@
 
 <p align="center">
   <strong>Sourcing E-Commerce Local-First · Hub Asset Multipiattaforma · Toolbox Creativo Batch · AI Analytics (Windows x64)</strong><br/>
-  <sub>Portale Ufficiale Closed-Source · Solo Installer Windows e Note di Aggiornamento · Codice Sorgente Non Open Source</sub>
+  <sub>Hub Ufficiale Release Windows · Installer, Note di Aggiornamento e Feedback</sub>
 </p>
 
 <p align="center">
@@ -102,7 +102,7 @@ Paginazione **11–12 ms** su 10.000+ prodotti / 50.000+ asset, **backup a caldo
 
 ## Contatti dello sviluppatore
 
-Software **closed-source** ([All Rights Reserved](./LICENSE)). Invia idee, suggerimenti o segnalazioni:
+Invia idee, suggerimenti o segnalazioni in qualsiasi momento (vedi [LICENSE](./LICENSE) per i termini di licenza):
 
 - **Email**: [`l3254366784@outlook.com`](mailto:l3254366784@outlook.com)
 - **GitHub Issues**: [Apri una segnalazione](https://github.com/kmm331752-ai/CommerceCollector/issues)

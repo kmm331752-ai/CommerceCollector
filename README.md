@@ -10,7 +10,7 @@
 
 <p align="center">
   <strong>本地优先的电商选品 · 多平台素材采集 · 创意批处理 · AI 决策 Windows 桌面工作台</strong><br/>
-  <sub>闭源软件官方发布页 · 仅分发 Windows 安装包与更新解析 · 不包含源代码</sub>
+  <sub>官方 Windows 安装包发布页 · 版本更新解析与用户反馈社区</sub>
 </p>
 
 <p align="center">
@@ -102,7 +102,7 @@
 
 ## 联系开发者与建议反馈
 
-本软件**不开源**（[All Rights Reserved](./LICENSE)）。有任何功能想法、改进建议或 Bug 反馈，欢迎联系：
+有任何功能想法、改进建议或 Bug 反馈，欢迎随时联系开发者（许可条款见 [LICENSE](./LICENSE)）：
 
 - **Email**：[`l3254366784@outlook.com`](mailto:l3254366784@outlook.com)
 - **GitHub Issues**：[提交建议 / 反馈](https://github.com/kmm331752-ai/CommerceCollector/issues)
