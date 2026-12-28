@@ -5,6 +5,27 @@
 
 ---
 
+## [v0.5.6-preview.20261228.2] — 2026-12-28
+
+### 本次更新解析（更新了什么）
+
+#### 1. 问题修复（高 DPI 界面显示缺陷）
+- **修复画册导入预览表格在 150% / 200% 高 DPI 缩放下的数值截断**：
+  - 此前在 150% / 200% 系统缩放下，「供应商画册批量建档」预览行中的起订量列宽较窄（`70px`），导致未聚焦状态下实际起订量 `200` 仅可见 `20`（虽数据库写入正确，但容易造成人工核对采购数量误判）。
+  - 本版已将画册预览表列宽调整为 **货号 `120px`、单价 `120px`（输入框最小 `100px`）、币种 `84px`、起订量 `112px`（输入框最小 `94px`）**，收紧单元格与输入框左右内边距并启用等宽数字（`tabular-nums`）。
+  - 实机 150%（`1280×720`）与 200%（`960×540`）高 DPI 复验：`35`、`200`、`1289.75`、`10000` 均无需点击即可完整清晰辨识，页面零横向溢出。
+- **修复开发测试脚本路径兼容性**：桌面端 IPC 校验单测改为基于脚本位置解析路径，在任意工作目录运行均可稳定通过。
+
+#### 2. 安装包校验（SHA-256）
+- **安装包**：`CommerceCollector-Setup-0.5.6-preview-x64.exe`（598,656,227 bytes）
+- **SHA-256**：`CE81B0A499AACF1D4D8A29F16742A81CC36256534E732754C7B55411BF7EB8CA`
+
+### English Summary (What Changed)
+- **Fixed High-DPI Numeric Truncation**: Widened the supplier catalog preview table columns (SKU `120px`, Price `120px`, Currency `84px`, MOQ `112px`) with compact padding and `tabular-nums` so unfocused values like `200`, `10000`, `35`, and `1289.75` render completely at both 150% and 200% Windows DPI scaling with zero clipping.
+- **SHA-256**: `CE81B0A499AACF1D4D8A29F16742A81CC36256534E732754C7B55411BF7EB8CA`
+
+---
+
 ## [v0.5.6-preview.20261228] — 2026-12-28
 
 ### 本次更新解析（中文 · What Changed）

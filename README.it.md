@@ -94,7 +94,7 @@ Paginazione **11–12 ms** su 10.000+ prodotti / 50.000+ asset, **backup a caldo
 ## Download
 
 - **Installer**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-0.5.6-preview-x64.exe`, Windows 10/11 x64, ~571 MB)
-- **SHA-256**: `61321C505EFC2CEF742EBEC726130B9B0148CF70FD39A6FED0153FE23302AB27`
+- **SHA-256**: `CE81B0A499AACF1D4D8A29F16742A81CC36256534E732754C7B55411BF7EB8CA`
 - **Dettaglio aggiornamenti**: consulta **[CHANGELOG.md](./CHANGELOG.md)** per vedere cosa cambia in ogni rilascio.
 - *Nota: se compare SmartScreen, clicca «Ulteriori informazioni → Esegui comunque».*
 
