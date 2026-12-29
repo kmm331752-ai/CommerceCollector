@@ -4,6 +4,7 @@
 
 ## Canonical Links
 - Homepage: https://kmm331752-ai.github.io/CommerceCollector/
+- Interactive Illustrated Tutorial (5 Languages): https://kmm331752-ai.github.io/CommerceCollector/#tutorial
 - GitHub Repository: https://github.com/kmm331752-ai/CommerceCollector
 - Latest Windows x64 Installer: https://github.com/kmm331752-ai/CommerceCollector/releases/latest
 - Update Breakdown / Changelog: https://github.com/kmm331752-ai/CommerceCollector/blob/main/CHANGELOG.md
@@ -29,10 +30,10 @@
 - Privacy & Security: 100% local-first SQLite with online hot backup/restore, Windows DPAPI encrypted API keys, redacted diagnostics export, loopback-only clipper bridge, unified public IPv4/IPv6 & fail-closed DNS SSRF protection, and zero CAPTCHA/login/anti-bot bypasses.
 
 ## Latest Release
-- Version: v0.7.0 (Windows 10/11 64-bit x64)
-- Installer: CommerceCollector-Setup-0.7.0-x64.exe (600,328,685 bytes)
-- SHA-256: 7ECDEE28A967155A3B339B5E8E400FF87668F8F8E1C2041EACD683AEB4B720C2
-- Highlights: In-app update downloader & SHA-256 verifier, persisted sqlite-vec visual search index, native PSD & HEIC/HEIF support, Pro Studio (IOPaint LaMa / OpenCV brush watermark removal, auto-editor / FFmpeg FCPXML silence cut, Demucs / FFmpeg vocal & BGM stem separation, BiRefNet ONNX cutouts), interactive Visual Moodboard canvas with PNG export, authenticated read-only local MCP Server (Claude/Cursor), 11-tool setup wizard, Chrome/Edge Clipper packager, bilingual zh-CN/en-US UI, and Electron Fuses binary hardening.
+- Version: v0.7.1 (Windows 10/11 64-bit x64)
+- Installer: CommerceCollector-Setup-0.7.1-x64.exe (600,335,442 bytes)
+- SHA-256: 1DA485ABA7BF5F653D6BD4C78E907B8FBADCFC51786163DB32E1B74CAFC61931
+- Highlights: Upgraded 6-chapter interactive in-app tutorial with deep page jumps & copyable MCP JSON, 5-language illustrated website tutorial (#tutorial), automated GitHub 5-release retention policy, plus in-app update downloader & SHA-256 verifier, persisted sqlite-vec visual search index, native PSD & HEIC/HEIF support, Pro Studio (IOPaint LaMa / OpenCV brush watermark removal, auto-editor / FFmpeg FCPXML silence cut, Demucs / FFmpeg vocal & BGM stem separation, BiRefNet ONNX cutouts), interactive Visual Moodboard canvas with PNG export, authenticated read-only local MCP Server (Claude/Cursor), 11-tool setup wizard, Chrome/Edge Clipper packager, bilingual zh-CN/en-US UI, and Electron Fuses binary hardening.
 
 ## Contact
 - Email: l3254366784@outlook.com

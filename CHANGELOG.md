@@ -5,6 +5,26 @@
 
 ---
 
+## [v0.7.1] — 2026-12-29
+
+### 本次更新解析（更新了什么）
+- **软件内置教程全面升级（6 章交互式详细图文手册）**：替换原先简略卡片，全新内置 6 大实战章节（3 分钟上手、多平台采集与无 Cookie 剪藏/RSS、供应商 PDF 画册无损抽图、5 万级素材库与 Pro Studio 精修交付、本地只读 MCP 接入 Claude/Cursor 与 11 项工具探测向导、应用内准自动更新与热备份），支持一键直达对应功能页面、快捷键速查与 MCP JSON 一键复制。
+- **官网落地页新增 5 语言详细图文教程专区**：官网新增 `#tutorial` 互动教程板块（支持 English / 简体中文 / Русский / العربية / Italiano），配备真实 Windows 实机截图灯箱与软件内「官网教程」直达链接。
+- **GitHub Releases 自动 5 版本保留机制**：上线自动化工作流（`Keep Only Latest 5 Releases`），每次发版自动仅保留最近 5 个正式版本并清理更早的历史包与标签，让下载页保持清爽明确。
+- **完整继承 `v0.7.0` 全部核心能力**：应用内准自动更新（下载 + SHA-256 校验 + 一键拉起覆盖安装）、4 层防逆向与完整性保护（Electron Fuses + 启动期 SHA-256 校验）、`sqlite-vec` 全库以图搜图、PSD/HEIC 原生支持、Pro Studio 工具箱、视觉白板与本地只读 MCP Server。
+
+#### 安装包校验（SHA-256）
+- **安装包**：`CommerceCollector-Setup-0.7.1-x64.exe`（600,335,442 bytes，约 572.5 MB）
+- **SHA-256**：`1DA485ABA7BF5F653D6BD4C78E907B8FBADCFC51786163DB32E1B74CAFC61931`
+
+### English Summary (What Changed in v0.7.1)
+- **Upgraded 6-Chapter Interactive In-App Tutorial**: Replaces the minimal cards with a full 6-chapter walkthrough covering Quick Start, Multi-Platform Collection & Clipper, Lossless Supplier PDF Extraction, 50K+ Asset Hub & Pro Studio, Local Read-Only MCP (`Claude`/`Cursor`) + 11-Tool Wizard, and In-App Updates / Hot Backup—complete with one-click deep page jumps and copyable MCP JSON.
+- **Official Website 5-Language Illustrated Tutorial (`#tutorial`)**: Added a dedicated interactive 6-chapter tutorial section on the landing page with clickable real Windows screenshots across EN / ZH / RU / AR / IT.
+- **Automated 5-Release Retention Policy**: GitHub Actions automatically retains only the 5 most recent published releases and prunes older installers & tags.
+- **SHA-256**: `1DA485ABA7BF5F653D6BD4C78E907B8FBADCFC51786163DB32E1B74CAFC61931`
+
+---
+
 ## [v0.7.0] — 2026-12-29
 
 ### 本次更新解析（更新了什么）
