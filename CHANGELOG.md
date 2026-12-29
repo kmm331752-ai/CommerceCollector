@@ -5,6 +5,46 @@
 
 ---
 
+## [v0.7.0] — 2026-12-29
+
+### 本次更新解析（更新了什么）
+
+#### 1. 核心新能力（Pro Studio 创意生态 · 视觉索引 · 准自动更新）
+- **应用内一键检查更新 + 下载 + SHA-256 校验 + 拉起覆盖安装（准自动更新）**：
+  - 在「设置 → 高级」直连 GitHub Releases，支持应用内流式下载安装包并显示实时进度条、Windows PE 二进制校验与 SHA-256 实时比对，校验通过后一键拉起 NSIS 覆盖安装并自动退出当前程序（原有本地数据库与设置 100% 完整保留），并原生兼容本机 TUN Fake-IP 代理环境。
+- **全库持久化视觉索引（`sqlite-vec`）+ Photoshop `.psd` & iPhone `.heic`/`.heif` 全链路原生支持**：
+  - 全库以图搜图将特征签名持久化至 SQLite，支持大库秒搜与一键重建索引；`.psd` / `.heic` / `.heif` 可直接生成缩略图、全图预览、参与以图搜图、主色提取、抠图与白板排版。
+- **Pro Studio 图像 / 视频二创工具箱**：
+  - **涂抹去水印 / 去杂物**：素材详情新增画笔蒙版弹窗，配置本地 `IOPaint (LaMa)` 时调用 AI 消除，未安装时内置 OpenCV Telea 即刻生效并保留母子衍生谱系；
+  - **口播视频自动去气口**：支持外接 `auto-editor` CLI 或内置 FFmpeg `silencedetect` 兜底，一键导出剪映 / DaVinci / Premiere 通用 `FCPXML 1.9` 时间线或直出 `MP4`；
+  - **人声 / BGM 音轨分离**：支持外接 `demucs` CLI 或内置 FFmpeg 声道滤除兜底，独立导出人声与伴奏 `.wav`；
+  - **下一代抠图权重支持**：优先识别 `birefnet-general.onnx` / `rmbg-2.0.onnx`（1024×1024）高精度抠图。
+- **自由拖拽「选品视觉白板 / 情绪板」**：
+  - 素材库新增 2D 自由排版白板，支持素材卡片与便签拖拽整理、SQLite 持久化保存与高清 PNG 一键导出。
+- **本地只读 MCP Server（连接 Claude / Cursor）**：
+  - 在现有 `127.0.0.1` 剪藏桥接上新增 Bearer Token 鉴权的 `POST /mcp` JSON-RPC 2.0 端点，暴露 5 个严格只读查询工具（`search_products` / `get_product_detail` / `search_assets` / `list_suppliers` / `get_library_stats`），设置页可一键复制 MCP 配置 JSON，零写入、零磁盘路径泄露。
+- **顶部官方快捷入口 + 11 项工具配置向导 + 剪藏扩展一键打包 + 桌面端中/英双语切换**：
+  - 顶部导航栏新增「官网」「教程」「更新日志」「联系开发者（内置微信二维码与邮箱）」快捷入口；
+  - 工具向导升级为 11 项一键检测与定位（新增 `auto-editor`、`demucs` 及 `IOPaint` 本地服务配置）；支持 Chrome/Edge 剪藏扩展一键导出目录或 ZIP，以及中/英双语界面即时切换。
+
+#### 2. 安全加固与稳定性提升
+- **多层防篡改与运行时加固**：启用 Electron Fuses 二进制熔断（禁用 `ELECTRON_RUN_AS_NODE` / `NODE_OPTIONS` / `--inspect` 挂载，开启 `EmbeddedAsarIntegrityValidation` 与 `OnlyLoadAppFromAsar`）、启动期 `app.asar` / `engine.exe` / `base_library.zip` 三重 SHA-256 完整性校验、生产包去除 SourceMap 与禁用 DevTools、PyInstaller `--optimize 2` 字节码裁剪及打包生产态 RPC 堆栈脱敏。
+- **安全边界收紧**：`IOPaint` 地址严格限定本机回环并禁止 3xx SSRF 跳转；MCP 服务强制本机 `Host` 头防 DNS 重绑定与错误脱敏；无音轨视频前置友好提示 `video_has_no_audio_track`。
+
+#### 3. 安装包校验（SHA-256）
+- **安装包**：`CommerceCollector-Setup-0.7.0-x64.exe`（600,328,685 bytes，约 572.5 MB）
+- **SHA-256**：`7ECDEE28A967155A3B339B5E8E400FF87668F8F8E1C2041EACD683AEB4B720C2`
+
+### English Summary (What Changed in v0.7.0)
+- **In-App Quasi-Auto-Updater**: Check GitHub Releases inside Settings, stream-download the installer with live progress & PE/SHA-256 verification, and launch one-click overwrite upgrade cleanly (zero data loss, TUN proxy friendly for official GitHub hosts).
+- **Persisted Visual Search (`sqlite-vec`) + Native PSD / HEIC Support**: Full-library reverse image search persisted in SQLite; native thumbnail, preview, color palette, cutout, moodboard, and search support for `.psd`, `.heic`, and `.heif`.
+- **Pro Studio Suite & Visual Moodboard**: Brush watermark removal (`IOPaint LaMa` / built-in OpenCV Telea with asset lineage), talking-head silence cutter (`auto-editor` / FFmpeg `FCPXML 1.9` & MP4), vocal/BGM stem separator (`demucs` / FFmpeg), `BiRefNet`/`RMBG-2.0` ONNX recognition, optional `Docling` parser, and drag-and-drop Visual Moodboard with Hi-Res PNG export.
+- **Local Read-Only MCP Server & Bilingual Polish**: Authenticated `127.0.0.1` `POST /mcp` JSON-RPC 2.0 endpoint (5 read-only catalog/asset/supplier tools, one-click Copy MCP Config for Claude/Cursor), 11-tool setup wizard, Chrome/Edge Clipper packager, zh-CN / en-US UI switcher, and topbar Website / Guide / Changelog / Contact Developer shortcuts.
+- **Binary Hardening**: Electron Fuses (`RunAsNode=false`, `EmbeddedAsarIntegrityValidation=true`, `OnlyLoadAppFromAsar=true`), startup SHA-256 integrity manifest check, stripped production sourcemaps & DevTools, and PyInstaller `-OO` with stripped RPC tracebacks.
+- **SHA-256**: `7ECDEE28A967155A3B339B5E8E400FF87668F8F8E1C2041EACD683AEB4B720C2`
+
+---
+
 ## [v0.5.6-preview.20261228.2] — 2026-12-28
 
 ### 本次更新解析（更新了什么）

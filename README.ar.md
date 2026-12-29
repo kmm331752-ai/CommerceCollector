@@ -139,8 +139,8 @@
 
 ## التحميل
 
-- **ملف التثبيت**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-0.5.6-preview-x64.exe`، لنظام Windows 10/11 64-bit، ~571 ميجابايت)
-- **SHA-256**: `CE81B0A499AACF1D4D8A29F16742A81CC36256534E732754C7B55411BF7EB8CA`
+- **ملف التثبيت**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-0.7.0-x64.exe`، لنظام Windows 10/11 64-bit، ~572.5 ميجابايت)
+- **SHA-256**: `7ECDEE28A967155A3B339B5E8E400FF87668F8F8E1C2041EACD683AEB4B720C2`
 - **تفاصيل التحديثات**: راجع **[CHANGELOG.md](./CHANGELOG.md)** لمعرفة ما تم تحديثه في كل إصدار.
 - *ملاحظة: عند ظهور تنبيه SmartScreen انقر «مزيد من المعلومات ← التشغيل على أي حال».*
 

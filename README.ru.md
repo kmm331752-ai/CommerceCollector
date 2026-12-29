@@ -93,8 +93,8 @@
 
 ## Скачать
 
-- **Установщик**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-0.5.6-preview-x64.exe`, Windows 10/11 x64, ~571 МБ)
-- **SHA-256**: `CE81B0A499AACF1D4D8A29F16742A81CC36256534E732754C7B55411BF7EB8CA`
+- **Установщик**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-0.7.0-x64.exe`, Windows 10/11 x64, ~572.5 МБ)
+- **SHA-256**: `7ECDEE28A967155A3B339B5E8E400FF87668F8F8E1C2041EACD683AEB4B720C2`
 - **Разбор обновлений**: **[CHANGELOG.md](./CHANGELOG.md)**
 - *Примечание: при предупреждении SmartScreen нажмите «Подробнее → Выполнить в любом случае».*
 
