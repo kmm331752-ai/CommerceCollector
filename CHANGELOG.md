@@ -1,7 +1,7 @@
 # 更新日志与版本更新解析 / Changelog & Update Breakdown
 
-> **每次版本更新规则**：每个版本都会在此记录「**更新解析（本次更新了什么 / 解决了什么痛点 / 升级注意事项）**」，并在 GitHub Releases 同步发布，方便用户快速了解改动。  
-> **Release Policy**: Every release includes a structured **What Changed** breakdown covering new features, bug/security fixes, UX improvements, and SHA-256 verification.
+> **每次版本更新规则**：每个版本都会在此记录「**更新解析（本次更新了什么 / 解决了什么痛点 / 升级注意事项）**」，并在 GitHub Releases 同步发布，方便用户快速了解改动。GitHub Releases 自动仅保留**最近 5 个正式发布版本**（更早版本会自动归档清理，历史变更说明仍可在本文档查阅）。  
+> **Release Policy**: Every release includes a structured **What Changed** breakdown covering new features, bug/security fixes, UX improvements, and SHA-256 verification. GitHub Releases automatically retains only the **5 most recent published releases**.
 
 ---
 
