@@ -1,0 +1,69 @@
+name: Keep Only Latest 5 Releases
+
+on:
+  release:
+    types: [published, released]
+  workflow_dispatch:
+    inputs:
+      keep:
+        description: "Number of most recent published releases to keep"
+        required: false
+        default: "5"
+      dry_run:
+        description: "Preview deletions without actually deleting"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  prune-releases:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prune releases older than the latest 5
+        uses: actions/github-script@v7
+        env:
+          KEEP_COUNT: ${{ github.event.inputs.keep || '5' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+        with:
+          script: |
+            const keep = Math.max(1, Number.parseInt(process.env.KEEP_COUNT || '5', 10) || 5);
+            const dryRun = String(process.env.DRY_RUN || 'false').toLowerCase() === 'true';
+            const { owner, repo } = context.repo;
+
+            const allReleases = await github.paginate(github.rest.repos.listReleases, {
+              owner,
+              repo,
+              per_page: 100,
+            });
+
+            // Sort published releases newest-first by published_at (fallback created_at)
+            const published = allReleases
+              .filter((r) => !r.draft)
+              .sort((a, b) => new Date(b.published_at || b.created_at) - new Date(a.published_at || a.created_at));
+
+            const kept = published.slice(0, keep);
+            const stale = published.slice(keep);
+
+            core.info(`Total published releases: ${published.length}, keeping latest ${keep}: ${kept.map((r) => r.tag_name).join(', ')}`);
+
+            if (stale.length === 0) {
+              core.info('Nothing to prune.');
+              return;
+            }
+
+            for (const rel of stale) {
+              if (dryRun) {
+                core.info(`[dry-run] Would delete release ${rel.tag_name} (id=${rel.id}) and tag refs/tags/${rel.tag_name}`);
+                continue;
+              }
+              core.info(`Deleting old release ${rel.tag_name} (id=${rel.id})...`);
+              await github.rest.repos.deleteRelease({ owner, repo, release_id: rel.id });
+              try {
+                await github.rest.git.deleteRef({ owner, repo, ref: `tags/${rel.tag_name}` });
+                core.info(`Deleted tag ${rel.tag_name}`);
+              } catch (err) {
+                core.warning(`Could not delete tag ${rel.tag_name}: ${err.message}`);
+              }
+            }
