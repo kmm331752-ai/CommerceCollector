@@ -5,6 +5,28 @@
 
 ---
 
+## [v0.8.1] — 2026-12-30
+
+### 本次更新解析（更新了什么）
+- **安装包深度瘦身（`572.5 MB → 488.15 MB`，直降 84.4 MB，零功能删减）**：
+  - 切换至官方 `GyanD/codexffmpeg` `ffmpeg-9.1-essentials_build`（`105.5 MB` + `105.3 MB` 替代重复打包的 231 MB × 2 完整静态包），解压体积立省 **251.6 MB**，视频批处理、自动去气口、人声分离、封面抽帧与动图导出 100% 保持一致；
+  - 清理 `app.asar` 中 5,645 个无用前端开发依赖（`37.78 MB → 1.87 MB`，体积缩减 **95%**）；
+  - 裁剪 Electron / Chromium 无用语言包与未使用的更新辅助程序、清理引擎非运行期 `.pdb`/`.lib`/`.d.ts`，并开启 NSIS `compression: "maximum"` 固实 LZMA 压缩，解压占用由 `1,918 MB` 降至 `1,532 MB`（省 **385.8 MB**）。
+- **桌面端 100% 核心工作区双语收官（中文 / English）**：全面覆盖平台采集、本地导入、运行队列、素材库主界面与筛选栏、工作流中心、极速审片灯箱、商品详情、画册导入弹窗、AI 任务中心与设置页（通用/存储）。
+- **打包态 OCR / 抠图引擎复核**：实机验证打包态内嵌 `rapidocr`、`onnxruntime`、`ffmpeg 9.1-essentials`、`yt-dlp`、`sqlite-vec` 与防篡改完整性校验全部就绪。
+
+#### 安装包校验（SHA-256）
+- **安装包**：`CommerceCollector-Setup-0.8.1-x64.exe`（511,865,546 bytes，约 488.15 MB）
+- **SHA-256**：`0FC2E368DAB3A625AA80B571EBA89C7E18907FF94EB13D2F5428415B5F2B8A0C`
+
+### English Summary (What Changed in v0.8.1)
+- **Major Installer Slimming (`572.5 MB → 488.15 MB`, -84.4 MB, Zero Feature Loss)**: Switched to official FFmpeg 9.1 Essentials (`105.5 MB` + `105.3 MB`), trimmed `app.asar` by 95% (`37.78 MB → 1.87 MB`), stripped unused Chromium/Electron locale packs and updater helpers, and enabled solid LZMA maximum compression (saving 385.8 MB unpacked on disk).
+- **Complete Desktop Bilingual UI (`en-US` / `zh-CN`)**: Extended native English coverage across Platform Collection, Local Import, Task Queue, Asset Library, Creative Workflow Hub, Fast Review Lightbox, Product Detail, Catalog Import, AI Task Center, and Settings.
+- **Verified Packaged OCR & Cutout Runtime**: Confirmed bundled `rapidocr`, `onnxruntime`, `ffmpeg 9.1-essentials`, `yt-dlp`, `sqlite-vec`, and Electron Fuses integrity checks pass packaged E2E (`16.8s`).
+- **SHA-256**: `0FC2E368DAB3A625AA80B571EBA89C7E18907FF94EB13D2F5428415B5F2B8A0C`
+
+---
+
 ## [v0.8.0] — 2026-12-30
 
 ### 本次更新解析（更新了什么）
