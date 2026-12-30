@@ -19,7 +19,7 @@
   <a href="#التواصل-مع-المطور"><img src="https://img.shields.io/badge/تواصل-Email%20%2F%20WeChat-0078D6?style=for-the-badge" alt="Contact"/></a>
 </p>
 
-![لوحة العمل الرئيسية](./screenshots/01-overview.png)
+![لوحة العمل الرئيسية](./screenshots/en-01-overview.png)
 
 ---
 
@@ -31,7 +31,7 @@
 يدعم **1688 وTaobao وTmall وPinduoduo ومتاجر Shopify/Schema.org وBilibili وXiaohongshu ومنصات التواصل** مع تنظيم السرعة واستكمال التحميل.
 </div>
 
-![جمع الروابط](./screenshots/02-url-collection.png)
+![جمع الروابط](./screenshots/en-06-url-collection.png)
 
 ---
 
@@ -51,7 +51,7 @@
 إدارة المنتجات والـ SKU والأسعار والتقييمات مع استيراد **CSV/XLSX/XLS** ودمج آمن للمكررات دون حذف الملفات.
 </div>
 
-![مكتبة المنتجات](./screenshots/04-product-library-grid.png)
+![مكتبة المنتجات](./screenshots/en-02-kanban.png)
 
 ---
 
@@ -101,7 +101,7 @@
 تصدير حزم **Taobao/Xiaohongshu/Amazon**، تايملاين **CapCut/PR `FCPXML`**، حزم **Eagle/Notion**، و**معرض HTML يعمل دون إنترنت**.
 </div>
 
-![التصدير والتسليم](./screenshots/09-workflow-export.png)
+![التصدير والتسليم](./screenshots/en-03-asset-workflow-rename.png)
 
 ---
 
@@ -111,7 +111,7 @@
 يدعم **DeepSeek / OpenAI / Ollama المحلي** مع تنظيف النصوص `trafilatura` و7 قوالب تحليل قياسية وتقارير مقارنة.
 </div>
 
-![مركز الذكاء الاصطناعي](./screenshots/10-ai-task-center.png)
+![مركز الذكاء الاصطناعي](./screenshots/en-04-video-script.png)
 
 ---
 
@@ -121,7 +121,7 @@
 فحص 9 أدوات مدمجة واختيارية (`yt-dlp / gallery-dl / BBDown / lux / N_m3u8DL-RE / aria2c / Real-ESRGAN / FFmpeg / ffprobe`) مع جسر قصاصات `127.0.0.1` ومزامنة **RSS**.
 </div>
 
-![الإعدادات والأدوات](./screenshots/11-settings-tools-rss.png)
+![الإعدادات والأدوات](./screenshots/en-05-health-audit.png)
 
 ---
 
@@ -131,7 +131,7 @@
 تصفح **11–12 مللي ثانية** على 10,000+ منتج / 50,000+ أصل، **نسخ احتياطي فوري SQLite**، تشفير DPAPI، وحماية SSRF كاملة.
 </div>
 
-![الوضع الداكن](./screenshots/12-dark-mode.png)
+![الوضع الداكن](./screenshots/en-07-dark-mode.png)
 
 ---
 

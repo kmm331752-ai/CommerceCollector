@@ -19,7 +19,7 @@
   <a href="#contatti-dello-sviluppatore"><img src="https://img.shields.io/badge/Contatti-Email%20%2F%20WeChat-0078D6?style=for-the-badge" alt="Contact"/></a>
 </p>
 
-![Panoramica Workspace](./screenshots/01-overview.png)
+![Panoramica Workspace](./screenshots/en-01-overview.png)
 
 ---
 
@@ -27,7 +27,7 @@
 
 ### 1. Raccolta link multipiattaforma con routing automatico
 Riconosce **1688, Taobao, Tmall, Pinduoduo, siti Shopify/Schema.org, Bilibili, Xiaohongshu e social** con rate-limiting e ripresa download.
-![Raccolta URL](./screenshots/02-url-collection.png)
+![Raccolta URL](./screenshots/en-06-url-collection.png)
 
 ---
 
@@ -39,7 +39,7 @@ Anteprima file/cartelle locali, import **1688 Official Assistant (Excel+ZIP)**, 
 
 ### 3. Libreria prodotti (Griglia / Tabella · Import tabelle · Deduplicazione)
 Gestisci prodotti, SKU, fasce di prezzo e rating; import **CSV/XLSX/XLS**, fusione sicura duplicati senza cancellare file e multi-export.
-![Libreria Prodotti](./screenshots/04-product-library-grid.png)
+![Libreria Prodotti](./screenshots/en-02-kanban.png)
 
 ---
 
@@ -69,25 +69,25 @@ Traccia contatti, MOQ, stato campioni, livello di rischio, quotazioni multivalut
 
 ### 8. Consegna in un clic (Kit marketplace · FCPXML · Eagle · Galleria HTML offline)
 Esporta **kit Taobao/Xiaohongshu/Amazon**, timeline **CapCut/PR `FCPXML`**, pacchetti **Eagle/Notion** e **gallerie HTML offline**.
-![Export e Consegna](./screenshots/09-workflow-export.png)
+![Export e Consegna](./screenshots/en-03-asset-workflow-rename.png)
 
 ---
 
 ### 9. Centro analisi AI (Multimodello · Scoring · Report PDF/PPTX)
 Collega **DeepSeek / API OpenAI / Ollama locale** con pulizia `trafilatura`, 7 prompt standard, scorecard ponderate e report PDF/PPTX.
-![Centro AI](./screenshots/10-ai-task-center.png)
+![Centro AI](./screenshots/en-04-video-script.png)
 
 ---
 
 ### 10. Verifica 9 strumenti · Clipper senza cookie · Feed RSS / RSSHub
 Rileva 9 CLI integrati/opzionali (`yt-dlp / gallery-dl / BBDown / lux / N_m3u8DL-RE / aria2c / Real-ESRGAN / FFmpeg / ffprobe`), clipper `127.0.0.1` e **sincronizzazione RSS**.
-![Impostazioni e Strumenti](./screenshots/11-settings-tools-rss.png)
+![Impostazioni e Strumenti](./screenshots/en-05-health-audit.png)
 
 ---
 
 ### 11. Tema scuro (Dark Theme) e sicurezza 100% locale
 Paginazione **11–12 ms** su 10.000+ prodotti / 50.000+ asset, **backup a caldo SQLite**, cifratura DPAPI e protezioni SSRF.
-![Tema Scuro](./screenshots/12-dark-mode.png)
+![Tema Scuro](./screenshots/en-07-dark-mode.png)
 
 ---
 

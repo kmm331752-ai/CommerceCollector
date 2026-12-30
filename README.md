@@ -19,7 +19,7 @@
   <a href="#feedback--contact-developer"><img src="https://img.shields.io/badge/Contact-Email%20%2F%20WeChat-0078D6?style=for-the-badge" alt="Contact"/></a>
 </p>
 
-![Workspace Overview](./screenshots/01-overview.png)
+![Workspace Overview (English UI)](./screenshots/en-01-overview.png)
 
 ---
 
@@ -27,7 +27,7 @@
 
 ### 1. Multi-Platform URL Collection & Auto-Routing
 Auto-detects **1688, Taobao, Tmall, Pinduoduo, Schema.org storefronts (Shopify/DTC), Bilibili, Xiaohongshu & social media** with per-host throttling and resumable downloads.
-![URL Collection](./screenshots/02-url-collection.png)
+![URL Collection (English UI)](./screenshots/en-06-url-collection.png)
 
 ---
 
@@ -37,9 +37,9 @@ Preview and import local files/folders, **1688 Official Assistant (Excel+ZIP)** 
 
 ---
 
-### 3. Product Library (Grid / Table · Tabular Import · Safe Deduplication)
-Manage products, SKUs, price ranges, favorites, and AI statuses; supports **CSV/XLSX/XLS bulk import**, non-destructive duplicate merge, and multi-format export.
-![Product Library Grid](./screenshots/04-product-library-grid.png)
+### 3. Product Sourcing Kanban Board & Library (Grid / Table / Kanban · Dedupe)
+Drag-and-drop or quick-move products across **Unreviewed → Considering → Shortlisted → Selected → Rejected**; supports **CSV/XLSX/XLS bulk import**, non-destructive duplicate merge, and multi-format export.
+![Product Sourcing Kanban Board](./screenshots/en-02-kanban.png)
 
 ---
 
@@ -67,27 +67,27 @@ Built-in **FFmpeg video batch** (mute B-roll, MP3/WAV, 1080p MP4, covers, GIF), 
 
 ---
 
-### 8. One-Click Delivery (Listing Kits · CapCut/PR FCPXML · Eagle · Offline Gallery)
-Export ready-to-publish **Taobao/Xiaohongshu/Amazon kits**, **CapCut / Premiere `FCPXML` timelines**, **Eagle / Notion packs**, and **offline HTML review galleries**.
-![Workflow Export & Delivery](./screenshots/09-workflow-export.png)
+### 8. Batch Rename Template Engine & One-Click Delivery (FCPXML · Eagle · Offline Gallery)
+Live-preview `{sku}_{index:02d}_{color}_{tier}` batch rename rules with folder templates, plus export ready-to-publish **Taobao/Xiaohongshu/Amazon kits**, **CapCut / Premiere `FCPXML` timelines**, **Eagle / Notion packs**, and **offline HTML review galleries**.
+![Workflow Hub & Batch Rename Templates](./screenshots/en-03-asset-workflow-rename.png)
 
 ---
 
-### 9. AI Sourcing & Analysis Center (Multi-Model · Scoring · Reports)
-Connect **DeepSeek / OpenAI-compatible / local Ollama** with `trafilatura` clean Markdown, 7 standard product AI prompts, weighted scorecards, and PDF/PPTX comparison decks.
-![AI Task Center](./screenshots/10-ai-task-center.png)
+### 9. 1-Click Short-Video Script & Selling-Point Generator + AI Analysis
+Generate **3-second hooks, selling-point cards & timed storyboards** (works with **DeepSeek / OpenAI-compatible / local Ollama** or built-in offline templates), plus weighted scorecards and PDF/PPTX comparison decks.
+![Short-Video Script Generator](./screenshots/en-04-video-script.png)
 
 ---
 
-### 10. 9-Tool Status Probe · Cookie-Free Browser Clipper · RSS / RSSHub Sync
-Probes 9 bundled & optional CLIs (`yt-dlp / gallery-dl / BBDown / lux / N_m3u8DL-RE / aria2c / Real-ESRGAN / FFmpeg / ffprobe`); includes `127.0.0.1` **cookie-free browser clipper** (9 CDN original-image upgraders + instant banner) and **RSS auto-sync**.
-![Settings & Tools](./screenshots/11-settings-tools-rss.png)
+### 10. Library Health Audit · Safe Disk Cleanup · 11-Tool Probe & Clipper
+Scan missing files, duplicate copies, WebP thumbnail cache & SQLite fragmentation with safe opt-in cleanup + `VACUUM` alongside online hot backups; includes 11-tool setup wizard, `127.0.0.1` **cookie-free browser clipper**, and **RSS auto-sync**.
+![Library Health Audit & Cleanup Center](./screenshots/en-05-health-audit.png)
 
 ---
 
-### 11. Dark Theme & 100% Local-First Architecture
-Light/Dark/System themes; benchmarked at **11–12 ms pagination** on 10,000+ products / 50,000+ assets; **SQLite online hot backup**, Windows DPAPI key encryption, strict SSRF guards, and zero anti-bot/CAPTCHA bypasses.
-![Dark Mode Showcase](./screenshots/12-dark-mode.png)
+### 11. Dark Theme & 100% Local-First Architecture (English / 中文 Bilingual UI)
+Full Light/Dark/System themes and instant `EN / 中文` switching; benchmarked at **11–12 ms pagination** on 10,000+ products / 50,000+ assets; Windows DPAPI key encryption, Electron Fuses hardening, and zero anti-bot/CAPTCHA bypasses.
+![Dark Mode Showcase (English UI)](./screenshots/en-07-dark-mode.png)
 
 ---
 

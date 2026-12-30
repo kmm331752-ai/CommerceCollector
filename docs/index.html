@@ -1645,7 +1645,7 @@
             </div>
           </div>
           <div class="window-screen" id="heroScreen" title="Click to view full resolution">
-            <img id="heroImg" src="./images/01-overview.webp" alt="CommerceCollector Windows desktop workspace real screenshot" />
+            <img id="heroImg" src="./images/en-01-overview.webp" alt="CommerceCollector Windows desktop workspace real screenshot" />
             <span class="zoom-hint" data-i18n="zoom_hint">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
               <span>Click to Zoom</span>
@@ -1692,7 +1692,7 @@
 
       <div class="spotlight-panel">
         <div class="spotlight-media" id="spotMedia">
-          <img id="spotImg" src="./images/02-url-collection.webp" alt="Workflow real screenshot" />
+          <img id="spotImg" src="./images/en-06-url-collection.webp" alt="Workflow real screenshot" />
         </div>
         <div class="spotlight-info">
           <h3 id="spotHeading">Multi-Platform URL Collection &amp; Smart Routing</h3>
@@ -1761,7 +1761,7 @@
                 <span id="tutShotLabel">Real Windows App Screenshot</span>
                 <span data-i18n="zoom_hint">Click to Zoom</span>
               </div>
-              <img id="tutImg" src="./images/01-overview.webp" alt="Tutorial screenshot" />
+              <img id="tutImg" src="./images/en-01-overview.webp" alt="Tutorial screenshot" />
               <div class="tutorial-shot-foot">
                 <span class="tutorial-shot-step-tag" id="tutShotStepTag">Step 1</span>
                 <span id="tutShotStepCap"></span>
@@ -1827,7 +1827,7 @@
       </div>
 
       <div class="filter-row" role="group" aria-label="Filter screenshots">
-        <button class="filter-pill active" type="button" data-filter="all" data-i18n="f_all">All (12)</button>
+        <button class="filter-pill active" type="button" data-filter="all" data-i18n="f_all">All (15)</button>
         <button class="filter-pill" type="button" data-filter="collect" data-i18n="f_collect">Collection &amp; Import</button>
         <button class="filter-pill" type="button" data-filter="products" data-i18n="f_products">Products &amp; CRM</button>
         <button class="filter-pill" type="button" data-filter="assets" data-i18n="f_assets">Assets &amp; Workflow</button>
@@ -1936,19 +1936,21 @@
 
   <script>
     const SHOTS = [
-      { id: 0, file: "./images/01-overview.webp", cat: "system" },
-      { id: 1, file: "./images/02-url-collection.webp", cat: "collect" },
+      { id: 0, file: "./images/01-overview.webp", fileEn: "./images/en-01-overview.webp", cat: "system" },
+      { id: 1, file: "./images/02-url-collection.webp", fileEn: "./images/en-06-url-collection.webp", cat: "collect" },
       { id: 2, file: "./images/03-local-import.webp", cat: "collect" },
       { id: 3, file: "./images/04-product-library-grid.webp", cat: "products" },
       { id: 4, file: "./images/05-catalog-import-preview.webp", cat: "products" },
       { id: 5, file: "./images/06-suppliers-crm.webp", cat: "products" },
       { id: 6, file: "./images/07-asset-library-grid.webp", cat: "assets" },
       { id: 7, file: "./images/08-workflow-process.webp", cat: "assets" },
-      { id: 8, file: "./images/09-workflow-export.webp", cat: "assets" },
+      { id: 8, file: "./images/09-workflow-export.webp", fileEn: "./images/en-03-asset-workflow-rename.webp", cat: "assets" },
       { id: 9, file: "./images/10-ai-task-center.webp", cat: "system" },
       { id: 10, file: "./images/11-settings-tools-rss.webp", cat: "system" },
-      { id: 11, file: "./images/12-dark-mode.webp", cat: "system" },
-      { id: 12, file: "./images/13-product-kanban.webp", cat: "products" }
+      { id: 11, file: "./images/12-dark-mode.webp", fileEn: "./images/en-07-dark-mode.webp", cat: "system" },
+      { id: 12, file: "./images/13-product-kanban.webp", fileEn: "./images/en-02-kanban.webp", cat: "products" },
+      { id: 13, file: "./images/14-health-audit.webp", fileEn: "./images/en-05-health-audit.webp", cat: "system" },
+      { id: 14, file: "./images/15-video-script.webp", fileEn: "./images/en-04-video-script.webp", cat: "products" }
     ];
 
     const SPOT_SHOTS = [1, 4, 6, 8];
@@ -2291,15 +2293,15 @@
           }
         ],
         gal_title: "Every Module Captured Live on Windows",
-        gal_sub: "No mockups or synthetic renders—click any of the 12 real screenshots below to inspect full 1440×900 detail in the lightbox.",
-        f_all: "All (13)",
+        gal_sub: "No mockups or synthetic renders—click any of the 15 real screenshots below to inspect full 1440×900 detail in the lightbox.",
+        f_all: "All (15)",
         f_collect: "Collection & Import",
         f_products: "Products & CRM",
         f_assets: "Assets & Workflow",
         f_system: "AI, Settings & Dark UI",
         cats: { collect: "Collect", products: "Products", assets: "Assets", system: "System" },
         shots: [
-          ["Workspace Overview", "Live KPIs for products, assets, queue status, AI progress & quick workflow entry."],
+          ["Workspace Overview & Price Alerts", "Live KPIs, unread price drop/rise alerts, quick-start checklist & one-click workflow entry."],
           ["Multi-Platform URL Collection", "Auto-routing for 1688, Taobao, Shopify, Bilibili & Xiaohongshu with host rate limits."],
           ["Local Import & Watch Folders", "Drag-and-drop folders, hot-folder monitoring & direct supplier catalog entry."],
           ["Product Library Grid & Dedupe", "Visual grid/table views, CSV/XLSX/XLS import, safe merge & cross-platform matching."],
@@ -2307,11 +2309,13 @@
           ["Supplier CRM & Price History", "Track factory contacts, quote timelines, MOQ tiers & historical price changes."],
           ["50K+ Local Asset Library", "320px WebP thumbnail cache, dominant color filter, smart collections & Spacebar review."],
           ["Creative Batch & AI Upscaling", "FFmpeg video presets, detail strips, cutout, EXIF strip, watermark & AI 2×/4× upscaling."],
-          ["One-Click Downstream Delivery", "Taobao/Xiaohongshu/Amazon kits, CapCut/Premiere FCPXML, Eagle & offline HTML galleries."],
+          ["Batch Rename Templates & Delivery", "Live {sku}_{index:02d}_{color}_{tier} batch rename export, CapCut FCPXML, Eagle & offline galleries."],
           ["AI Task Center & Analytics", "Multi-model AI sourcing scorecards, RapidOCR, Whisper SRT subtitles & barcode scan."],
           ["11-Tool Probe, Clipper & RSS", "Detect 11 external CLI tools, manage 127.0.0.1 browser clipper & RSS/RSSHub feeds."],
           ["Full Dark Theme Showcase", "Consistent Light/Dark/System themes across all modules with crisp contrast."],
-          ["Product Sourcing Kanban Board", "Drag-and-drop or quick-move products across Unreviewed, Considering, Shortlisted, Selected & Rejected."]
+          ["Product Sourcing Kanban Board", "Drag-and-drop or quick-move products across Unreviewed, Considering, Shortlisted, Selected & Rejected."],
+          ["Library Health Audit & Cleanup", "Scan missing files, duplicate copies, WebP thumbnail cache & SQLite bloat with safe opt-in cleanup + VACUUM."],
+          ["1-Click Short-Video Script Generator", "Generate 3-second hooks, selling-point cards & timed storyboards with AI Gateway or offline templates."]
         ],
         dl_kicker: "LATEST PREVIEW RELEASE",
         dl_title: "Ready to Organize Your Sourcing & Media Library Locally?",
@@ -2661,16 +2665,16 @@
             "tip": "有想法或问题？点软件顶部「联系开发者」，或发邮件至 l3254366784@outlook.com。"
           }
         ],
-        gal_title: "12 张 Windows 真实软件截图",
+        gal_title: "15 张 Windows 真实软件截图",
         gal_sub: "全部截自打包后的真实 Windows 安装版（零概念渲染图）。点击任意图片可打开 1440×900 高清灯箱左右翻阅。",
-        f_all: "全部 (13)",
+        f_all: "全部 (15)",
         f_collect: "采集与导入",
         f_products: "商品库与供应商",
         f_assets: "素材库与工作流",
         f_system: "AI、设置与深色模式",
         cats: { collect: "采集", products: "商品", assets: "素材", system: "系统" },
         shots: [
-          ["工作台总览", "商品总数、素材统计、采集队列、AI 进度与高频快捷入口一目了然。"],
+          ["工作台总览", "商品总数、素材统计、价格波动告警、快速上手清单与高频快捷入口一目了然。"],
           ["多平台 URL 采集", "自动识别 1688、淘宝、Shopify、B站、小红书链接，支持限速退避与断点续传。"],
           ["本地导入与热文件夹", "拖拽本地文件夹、监听热目录与一级入口直达供应商画册导入。"],
           ["商品库网格与安全去重", "网格/表格双视图、CSV/XLSX/XLS 导入、安全合并重复项与跨平台同款聚合。"],
@@ -2678,11 +2682,13 @@
           ["供应商 CRM 与价格历史", "管理工厂联系人、多档起订价与历史价格走势记录。"],
           ["5 万级高速本地素材库", "320px WebP 缩略图缓存、主色卡筛选、智能视图与空格键极速审图。"],
           ["素材加工与 AI 超分", "FFmpeg 视频批处理、拼图长图、白底抠图、清 EXIF/水印与 2×/4× 超分。"],
-          ["一键下游交付导出", "导出淘宝/小红书/亚马逊上架包、剪映/PR FCPXML 时间线、Eagle 包与离线 HTML 画廊。"],
+          ["批量重命名模板与一键交付", "支持 {sku}_{index:02d}_{color}_{tier} 模板预览导出、剪映 FCPXML、Eagle 包与离线 HTML 画廊。"],
           ["AI 任务中心与分析", "多模型选品打分对比、本地 RapidOCR、Whisper SRT 字幕与条码扫描。"],
           ["11 项工具探测、剪藏与 RSS", "一键检测 11 项外部 CLI 工具、管理 127.0.0.1 剪藏桥接与 RSS/RSSHub 追更。"],
           ["全局深色主题实机效果", "浅色/深色/跟随系统三态切换，全模块对比度与层次经过实机核验。"],
-          ["选品看板视图（Kanban）", "按未评估、考虑中、入选候选、已选定、已排除拖拽或下拉一键流转选品进度。"]
+          ["选品看板视图（Kanban）", "按未评估、考虑中、入选候选、已选定、已排除拖拽或下拉一键流转选品进度。"],
+          ["全库健康体检与安全清理中心", "一键扫描失效原文件、重复副本、缩略图缓存与 SQLite 碎片，支持显式确认后安全分项清理与 VACUUM。"],
+          ["短视频口播脚本与卖点卡生成器", "一键生成黄金前 3 秒钩子、核心卖点卡与分镜口播台词，支持多模型 AI 或离线模板兜底。"]
         ],
         dl_kicker: "最新预览版下载",
         dl_title: "把选品资料与素材库真正握在自己手里",
@@ -3032,16 +3038,16 @@
             "tip": "Вопросы или идеи? Нажмите «Контакты» в приложении или пишите на l3254366784@outlook.com."
           }
         ],
-        gal_title: "Все 12 модулей — живые снимки Windows-версии",
+        gal_title: "Все 15 модулей — живые снимки Windows-версии",
         gal_sub: "Никаких макетов — нажмите на любой скриншот, чтобы открыть оригинал 1440×900 в просмотрщике.",
-        f_all: "Все (13)",
+        f_all: "Все (15)",
         f_collect: "Сбор и импорт",
         f_products: "Товары и CRM",
         f_assets: "Медиа и экспорт",
         f_system: "AI, настройки и Dark UI",
         cats: { collect: "Сбор", products: "Товары", assets: "Медиа", system: "Система" },
         shots: [
-          ["Обзор рабочего пространства", "Ключевые метрики товаров, медиатеки, очереди задач и AI-аналитики."],
+          ["Обзор рабочего пространства", "Ключевые метрики, уведомления об изменении цен и быстрый старт."],
           ["Сбор по URL", "Умная маршрутизация 1688, Taobao, Shopify, Bilibili и Xiaohongshu."],
           ["Локальный импорт и папки", "Перетаскивание папок, мониторинг горячих каталогов и импорт прайсов."],
           ["Каталог товаров и дедупликация", "Сетка и таблица, импорт CSV/XLSX/XLS и безопасное слияние дублей."],
@@ -3049,11 +3055,13 @@
           ["CRM поставщиков и история цен", "Контакты фабрик, уровни MOQ и динамика закупочных цен."],
           ["Медиатека 50 000+ файлов", "Кэш WebP, фильтр по цвету, умные подборки и просмотр по Пробелу."],
           ["Обработка и AI-апскейл 2×/4×", "FFmpeg-пресеты, коллажи, вырезка фона, очистка EXIF и Real-ESRGAN."],
-          ["Экспорт в один клик", "Комплекты для маркетплейсов, CapCut/Premiere FCPXML, Eagle и HTML-галереи."],
+          ["Шаблоны переименования и экспорт", "Пакетное переименование {sku}_{index:02d}_{color}_{tier}, FCPXML, Eagle и HTML-галереи."],
           ["AI-центр задач", "AI-оценка товаров, RapidOCR, субтитры Whisper SRT и штрихкоды."],
           ["11 CLI-инструментов, клиппер и RSS", "Проверка 11 инструментов, локальный клиппер 127.0.0.1 и RSS-подписки."],
           ["Тёмная тема интерфейса", "Единая тёмная и светлая тема для всех экранов с высокой читаемостью."],
-          ["Канбан-доска закупок", "Перетаскивайте товары между этапами отбора: на проверке, в шорт-листе, выбрано."]
+          ["Канбан-доска закупок", "Перетаскивайте товары между этапами отбора: на проверке, в шорт-листе, выбрано."],
+          ["Аудит и безопасная очистка базы", "Поиск битых ссылок, дублей, кэша WebP и сжатие SQLite VACUUM."],
+          ["Генератор сценариев коротких видео", "3-секундный хук, карточки преимуществ и раскадровка в один клик."]
         ],
         dl_kicker: "АКТУАЛЬНЫЙ РЕЛИЗ",
         dl_title: "Готовы навести порядок в товарах и медиатеке локально?",
@@ -3403,16 +3411,16 @@
             "tip": "للمساعدة أو الاقتراحات اضغط زر التواصل في التطبيق أو راسل l3254366784@outlook.com."
           }
         ],
-        gal_title: "12 لقطة شاشة حقيقية من نسخة Windows",
+        gal_title: "15 لقطة شاشة حقيقية من نسخة Windows",
         gal_sub: "صور فعلية من التطبيق دون نماذج مصطنعة — اضغط على أي صورة لعرضها بدقة 1440×900 كاملة.",
-        f_all: "الكل (13)",
+        f_all: "الكل (15)",
         f_collect: "الجمع والاستيراد",
         f_products: "المنتجات والموردون",
         f_assets: "الوسائط والتصدير",
         f_system: "الذكاء والإعدادات والداكن",
         cats: { collect: "جمع", products: "منتجات", assets: "وسائط", system: "النظام" },
         shots: [
-          ["نظرة عامة على مساحة العمل", "إحصائيات المنتجات والوسائط وحالة المهام والوصول السريع."],
+          ["نظرة عامة وتنبيهات الأسعار", "إحصائيات المنتجات وتنبيهات تغيّر الأسعار والوصول السريع."],
           ["جمع الروابط متعدد المنصات", "توجيه تلقائي لروابط 1688 وTaobao وShopify وBilibili وXiaohongshu."],
           ["الاستيراد المحلي والمجلدات المراقبة", "سحب وإفلات المجلدات ومراقبة التحديثات واستيراد كتالوجات الموردين."],
           ["مكتبة المنتجات وإزالة التكرار", "عرض الشبكة والجدول، استيراد CSV/XLSX/XLS ودمج التكرارات بأمان."],
@@ -3420,11 +3428,13 @@
           ["إدارة الموردين وسجل الأسعار", "حفظ بيانات المصانع وتطور الأسعار وشرائح الحد الأدنى للطلب."],
           ["مكتبة 50 ألف وسائط محلية", "مصغرات WebP سريعة، فلترة الألوان السائدة والمجموعات الذكية."],
           ["المعالجة الجماعية وتكبير AI", "قوالب FFmpeg وتفريغ الخلفية وإزالة EXIF والعلامات المائية وتكبير 2×/4×."],
-          ["التصدير والتسليم بنقرة واحدة", "حزم المتاجر، ملفات FCPXML لـ CapCut/Premiere، حزم Eagle ومعارض HTML."],
+          ["قوالب إعادة التسمية والتصدير", "إعادة تسمية جماعية {sku}_{index:02d}_{color}_{tier} وتصدير FCPXML وEagle ومعارض HTML."],
           ["مركز مهام الذكاء الاصطناعي", "تقييم المنتجات متعدد النماذج وRapidOCR وترجمات Whisper ومسح الباركود."],
           ["فحص 11 أداة وجسر المتصفح وRSS", "فحص 11 أداة خارجية وإدارة جسر 127.0.0.1 وخلاصات RSS/RSSHub."],
           ["الوضع الداكن الكامل", "تصميم متناسق للوضع الفاتح والداكن بتباين واضح في جميع الشاشات."],
-          ["لوحة كانبان لاختيار المنتجات", "اسحب المنتجات بين مراحل التقييم والترشيح والاعتماد بنقرة واحدة."]
+          ["لوحة كانبان لاختيار المنتجات", "اسحب المنتجات بين مراحل التقييم والترشيح والاعتماد بنقرة واحدة."],
+          ["فحص صحة المكتبة والتنظيف الآمن", "فحص الملفات المفقودة والتكرارات وكاش المصغرات وضغط قاعدة بيانات SQLite بأمان."],
+          ["مولّد نصوص الفيديو القصير", "إنشاء خطاف 3 ثوانٍ وبطاقات البيع ومخطط اللقطات بنقرة واحدة."]
         ],
         dl_kicker: "أحدث إصدار متاح",
         dl_title: "جاهز لتنظيم التوريد ومكتبة الوسائط محلياً على جهازك؟",
@@ -3774,16 +3784,16 @@
             "tip": "Hai suggerimenti? Usa Contatti nella barra dell'app o scrivi a l3254366784@outlook.com."
           }
         ],
-        gal_title: "Tutti i 12 moduli catturati dal vivo su Windows",
+        gal_title: "Tutti i 15 moduli catturati dal vivo su Windows",
         gal_sub: "Nessun mockup fittizio: clicca su qualsiasi screenshot per ispezionare il dettaglio reale 1440×900 nella lightbox.",
-        f_all: "Tutti (13)",
+        f_all: "Tutti (15)",
         f_collect: "Raccolta e Import",
         f_products: "Prodotti e CRM",
         f_assets: "Asset e Flussi",
         f_system: "AI, Impostazioni e Dark UI",
         cats: { collect: "Raccolta", products: "Prodotti", assets: "Asset", system: "Sistema" },
         shots: [
-          ["Panoramica Workspace", "Metriche live su prodotti, asset, coda attività e avanzamento AI."],
+          ["Panoramica Workspace e Avvisi Prezzo", "Metriche live, avvisi cali/rialzi di prezzo e accesso rapido."],
           ["Raccolta URL multipiattaforma", "Routing automatico per 1688, Taobao, Shopify, Bilibili e Xiaohongshu."],
           ["Import locale e cartelle watch", "Drag & drop, monitoraggio cartelle locali e accesso diretto cataloghi."],
           ["Libreria prodotti e deduplica", "Vista griglia/tabella, import CSV/XLSX/XLS e unione sicura duplicati."],
@@ -3791,11 +3801,13 @@
           ["CRM fornitori e storico prezzi", "Gestione contatti fabbrica, fasce MOQ e andamento storico prezzi."],
           ["Libreria locale 50.000+ asset", "Cache WebP 320px, filtro colori dominanti e revisione con barra spaziatrice."],
           ["Batch creativo e Upscale AI", "Preset FFmpeg, collage, scontorno, pulizia EXIF, watermark e 2×/4×."],
-          ["Consegna 1-Click verso valle", "Kit marketplace, timeline FCPXML per CapCut/Premiere, Eagle e HTML offline."],
+          ["Rinomina Batch e Consegna 1-Click", "Anteprima {sku}_{index:02d}_{color}_{tier}, timeline FCPXML, Eagle e gallerie HTML offline."],
           ["Centro attività AI", "Schede punteggio prodotti AI, RapidOCR, sottotitoli Whisper e barcode."],
           ["Probe 11 Tool, Clipper e RSS", "Rilevamento 11 strumenti CLI, clipper 127.0.0.1 e feed RSS/RSSHub."],
           ["Tema Scuro completo", "Temi Chiaro/Scuro/Sistema coerenti su ogni schermata con alto contrasto."],
-          ["Bacheca Kanban Sourcing", "Trascina i prodotti tra Da valutare, In valutazione, Selezionati e Scartati."]
+          ["Bacheca Kanban Sourcing", "Trascina i prodotti tra Da valutare, In valutazione, Selezionati e Scartati."],
+          ["Audit Salute Libreria e Pulizia", "Scansiona file mancanti, duplicati, cache WebP e esegue VACUUM SQLite in sicurezza."],
+          ["Generatore Script Video Brevi", "Crea hook di 3 secondi, schede vendita e storyboard in un clic."]
         ],
         dl_kicker: "ULTIMA VERSIONE PREVIEW",
         dl_title: "Pronto a gestire sourcing e libreria media in locale?",
@@ -3844,11 +3856,20 @@
       return "en";
     }
 
+    function shotSrc(shot) {
+      return (currentLang !== "zh" && shot && shot.fileEn) ? shot.fileEn : shot.file;
+    }
+
+    function renderHeroImg() {
+      const targetIdx = heroMode === "dark" ? 11 : 0;
+      document.getElementById("heroImg").src = shotSrc(SHOTS[targetIdx]);
+    }
+
     function renderSpotlight() {
       const t = I18N[currentLang];
       const item = t.spotlights[currentSpot];
       const shotIdx = SPOT_SHOTS[currentSpot];
-      document.getElementById("spotImg").src = SHOTS[shotIdx].file;
+      document.getElementById("spotImg").src = shotSrc(SHOTS[shotIdx]);
       document.getElementById("spotImg").alt = item.title;
       document.getElementById("spotHeading").textContent = item.title;
       document.getElementById("spotDesc").textContent = item.desc;
@@ -3911,7 +3932,7 @@
       }).join("");
 
       const img = document.getElementById("tutImg");
-      img.src = SHOTS[shotIdx].file;
+      img.src = shotSrc(SHOTS[shotIdx]);
       img.alt = activeStep ? activeStep[0] : ch.title;
       document.getElementById("tutShotLabel").textContent = shotTitle;
       document.getElementById("tutShotStepTag").textContent = `${t.tut_step_prefix || "Step"} ${currentTutStep + 1}`;
@@ -3942,7 +3963,7 @@
         return `
           <article class="shot-card${hidden}" data-idx="${idx}" tabindex="0" role="button" aria-label="${title}">
             <div class="shot-thumb">
-              <img src="${s.file}" alt="${title}" loading="lazy" />
+              <img src="${shotSrc(s)}" alt="${title}" loading="lazy" />
               <span class="shot-tag">${t.cats[s.cat]}</span>
             </div>
             <div class="shot-body">
@@ -3988,6 +4009,7 @@
         btn.classList.toggle("active", btn.dataset.lang === lang);
       });
 
+      renderHeroImg();
       renderSpotlight();
       renderTutorial();
       renderGallery();
@@ -4001,7 +4023,7 @@
       const t = I18N[currentLang];
       const s = SHOTS[lightboxIdx];
       const [title, desc] = t.shots[lightboxIdx];
-      document.getElementById("lbImg").src = s.file;
+      document.getElementById("lbImg").src = shotSrc(s);
       document.getElementById("lbImg").alt = title;
       document.getElementById("lbTitle").textContent = title;
       document.getElementById("lbDesc").textContent = desc;
@@ -4027,13 +4049,13 @@
 
     document.getElementById("heroLightBtn").addEventListener("click", () => {
       heroMode = "light";
-      document.getElementById("heroImg").src = "./images/01-overview.webp";
+      renderHeroImg();
       document.getElementById("heroLightBtn").classList.add("active");
       document.getElementById("heroDarkBtn").classList.remove("active");
     });
     document.getElementById("heroDarkBtn").addEventListener("click", () => {
       heroMode = "dark";
-      document.getElementById("heroImg").src = "./images/12-dark-mode.webp";
+      renderHeroImg();
       document.getElementById("heroDarkBtn").classList.add("active");
       document.getElementById("heroLightBtn").classList.remove("active");
     });

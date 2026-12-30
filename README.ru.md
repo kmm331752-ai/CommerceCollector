@@ -19,7 +19,7 @@
   <a href="#контакты-разработчика"><img src="https://img.shields.io/badge/Контакты-Email%20%2F%20WeChat-0078D6?style=for-the-badge" alt="Contact"/></a>
 </p>
 
-![Главная панель](./screenshots/01-overview.png)
+![Главная панель](./screenshots/en-01-overview.png)
 
 ---
 
@@ -27,7 +27,7 @@
 
 ### 1. Сбор ссылок с разных платформ и автоопределение
 Поддержка **1688, Taobao, Tmall, Pinduoduo, Shopify/Schema.org, Bilibili, Xiaohongshu и соцсетей** с автомаршрутизацией и докачкой.
-![Сбор ссылок](./screenshots/02-url-collection.png)
+![Сбор ссылок](./screenshots/en-06-url-collection.png)
 
 ---
 
@@ -39,7 +39,7 @@
 
 ### 3. База товаров (Плитка / Таблица · Импорт таблиц · Дедупликация)
 Учёт товаров, SKU, цен и рейтингов; импорт **CSV/XLSX/XLS**, безопасное слияние дубликатов без удаления файлов и экспорт.
-![База товаров](./screenshots/04-product-library-grid.png)
+![База товаров](./screenshots/en-02-kanban.png)
 
 ---
 
@@ -69,25 +69,25 @@
 
 ### 8. Экспорт в один клик (Наборы площадок · FCPXML · Eagle · HTML-галерея)
 Готовые пакеты для **Taobao/Xiaohongshu/Amazon**, таймлайны **CapCut/PR `FCPXML`**, пакеты **Eagle/Notion** и **автономная HTML-галерея**.
-![Экспорт и доставка](./screenshots/09-workflow-export.png)
+![Экспорт и доставка](./screenshots/en-03-asset-workflow-rename.png)
 
 ---
 
 ### 9. Центр AI-анализа (Мультимодели · Скоринг · Отчёты)
 Подключение **DeepSeek / OpenAI / Ollama**, очистка страниц `trafilatura`, 7 стандартных промптов, скоринг и отчёты PDF/PPTX.
-![Центр AI-анализа](./screenshots/10-ai-task-center.png)
+![Центр AI-анализа](./screenshots/en-04-video-script.png)
 
 ---
 
 ### 10. 9 инструментов · Клиппер без Cookie · Подписки RSS / RSSHub
 Проверка 9 встроенных и внешних CLI (`yt-dlp / gallery-dl / BBDown / lux / N_m3u8DL-RE / aria2c / Real-ESRGAN / FFmpeg / ffprobe`), локальный клиппер `127.0.0.1` и автосинхронизация **RSS**.
-![Настройки и инструменты](./screenshots/11-settings-tools-rss.png)
+![Настройки и инструменты](./screenshots/en-05-health-audit.png)
 
 ---
 
 ### 11. Тёмная тема (Dark Theme) и 100% локальная безопасность
 Пагинация **11–12 мс** на 10 000+ товаров / 50 000+ активов, **горячий бэкап SQLite**, шифрование ключей DPAPI и защита от SSRF.
-![Тёмная тема](./screenshots/12-dark-mode.png)
+![Тёмная тема](./screenshots/en-07-dark-mode.png)
 
 ---
 

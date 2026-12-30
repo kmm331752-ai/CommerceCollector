@@ -79,14 +79,26 @@
 
 ---
 
-### 10. 9 项工具状态探测 · 浏览器剪藏桥接 · RSS / RSSHub 自动追更
-一键探测内置与可选外接 CLI（`yt-dlp / gallery-dl / BBDown / lux / N_m3u8DL-RE / aria2c / Real-ESRGAN / FFmpeg / ffprobe`）；支持 `127.0.0.1` **无 Cookie 剪藏扩展**（9 大国内 CDN 原图升级 + 全局直达提示）与 **RSS 自动追更**。
+### 10. 11 项工具状态探测 · 浏览器剪藏桥接 · RSS / RSSHub 自动追更
+一键探测内置与可选外接 CLI（`yt-dlp / gallery-dl / BBDown / lux / N_m3u8DL-RE / aria2c / Real-ESRGAN / auto-editor / Demucs / FFmpeg / ffprobe`）；支持 `127.0.0.1` **无 Cookie 剪藏扩展**（9 大国内 CDN 原图升级 + 全局直达提示）与 **RSS 自动追更**。
 ![设置与下载工具](./screenshots/11-settings-tools-rss.png)
 
 ---
 
-### 11. 深色模式（Dark Theme）& 100% 本地安全架构
-支持浅色 / 深色 / 跟随系统主题；10,000+ 商品 / 50,000+ 素材实测分页 **11–12 ms**；支持 **SQLite 在线热备份还原**、DPAPI 加密凭据、SSRF 防护，**不内置任何验证码或风控绕过**。
+### 11. 选品看板视图（Kanban）· 短视频口播脚本生成器 · 全库健康体检与清理
+- **选品看板视图**：按「未评估 → 考虑中 → 入选候选 → 已选定 → 已排除」拖拽或一键推进选品进度；
+![选品看板视图](./screenshots/13-product-kanban.png)
+
+- **一键短视频口播脚本 & 卖点卡生成器**：自动生成黄金前 3 秒钩子、核心卖点卡与分镜口播台词（支持多模型 AI 或离线模板兜底）；
+![短视频口播脚本生成器](./screenshots/15-video-script.png)
+
+- **全库健康体检与安全空间清理中心**：扫描失效原文件、重复副本、WebP 缩略图缓存与 SQLite 碎片，支持显式确认后安全分项清理与 `VACUUM`。
+![全库健康体检与安全空间清理中心](./screenshots/14-health-audit.png)
+
+---
+
+### 12. 深色模式（Dark Theme）& 100% 本地安全架构（中/英双语即时切换）
+支持浅色 / 深色 / 跟随系统主题与中/英双语即时切换；10,000+ 商品 / 50,000+ 素材实测分页 **11–12 ms**；支持 **SQLite 在线热备份还原**、DPAPI 加密凭据、Electron Fuses 加固与 SSRF 防护，**不内置任何验证码或风控绕过**。
 ![深色模式展示](./screenshots/12-dark-mode.png)
 
 ---
