@@ -93,8 +93,8 @@ Full Light/Dark/System themes and instant `EN / 中文` switching; benchmarked a
 
 ## Download
 
-- **Installer**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-0.8.1-x64.exe`, Windows 10/11 x64, ~488.2 MB, self-contained)
-- **SHA-256**: `0FC2E368DAB3A625AA80B571EBA89C7E18907FF94EB13D2F5428415B5F2B8A0C`
+- **Installer**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-0.9.0-x64.exe`, Windows 10/11 x64, ~488.2 MB, self-contained)
+- **SHA-256**: `91CCF7064B931C439ED42E92ED0183B0FD871B88ACF49D4EB3AFD99ED7B12D20`
 - **Update Breakdown**: See **[CHANGELOG.md](./CHANGELOG.md)** for every release's detailed "What Changed".
 - *Note: Preview builds are unsigned — if SmartScreen appears, click **More info → Run anyway**.*
 

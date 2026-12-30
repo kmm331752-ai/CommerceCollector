@@ -105,8 +105,8 @@
 
 ## 下载与安装
 
-- **下载地址**：[GitHub Releases 最新版](https://github.com/kmm331752-ai/CommerceCollector/releases/latest)（`CommerceCollector-Setup-0.8.1-x64.exe`，Windows 10/11 64 位，约 488.2 MB，内置引擎与浏览器内核开箱即用）
-- **SHA-256**：`0FC2E368DAB3A625AA80B571EBA89C7E18907FF94EB13D2F5428415B5F2B8A0C`
+- **下载地址**：[GitHub Releases 最新版](https://github.com/kmm331752-ai/CommerceCollector/releases/latest)（`CommerceCollector-Setup-0.9.0-x64.exe`，Windows 10/11 64 位，约 488.2 MB，内置引擎与浏览器内核开箱即用）
+- **SHA-256**：`91CCF7064B931C439ED42E92ED0183B0FD871B88ACF49D4EB3AFD99ED7B12D20`
 - **每次更新解析**：查看 **[CHANGELOG.md](./CHANGELOG.md)** 了解每个版本具体更新了什么。
 - *提示：预览版暂未附加商业代码签名，若 Windows 弹出 SmartScreen 提示，点击「更多信息 → 仍要运行」即可。*
 

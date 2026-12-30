@@ -5,6 +5,25 @@
 
 ---
 
+## [v0.9.0] — 2026-12-30
+
+### 本次更新解析（更新了什么）
+- **选品利润计算器 & 采购对比表导出（Excel / PDF）**：内置 **Amazon FBA / TikTok Shop / Shopify DTC / 淘宝天猫 / 拼多多** 佣金与物流费率模板，自动联动 1688 成本、供应商多阶梯报价（MOQ）、多币种汇率，实时计算单件净利、毛利率、ROI、保本售价与最大可承受广告费，并支持在商品详情或商品库一键导出带样式的 **Excel（含利润对比+供应商报价双 Sheet）** 或 **PDF 采购决策汇报**。
+- **多工作空间 / 项目分库无感切换**：顶部栏新增项目资料库切换器与管理弹窗，支持按店铺、客户或品类创建多个相互独立的本地资料库（独立 SQLite 数据库、缩略图缓存与备份），一键无感切换并自动重注 DPAPI 加密凭据，原有默认主资料库 100% 保持原封不动。
+- **图片视觉自动打标与自然语言检索**：素材工作流新增「一键视觉打标」，优先调用已配置的多模态视觉大模型，未配置 API Key 时无缝使用 100% 离线本地视觉分析器（自动识别白底棚拍/暗调质感/生活场景、暖冷色调、极简/高饱和风格、1:1/竖版/横版构图与细节复杂度），写入标签与 `[Vision]` 视觉摘要（保留人工批注），让无文字商品图与灵感图立刻支持「以文搜图」与标签秒筛。
+
+#### 安装包校验（SHA-256）
+- **安装包**：`CommerceCollector-Setup-0.9.0-x64.exe`（511,900,313 bytes，约 488.2 MB）
+- **SHA-256**：`91CCF7064B931C439ED42E92ED0183B0FD871B88ACF49D4EB3AFD99ED7B12D20`
+
+### English Summary (What Changed in v0.9.0)
+- **Sourcing Profit & Margin Calculator + Purchase Comparison Export (Excel / PDF)**: Built-in Amazon FBA, TikTok Shop, Shopify DTC, Taobao/Tmall & PDD fee templates linked to 1688 unit cost, supplier MOQ quote tiers, and FX conversion — computes net profit, margin %, ROI, break-even price & max CPA, and exports executive `.xlsx` or `.pdf` reports in 1 click.
+- **Multi-Workspace / Project Profile Switcher**: Create and switch isolated local SQLite workspaces per store, client, or category from the top bar with independent caches & backups (default workspace stays 100% untouched).
+- **AI Vision Auto-Tagging & Visual Search Indexing**: Hybrid multimodal Vision LLM + fast 100% offline local visual analyzer indexing scene, style, tone, composition & surface tags directly into Tag Filters and Text Search.
+- **SHA-256**: `91CCF7064B931C439ED42E92ED0183B0FD871B88ACF49D4EB3AFD99ED7B12D20`
+
+---
+
 ## [v0.8.1] — 2026-12-30
 
 ### 本次更新解析（更新了什么）
