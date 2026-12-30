@@ -1094,298 +1094,426 @@
       border-radius: 999px;
     }
 
-    /* Interactive Illustrated Tutorial */
-    .tutorial-shell {
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Visual-First Interactive Guided Tutorial */
+    .tut-quickstart {
       display: grid;
-      grid-template-columns: 276px minmax(0, 1fr);
-      gap: 20px;
-      align-items: start;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
     }
-    .tutorial-sidebar {
+    .tut-qs-item {
       display: flex;
-      flex-direction: column;
-      gap: 14px;
-      position: sticky;
-      top: 84px;
-    }
-    .tutorial-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 12px;
-      border-radius: var(--radius-lg);
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 16px;
       background: var(--surface-solid);
       border: 1px solid var(--border);
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
     }
-    .tutorial-btn {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      width: 100%;
-      text-align: start;
-      padding: 10px 12px;
-      border-radius: 14px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .tutorial-btn:hover {
-      background: var(--surface-muted);
-      color: var(--text);
-    }
-    .tutorial-btn.active {
-      background: var(--primary-soft);
-      border-color: rgba(37, 99, 235, 0.28);
-      color: var(--primary);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
-    }
-    .tutorial-btn-num {
+    .tut-qs-num {
       flex-shrink: 0;
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 13px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 11px;
-      font-weight: 800;
-      background: var(--surface-muted);
+    }
+    .tut-qs-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .tut-qs-item span {
+      display: block;
+      font-size: 12px;
       color: var(--muted);
+      margin-top: 2px;
     }
-    .tutorial-btn.active .tutorial-btn-num {
-      background: var(--primary);
-      color: #fff;
+
+    .tutorial-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 18px;
     }
-    .tutorial-btn-text {
+    .tutorial-tab {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      min-width: 0;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 11px 13px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text-secondary);
+      cursor: pointer;
+      text-align: start;
+      transition: all 0.16s ease;
     }
-    .tutorial-btn-title {
-      font-size: 13.5px;
+    .tutorial-tab:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+    .tutorial-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.24);
+    }
+    .tutorial-tab-num {
+      font-size: 11px;
+      font-weight: 800;
+      opacity: 0.72;
+      letter-spacing: 0.04em;
+    }
+    .tutorial-tab.active .tutorial-tab-num {
+      opacity: 0.92;
+    }
+    .tutorial-tab-title {
+      font-size: 13px;
       font-weight: 700;
       line-height: 1.3;
     }
-    .tutorial-btn-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-    .tutorial-card {
+
+    .tutorial-stage {
       background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
-    .tutorial-card-head {
+    .tutorial-stage-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-      padding-bottom: 16px;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
+    }
+    .tutorial-stage-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
     .tutorial-ch-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tutorial-time-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.10);
+      color: var(--emerald);
       font-size: 11.5px;
       font-weight: 700;
-      margin-bottom: 8px;
     }
-    .tutorial-card-head h3 {
-      margin: 0 0 6px;
-      font-size: 22px;
+    .tutorial-stage-head h3 {
+      margin: 6px 0 0;
+      font-size: 21px;
       line-height: 1.3;
       color: var(--text);
     }
-    .tutorial-card-head p {
-      margin: 0;
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: var(--text-secondary);
-      max-width: 680px;
-    }
-    .tutorial-grid-body {
+
+    .tutorial-split {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 20px;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+      gap: 22px;
       align-items: start;
     }
-    .tutorial-steps {
+    .tutorial-visual-col {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
-    .tutorial-step {
+    .tutorial-shot-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.09);
+      cursor: zoom-in;
+      position: relative;
+    }
+    .tutorial-shot-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 13px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tutorial-shot-dots {
+      display: inline-flex;
+      gap: 5px;
+    }
+    .tutorial-shot-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      display: inline-block;
+    }
+    .tutorial-shot-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.25s ease;
+    }
+    .tutorial-shot-frame:hover img {
+      transform: scale(1.015);
+    }
+    .tutorial-shot-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      background: var(--surface-solid);
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+    .tutorial-shot-step-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .tutorial-steps-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tutorial-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tutorial-step-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .tutorial-step-card {
+      width: 100%;
+      text-align: start;
       display: flex;
       gap: 12px;
       padding: 13px 14px;
       border-radius: 14px;
       background: var(--bg-soft);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tutorial-step-card:hover {
+      border-color: rgba(37, 99, 235, 0.35);
+      background: var(--surface-hover);
+    }
+    .tutorial-step-card.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.10);
     }
     .tutorial-step-idx {
       flex-shrink: 0;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 999px;
-      background: var(--primary);
-      color: #fff;
+      background: var(--surface-muted);
+      color: var(--text-secondary);
       font-size: 12px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       margin-top: 1px;
+      transition: all 0.16s ease;
     }
-    .tutorial-step h4 {
-      margin: 0 0 4px;
-      font-size: 14px;
+    .tutorial-step-card.active .tutorial-step-idx {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .tutorial-step-body {
+      min-width: 0;
+      flex: 1;
+    }
+    .tutorial-step-body h4 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--text);
+      line-height: 1.3;
     }
-    .tutorial-step p {
+    .tutorial-path-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .tutorial-path-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .tutorial-path-sep {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .tutorial-step-body p {
       margin: 0;
       font-size: 13px;
-      line-height: 1.65;
+      line-height: 1.55;
       color: var(--text-secondary);
     }
-    .tutorial-right-col {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .tutorial-shot {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border-strong);
-      background: var(--surface-muted);
-      cursor: zoom-in;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
-    }
-    .tutorial-shot img {
-      display: block;
-      width: 100%;
-      height: auto;
-      transition: transform 0.25s ease;
-    }
-    .tutorial-shot:hover img {
-      transform: scale(1.02);
-    }
-    .tutorial-shot-cap {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      font-size: 12px;
-      color: var(--muted);
-      background: var(--surface-solid);
-      border-top: 1px solid var(--border);
-    }
-    .tutorial-tips {
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(16, 185, 129, 0.08);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-    }
-    .tutorial-tips-title {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--emerald);
-      margin-bottom: 6px;
-      letter-spacing: 0.02em;
-    }
-    .tutorial-tips ul {
-      margin: 0;
-      padding-inline-start: 18px;
-      font-size: 12.8px;
-      line-height: 1.65;
-      color: var(--text-secondary);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+
     .tutorial-code-wrap {
-      border-radius: 14px;
+      border-radius: 13px;
       border: 1px solid var(--border-strong);
       background: #0f172a;
       color: #e2e8f0;
       overflow: hidden;
+      margin-top: 4px;
     }
     .tutorial-code-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 12px;
+      padding: 7px 12px;
       background: rgba(255, 255, 255, 0.06);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 12px;
+      font-size: 11.5px;
       color: #cbd5e1;
     }
     .tutorial-code-wrap pre {
       margin: 0;
-      padding: 12px;
-      font-size: 12px;
-      line-height: 1.55;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      line-height: 1.5;
       overflow-x: auto;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       color: #e2e8f0;
     }
+
+    .tutorial-stage-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .tutorial-tip-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      font-size: 12.8px;
+      color: var(--text-secondary);
+      flex: 1;
+      min-width: 240px;
+    }
+    .tutorial-tip-inline strong {
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+    .tutorial-pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .tutorial-pager button:disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+    .tutorial-pager-idx {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 44px;
+      text-align: center;
+    }
+
     .tutorial-extras {
-      margin-top: 18px;
+      margin-top: 16px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
     }
     .tutorial-extra-card {
-      padding: 16px 18px;
+      padding: 14px 16px;
       border-radius: 16px;
       background: var(--surface-solid);
       border: 1px solid var(--border);
     }
     .tutorial-extra-card h4 {
-      margin: 0 0 8px;
-      font-size: 14px;
+      margin: 0 0 6px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--text);
     }
     .tutorial-extra-card p {
       margin: 0;
-      font-size: 12.8px;
-      line-height: 1.6;
+      font-size: 12.5px;
+      line-height: 1.55;
       color: var(--text-secondary);
     }
     .kbd-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       margin-top: 8px;
     }
     .kbd-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 9px;
+      gap: 5px;
+      padding: 4px 8px;
       border-radius: 8px;
       background: var(--surface-muted);
       border: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-secondary);
     }
     .kbd-pill kbd {
@@ -1399,14 +1527,15 @@
     @media (max-width: 980px) {
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .spotlight-panel { grid-template-columns: 1fr; }
-      .tutorial-shell { grid-template-columns: 1fr; }
-      .tutorial-sidebar { position: static; }
-      .tutorial-nav { flex-direction: row; overflow-x: auto; }
-      .tutorial-btn { min-width: 210px; }
-      .tutorial-grid-body { grid-template-columns: 1fr; }
+      .tut-quickstart { grid-template-columns: 1fr; }
+      .tutorial-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tutorial-split { grid-template-columns: 1fr; }
       .tutorial-extras { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .download-box { grid-template-columns: 1fr; padding: 28px 24px; }
+    }
+    @media (max-width: 640px) {
+      .tutorial-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
       .container { padding: 0 16px; }
@@ -1574,61 +1703,104 @@
       </div>
     </section>
 
-    <!-- Comprehensive Illustrated Tutorial -->
+    <!-- Visual-First Interactive Guided Tutorial -->
     <section id="tutorial" class="section">
       <div class="section-head">
-        <span class="section-kicker" data-i18n="tut_kicker">STEP-BY-STEP USER MANUAL</span>
-        <h2 data-i18n="tut_title">Complete Illustrated Tutorial</h2>
-        <p data-i18n="tut_sub">Follow the 6 hands-on chapters below to master installation, multi-platform collection, lossless supplier PDF extraction, 50K+ asset curation &amp; Pro Studio, local MCP integration, and safe updates.</p>
+        <span class="section-kicker" data-i18n="tut_kicker">3-MINUTE VISUAL GUIDE</span>
+        <h2 data-i18n="tut_title">Interactive Step-by-Step Guide</h2>
+        <p data-i18n="tut_sub">Pick a topic below and click any step card—the live screenshot switches automatically so you see exactly where to click.</p>
       </div>
 
-      <div class="tutorial-shell">
-        <aside class="tutorial-sidebar">
-          <div class="tutorial-nav" id="tutorialNav" role="tablist" aria-label="Tutorial chapters"></div>
-        </aside>
+      <!-- 3-Second Overview Strip -->
+      <div class="tut-quickstart">
+        <div class="tut-qs-item">
+          <span class="tut-qs-num">1</span>
+          <div>
+            <strong data-i18n="tut_qs1_t">Install in 1 Minute</strong>
+            <span data-i18n="tut_qs1_d">100% local SQLite · No API key required</span>
+          </div>
+        </div>
+        <div class="tut-qs-item">
+          <span class="tut-qs-num">2</span>
+          <div>
+            <strong data-i18n="tut_qs2_t">Collect URLs or PDF Catalogs</strong>
+            <span data-i18n="tut_qs2_d">Auto-route links &amp; pull lossless original photos</span>
+          </div>
+        </div>
+        <div class="tut-qs-item">
+          <span class="tut-qs-num">3</span>
+          <div>
+            <strong data-i18n="tut_qs3_t">Curate, Process &amp; Export</strong>
+            <span data-i18n="tut_qs3_d">Inpaint, 4× upscale, CapCut FCPXML &amp; Eagle</span>
+          </div>
+        </div>
+      </div>
 
-        <article class="tutorial-card" id="tutorialCard">
-          <div class="tutorial-card-head">
-            <div>
+      <!-- Clean Full-Width 6-Chapter Tab Bar -->
+      <div class="tutorial-tabs" id="tutorialNav" role="tablist" aria-label="Tutorial chapters"></div>
+
+      <!-- Main Visual-First Interactive Stage -->
+      <article class="tutorial-stage" id="tutorialCard">
+        <div class="tutorial-stage-head">
+          <div>
+            <div class="tutorial-stage-meta">
               <span class="tutorial-ch-badge" id="tutBadge">Chapter 01</span>
-              <h3 id="tutHeading">Quick Start &amp; First-Run Setup</h3>
-              <p id="tutIntro"></p>
+              <span class="tutorial-time-pill" id="tutTime">~1 min</span>
             </div>
-            <button class="btn btn-glass btn-sm" type="button" id="tutZoomBtn" data-i18n="btn_inspect">Inspect Full Screenshot</button>
+            <h3 id="tutHeading">Install &amp; First Launch</h3>
           </div>
+          <button class="btn btn-glass btn-sm" type="button" id="tutZoomBtn" data-i18n="btn_inspect">Inspect Full Screenshot</button>
+        </div>
 
-          <div class="tutorial-grid-body">
-            <div class="tutorial-steps" id="tutSteps"></div>
-            <div class="tutorial-right-col">
-              <div class="tutorial-shot" id="tutShotWrap" title="Click to view full resolution">
-                <img id="tutImg" src="./images/01-overview.webp" alt="Tutorial screenshot" />
-                <div class="tutorial-shot-cap">
-                  <span id="tutShotLabel">Real Windows App Screenshot</span>
-                  <span data-i18n="zoom_hint">Click to Zoom</span>
-                </div>
+        <div class="tutorial-split">
+          <!-- Large Live Step-Synced Screenshot -->
+          <div class="tutorial-visual-col">
+            <div class="tutorial-shot-frame" id="tutShotWrap" title="Click to view full resolution">
+              <div class="tutorial-shot-bar">
+                <span class="tutorial-shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span id="tutShotLabel">Real Windows App Screenshot</span>
+                <span data-i18n="zoom_hint">Click to Zoom</span>
               </div>
-
-              <div class="tutorial-code-wrap" id="tutCodeWrap" style="display:none;">
-                <div class="tutorial-code-head">
-                  <span id="tutCodeTitle">Claude Desktop / Cursor MCP Config (JSON)</span>
-                  <button class="copy-btn" type="button" id="copyMcpBtn" data-i18n="copy_btn">Copy</button>
-                </div>
-                <pre id="tutCodePre"></pre>
-              </div>
-
-              <div class="tutorial-tips">
-                <div class="tutorial-tips-title" data-i18n="tut_tips_label">PRO TIPS &amp; BEST PRACTICES</div>
-                <ul id="tutTips"></ul>
+              <img id="tutImg" src="./images/01-overview.webp" alt="Tutorial screenshot" />
+              <div class="tutorial-shot-foot">
+                <span class="tutorial-shot-step-tag" id="tutShotStepTag">Step 1</span>
+                <span id="tutShotStepCap"></span>
               </div>
             </div>
           </div>
-        </article>
-      </div>
+
+          <!-- Scannable Clickable Action Cards -->
+          <div class="tutorial-steps-col">
+            <div class="tutorial-step-hint" data-i18n="tut_click_hint">Click any step below to preview its real screen →</div>
+            <div id="tutSteps" class="tutorial-steps-list"></div>
+
+            <div class="tutorial-code-wrap" id="tutCodeWrap" style="display:none;">
+              <div class="tutorial-code-head">
+                <span id="tutCodeTitle">Claude Desktop / Cursor MCP Config (JSON)</span>
+                <button class="copy-btn" type="button" id="copyMcpBtn" data-i18n="copy_btn">Copy</button>
+              </div>
+              <pre id="tutCodePre"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="tutorial-stage-foot">
+          <div class="tutorial-tip-inline">
+            <strong data-i18n="tut_tip_tag">TIP</strong>
+            <span id="tutTipText"></span>
+          </div>
+          <div class="tutorial-pager">
+            <button class="btn btn-glass btn-sm" type="button" id="tutPrevBtn" data-i18n="tut_prev">← Prev</button>
+            <span class="tutorial-pager-idx" id="tutPagerIdx">1 / 6</span>
+            <button class="btn btn-glass btn-sm" type="button" id="tutNextBtn" data-i18n="tut_next">Next →</button>
+          </div>
+        </div>
+      </article>
 
       <div class="tutorial-extras">
         <div class="tutorial-extra-card">
           <h4 data-i18n="tut_ex1_t">Keyboard Shortcuts</h4>
-          <p data-i18n="tut_ex1_d">Work faster across large product and media libraries without lifting your hands:</p>
+          <p data-i18n="tut_ex1_d">Move through 50K+ assets without touching the mouse:</p>
           <div class="kbd-row">
             <span class="kbd-pill"><kbd>Ctrl + K</kbd> <span data-i18n="kbd_cmd">Command Palette</span></span>
             <span class="kbd-pill"><kbd>Space</kbd> <span data-i18n="kbd_space">Quick Preview</span></span>
@@ -1636,12 +1808,12 @@
           </div>
         </div>
         <div class="tutorial-extra-card">
-          <h4 data-i18n="tut_ex2_t">11 Optional CLI Tools (Built-in Fallbacks)</h4>
-          <p data-i18n="tut_ex2_d">Open Settings → Tools Wizard to auto-detect FFmpeg, yt-dlp, gallery-dl, Real-ESRGAN, auto-editor, Demucs, and IOPaint. Core features work out of the box even before installing optional accelerators.</p>
+          <h4 data-i18n="tut_ex2_t">11 Optional CLI Accelerators</h4>
+          <p data-i18n="tut_ex2_d">Auto-detected in Settings → Tools Wizard (FFmpeg, yt-dlp, Real-ESRGAN, auto-editor, Demucs, IOPaint). Core features work out of the box.</p>
         </div>
         <div class="tutorial-extra-card">
-          <h4 data-i18n="tut_ex3_t">In-App Updates &amp; 5-Version Retention</h4>
-          <p data-i18n="tut_ex3_d">Check, download, SHA-256 verify, and install updates right inside Settings → Updates. To keep downloads clean and unambiguous, GitHub Releases retains only the 5 most recent published versions.</p>
+          <h4 data-i18n="tut_ex3_t">In-App Updates · Latest 5 Kept</h4>
+          <p data-i18n="tut_ex3_d">Download &amp; SHA-256 verify updates right inside Settings. GitHub Releases automatically retains only the 5 most recent versions.</p>
         </div>
       </div>
     </section>
@@ -1867,123 +2039,254 @@
           }
         ],
         gal_kicker: "REAL APPLICATION SCREENSHOTS",
-        tut_kicker: "STEP-BY-STEP USER MANUAL",
-        tut_title: "Complete Illustrated Tutorial",
-        tut_sub: "Follow the 6 hands-on chapters below to master installation, multi-platform collection, lossless supplier PDF extraction, 50K+ asset curation & Pro Studio, local MCP integration, and safe updates.",
-        tut_tips_label: "PRO TIPS & BEST PRACTICES",
+        tut_kicker: "3-MINUTE VISUAL GUIDE",
+        tut_title: "Interactive Step-by-Step Guide",
+        tut_sub: "Pick a topic and click any step card—the live screenshot switches automatically so you see exactly where to click.",
+        tut_qs1_t: "Install in 1 Minute",
+        tut_qs1_d: "100% local SQLite · No API key needed",
+        tut_qs2_t: "Collect URLs or PDF Catalogs",
+        tut_qs2_d: "Auto-route links & pull lossless original photos",
+        tut_qs3_t: "Curate, Process & Export",
+        tut_qs3_d: "Inpaint, 4× upscale, CapCut FCPXML & Eagle",
+        tut_click_hint: "Click any step below to switch the live preview →",
+        tut_step_prefix: "Step",
+        tut_tip_tag: "TIP",
+        tut_prev: "← Prev",
+        tut_next: "Next →",
         tut_ex1_t: "Keyboard Shortcuts",
-        tut_ex1_d: "Navigate 50,000+ products and assets smoothly without leaving the keyboard:",
+        tut_ex1_d: "Navigate 50K+ assets without touching the mouse:",
         kbd_cmd: "Command Palette",
         kbd_space: "Quick Preview",
         kbd_esc: "Close Modal",
-        tut_ex2_t: "11 Optional CLI Tools (Built-in Fallbacks)",
-        tut_ex2_d: "Open Settings → Tools Wizard to auto-detect FFmpeg, yt-dlp, gallery-dl, Real-ESRGAN, auto-editor, Demucs, and IOPaint. Core features work out of the box even without external binaries.",
-        tut_ex3_t: "In-App Updates & 5-Version Retention",
-        tut_ex3_d: "Check, download, SHA-256 verify, and install updates right inside Settings → Updates. GitHub Releases retains only the 5 most recent published versions to keep downloads tidy.",
+        tut_ex2_t: "11 Optional CLI Accelerators",
+        tut_ex2_d: "Auto-detected in Settings → Tools Wizard (FFmpeg, yt-dlp, Real-ESRGAN, auto-editor, Demucs, IOPaint). Built-in fallbacks work immediately.",
+        tut_ex3_t: "In-App Updates · Latest 5 Kept",
+        tut_ex3_d: "Download & SHA-256 verify updates right inside Settings. GitHub Releases automatically retains only the 5 most recent versions.",
         tutorials: [
           {
-            badge: "Chapter 01 · 3-Min Quick Start",
-            shortTitle: "Install & First Setup",
-            shortSub: "SmartScreen, Archive Dir, Language",
-            title: "1. Installation, Workspace Archive & First Launch",
-            intro: "Get CommerceCollector running in under 3 minutes on Windows 10/11 (64-bit). All data stays strictly in your chosen local folder.",
-            steps: [
-              ["Run the Windows NSIS Installer", "Download CommerceCollector-Setup-0.7.1-x64.exe from the Download section below and verify its SHA-256 checksum if needed. If Windows SmartScreen displays a prompt on first launch, click 'More info' → 'Run anyway'."],
-              ["Choose Your Local Storage Directory", "Open Settings → Storage & Backup to inspect or relocate your SQLite database and media archive folder. We recommend an SSD drive with at least 20 GB free space for large video/photo libraries."],
-              ["Switch Language & Theme", "Use the top bar or Settings → Appearance to toggle Chinese (简体中文) / English (en-US) and Light / Dark / System theme—your preference persists across restarts."],
-              ["Optional: Add AI API Key (Encrypted)", "All collection, catalog parsing, asset management, and exports work 100% offline without an API key. If you want AI sourcing scorecards, enter an OpenAI-compatible or DeepSeek key in Settings → AI Models (encrypted via Windows DPAPI)."]
+            "badge": "Chapter 01",
+            "time": "~1 min",
+            "shortTitle": "Install & Setup",
+            "title": "Install & Launch in 1 Minute",
+            "steps": [
+              [
+                "Run the Windows Installer",
+                [
+                  "Download .exe",
+                  "More info",
+                  "Run anyway"
+                ],
+                "Installs UI + local engine in one click. Upgrades keep all existing data.",
+                0
+              ],
+              [
+                "Pick Your Local Archive Folder",
+                [
+                  "Settings",
+                  "Storage & Backup"
+                ],
+                "Choose an SSD folder (20 GB+ free) for SQLite and local media.",
+                10
+              ],
+              [
+                "Switch Language & Theme",
+                [
+                  "Top Bar",
+                  "EN / 中文 · Light / Dark"
+                ],
+                "No AI API key required—add an optional DeepSeek/OpenAI key anytime.",
+                11
+              ]
             ],
-            tips: [
-              "Press Ctrl+K anywhere inside the desktop app to open the Command Palette and jump to any page instantly.",
-              "Upgrading from an older version? Just run the new NSIS installer over the existing install—SQLite migrations preserve all products, quotes, and linked assets."
-            ]
+            "tip": "Press Ctrl+K anywhere to jump straight to any module."
           },
           {
-            badge: "Chapter 02 · Multi-Platform Collection",
-            shortTitle: "URL, Clipper, RSS & Folders",
-            shortSub: "1688, Taobao, Shopify, Browser Clipper",
-            title: "2. Multi-Platform Collection, Chrome/Edge Clipper & Auto-Sync",
-            intro: "Pull product listings, high-resolution images, and videos from marketplaces, independent stores, RSS feeds, and local folders into one unified queue.",
-            steps: [
-              ["Batch Paste Product or Media URLs", "Go to URL Collection and paste links from 1688, Taobao, Tmall, Pinduoduo, Shopify/Schema.org storefronts, Bilibili, or Xiaohongshu (one per line). The engine auto-routes each link, applies polite per-host throttling, and upgrades CDN URLs to full resolution."],
-              ["Install the Cookie-Free Browser Clipper", "Open Settings → Browser Clipper, click 'Export Extension Package (.zip)', unzip it, and load it in Chrome/Edge via chrome://extensions → Developer Mode → Load Unpacked. Paste the 127.0.0.1 Bearer Token shown in Settings to clip any open webpage in 1 click without reading cookies."],
-              ["Subscribe to RSS / RSSHub Feeds", "In Settings → RSS Feeds, add storefront or creator RSS/RSSHub URLs with an optional sync interval to pull new posts and media automatically."],
-              ["Import Local Folders & Watch Hot Folders", "In Local Import, drag-and-drop existing supplier/photographer folders or enable Hot Folder Monitoring so newly dropped files are automatically indexed, deduplicated by SHA-256, and thumbnailed."]
+            "badge": "Chapter 02",
+            "time": "~2 min",
+            "shortTitle": "Collect & Clip",
+            "title": "Collect URLs, Browser Clip & Local Folders",
+            "steps": [
+              [
+                "Paste Links in Batch",
+                [
+                  "URL Collection",
+                  "Paste URLs",
+                  "Start"
+                ],
+                "Auto-routes 1688, Taobao, Shopify, Bilibili & Xiaohongshu with CDN HD upgrade.",
+                1
+              ],
+              [
+                "1-Click Cookie-Free Browser Clipper",
+                [
+                  "Settings",
+                  "Clipper",
+                  "Export ZIP"
+                ],
+                "Load unpacked in Chrome/Edge and paste the 127.0.0.1 Bearer Token—zero cookie reading.",
+                10
+              ],
+              [
+                "Drag Folders or Watch Hot Folders",
+                [
+                  "Local Import",
+                  "Hot Folder"
+                ],
+                "Drop folders or auto-watch a directory with instant SHA-256 deduplication.",
+                2
+              ]
             ],
-            tips: [
-              "Every collection job supports resumable downloads and keeps raw source snapshots so you can re-parse fields later.",
-              "For sites requiring login, use the compliant Browser Clipper on pages you already opened yourself—zero cookie scraping or risk-control bypass."
-            ]
+            "tip": "For login-only pages, open the page yourself and click the Browser Clipper."
           },
           {
-            badge: "Chapter 03 · Catalogs & Sourcing CRM",
-            shortTitle: "PDF Catalogs & Supplier CRM",
-            shortSub: "Lossless pypdf Images, MOQ, AI Score",
-            title: "3. Supplier PDF/PPTX Catalogs, Product Hub & AI Sourcing",
-            intro: "Stop taking blurry screenshots of supplier PDFs. Extract original embedded photos losslessly and build a clean supplier quote database.",
-            steps: [
-              ["Import Supplier PDF / PPTX / DOCX / XLSX", "Click 'Catalog Import' directly from Product Library or Local Import and pick your supplier catalog. MarkItDown (or optional Docling) converts tables into editable SKU, Price, Currency, and MOQ rows."],
-              ["Extract Lossless Original Embedded Images", "Enable 'Extract Lossless Original Images' in the preview dialog. CommerceCollector pulls full-resolution embedded photos via pypdf and Office media layers with automatic SHA-256 deduplication—zero re-compression."],
-              ["Review, Dedupe & Track Price History", "Use Grid or Table view in Product Library to merge duplicate listings safely, record factory contacts and MOQ tiers in Supplier CRM, and compare historical price trends over time."],
-              ["Run AI Sourcing Analysis & Export Reports", "Select candidate products and run AI Scoring in AI Task Center to generate multi-dimension sellability scorecards, clean Markdown briefs, or side-by-side comparison reports."]
+            "badge": "Chapter 03",
+            "time": "~2 min",
+            "shortTitle": "PDF Catalogs",
+            "title": "Extract Lossless Photos from Supplier PDFs",
+            "steps": [
+              [
+                "Parse Supplier PDF / PPTX / Excel",
+                [
+                  "Product Library",
+                  "Catalog Import"
+                ],
+                "Auto-extracts editable SKU, Price, Currency & MOQ tables via MarkItDown.",
+                4
+              ],
+              [
+                "Pull Lossless Original Images",
+                [
+                  "Preview Dialog",
+                  "Extract Lossless Images"
+                ],
+                "Extracts full-res embedded photos via pypdf—no blurry screenshots.",
+                3
+              ],
+              [
+                "Track Suppliers & AI Scorecards",
+                [
+                  "Suppliers CRM",
+                  "AI Task Center"
+                ],
+                "Save factory MOQ/price history and generate side-by-side AI scoring reports.",
+                5
+              ]
             ],
-            tips: [
-              "High-DPI verified: numeric Price and MOQ inputs in Catalog Preview stay crisp and unclipped at 100%, 150%, and 200% Windows display scaling.",
-              "Already have Excel/CSV sheets? Use CSV/XLSX/XLS Bulk Import (including legacy .xls BIFF format) directly from Product Library."
-            ]
+            "tip": "Price and MOQ inputs are verified crisp and unclipped at 150% & 200% Windows DPI."
           },
           {
-            badge: "Chapter 04 · 50K+ Assets & Pro Studio",
-            shortTitle: "Asset Hub, Search & Pro Studio",
-            shortSub: "PSD/HEIC, sqlite-vec, Inpaint, FCPXML",
-            title: "4. 50,000+ Asset Library, Visual Search, Pro Studio & Exports",
-            intro: "Browse tens of thousands of local photos, PSDs, HEICs, and videos at 11–12 ms pagination speed, process them in batches, and deliver straight to editing tools.",
-            steps: [
-              ["Instant Filtering, Dominant Color & Visual Search", "In Asset Library, filter by file type (including native Adobe PSD & Apple HEIC/HEIF), tags, dominant color swatches, or saved smart collections. Drag any reference photo into 'Visual Reverse Search' (persisted sqlite-vec index) to locate matching shots across your entire database."],
-              ["Spacebar Quick Review & Instant Video Seeking", "Click any asset and tap Spacebar to inspect full resolution, dominant colors, EXIF metadata, or scrub long MP4/MOV videos instantly (~160 ms HTTP 206 streaming seek)."],
-              ["Pro Studio: Inpaint, Cutout, Silence Cut & Stems", "Open Workflow → Process to brush-erase watermarks (IOPaint LaMa / OpenCV fallback), auto-cut talking-head silences into FCPXML (auto-editor / FFmpeg), separate vocal & BGM stems (Demucs / FFmpeg), run BiRefNet/rembg cutouts, or AI 2×/4× upscale via Real-ESRGAN."],
-              ["Moodboard Canvas & One-Click Downstream Delivery", "Arrange curated shots on the interactive Visual Moodboard canvas and export Hi-Res PNG, or go to Workflow → Export for CapCut/Premiere FCPXML timelines, Eagle/Notion packs, marketplace kits, and offline HTML galleries."]
+            "badge": "Chapter 04",
+            "time": "~3 min",
+            "shortTitle": "Assets & Studio",
+            "title": "50K+ Asset Hub, Pro Studio & Exports",
+            "steps": [
+              [
+                "Filter by Color, PSD/HEIC & Reverse Search",
+                [
+                  "Asset Library",
+                  "Visual Search"
+                ],
+                "11–12 ms pagination, Spacebar preview (~160 ms video seek) & sqlite-vec search.",
+                6
+              ],
+              [
+                "Pro Studio: Inpaint, Silence Cut & 4× Upscale",
+                [
+                  "Workflow",
+                  "Process"
+                ],
+                "Brush-erase watermarks, cut talking-head pauses, split vocal/BGM stems & upscale.",
+                7
+              ],
+              [
+                "1-Click CapCut FCPXML, Eagle & HTML Export",
+                [
+                  "Workflow",
+                  "Export"
+                ],
+                "Deliver editing timelines, marketplace listing kits, Moodboard PNGs & offline galleries.",
+                8
+              ]
             ],
-            tips: [
-              "Every upscaled, watermark-removed, or transcoded file records its parent-child lineage automatically so original source files are never overwritten.",
-              "Built-in RapidOCR, faster-whisper SRT subtitles, and zxing-cpp barcode/QR scanning run locally right inside the Asset Hub."
-            ]
+            "tip": "Every edited copy tracks parent-child lineage—original source files are never overwritten."
           },
           {
-            badge: "Chapter 05 · Local MCP & 11-Tool Wizard",
-            shortTitle: "MCP Server & 11 CLI Tools",
-            shortSub: "Claude/Cursor JSON-RPC, Tool Probe",
-            title: "5. Connect Claude / Cursor via Local MCP & Configure 11 CLI Tools",
-            intro: "Let your favorite AI coding or research assistant query your local product & asset catalog safely, and enable optional high-performance CLI accelerators.",
-            steps: [
-              ["Enable the Read-Only Local MCP Server", "Open Settings → Local MCP Server and toggle it ON. The server binds strictly to 127.0.0.1 with an auto-generated random Bearer token and exposes read-only tools (search_products, search_assets, list_suppliers, get_workspace_stats)."],
-              ["Paste Config into Claude Desktop or Cursor", "Copy the ready-to-use JSON snippet on the right (replacing the port and Bearer token shown in Settings) into your Claude Desktop or Cursor MCP configuration file and reload the client."],
-              ["Run the 11-Tool One-Click Detection Wizard", "Open Settings → Tools Wizard and click 'Scan All Tools'. CommerceCollector automatically probes FFmpeg, ffprobe, yt-dlp, gallery-dl, Real-ESRGAN, auto-editor, Demucs, IOPaint, exiftool, and more."],
-              ["Browse Custom Paths Anytime", "If a tool is portable or stored in a custom folder, click 'Browse' beside that tool to point directly to its .exe—all paths are validated and saved cleanly."]
+            "badge": "Chapter 05",
+            "time": "~2 min",
+            "shortTitle": "MCP & 11 Tools",
+            "title": "Connect Claude / Cursor (MCP) & 11 CLI Tools",
+            "steps": [
+              [
+                "Enable Read-Only Local MCP",
+                [
+                  "Settings",
+                  "Local MCP",
+                  "Enable"
+                ],
+                "Binds strictly to 127.0.0.1 with random Bearer Token—zero write/delete risk.",
+                10
+              ],
+              [
+                "Paste Config into Claude or Cursor",
+                [
+                  "Copy JSON Below",
+                  "Reload Client"
+                ],
+                "Let AI search your local products, supplier quotes & assets directly.",
+                9
+              ],
+              [
+                "Auto-Scan 11 Optional CLI Tools",
+                [
+                  "Settings",
+                  "Tools Wizard",
+                  "Scan All"
+                ],
+                "Detects FFmpeg, yt-dlp, Real-ESRGAN, auto-editor, Demucs & IOPaint in one click.",
+                10
+              ]
             ],
-            codeTitle: "Claude Desktop / Cursor MCP Config (127.0.0.1 Read-Only)",
-            code: MCP_SAMPLE_JSON,
-            tips: [
-              "Security guarantee: the local MCP Server is strictly read-only—external AI clients can search and summarize your catalog, never delete or modify database records.",
-              "You do NOT need to install all 11 CLI tools upfront; built-in Pillow/OpenCV/FFmpeg fallbacks keep core workflows ready immediately."
-            ]
+            "codeTitle": "Claude Desktop / Cursor MCP Config (127.0.0.1 Read-Only)",
+            "code": MCP_SAMPLE_JSON,
+            "tip": "All 11 external CLI tools are optional—built-in engines cover core workflows immediately."
           },
           {
-            badge: "Chapter 06 · Updates, Backup & Troubleshooting",
-            shortTitle: "Auto-Update, Hot Backup & FAQ",
-            shortSub: "SHA-256 Verify, SQLite Backup, Proxy",
-            title: "6. In-App Quasi-Auto-Updates, Online Hot Backup & Troubleshooting",
-            intro: "Keep CommerceCollector updated safely, back up gigabytes of product records in seconds, and resolve common Windows proxy or SmartScreen questions.",
-            steps: [
-              ["Check, Download & Verify Updates In-App", "Open Settings → Updates and click 'Check for Updates'. When a newer version is available, click 'Download Update' to stream the official GitHub Release installer with live progress, automatic SHA-256 verification, and 1-click installer launch."],
-              ["5-Version GitHub Release Retention", "To keep download pages clean and easy to navigate, our GitHub Releases automatically retain only the 5 most recent published releases; older installers are pruned automatically."],
-              ["One-Click SQLite Online Hot Backup & Migration", "Go to Settings → Storage & Backup → 'Create Hot Backup' to snapshot your entire SQLite database safely while the app is running (zero corruption), or restore/migrate to a new PC cleanly."],
-              ["Troubleshooting Proxy / TUN or SmartScreen", "Using Clash/Mihomo TUN mode? Official GitHub update endpoints are allowlisted automatically so Fake-IP proxies won't block update checks. For any diagnostics, click 'Export Redacted Diagnostics Bundle'—it automatically strips API keys and tokens before saving."]
+            "badge": "Chapter 06",
+            "time": "~1 min",
+            "shortTitle": "Updates & Backup",
+            "title": "In-App Updates & Zero-Risk Hot Backups",
+            "steps": [
+              [
+                "Download & Verify Updates In-App",
+                [
+                  "Settings",
+                  "Updates",
+                  "Download"
+                ],
+                "Streams official GitHub Release, verifies SHA-256, and launches upgrade in 1 click.",
+                10
+              ],
+              [
+                "Create SQLite Online Hot Backup",
+                [
+                  "Settings",
+                  "Storage",
+                  "Hot Backup"
+                ],
+                "Snapshot your entire database safely while running—easy PC migration.",
+                0
+              ],
+              [
+                "5-Release Retention & Proxy-Friendly",
+                [
+                  "GitHub Releases",
+                  "Latest 5 Kept"
+                ],
+                "Official update hosts work under Clash/Mihomo TUN proxies; export redacted diagnostics anytime.",
+                11
+              ]
             ],
-            tips: [
-              "Need to reach the developer? Click 'Contact' in the app's top bar or scroll to the Contact section below for Email (l3254366784@outlook.com), GitHub Issues, and WeChat QR.",
-              "Every official release ships with a SHA256SUMS.txt file so you can independently verify installer integrity at any time."
-            ]
+            "tip": "Need help or have feature ideas? Click Contact in the app top bar or email l3254366784@outlook.com."
           }
         ],
         gal_title: "Every Module Captured Live on Windows",
@@ -2005,7 +2308,7 @@
           ["Creative Batch & AI Upscaling", "FFmpeg video presets, detail strips, cutout, EXIF strip, watermark & AI 2×/4× upscaling."],
           ["One-Click Downstream Delivery", "Taobao/Xiaohongshu/Amazon kits, CapCut/Premiere FCPXML, Eagle & offline HTML galleries."],
           ["AI Task Center & Analytics", "Multi-model AI sourcing scorecards, RapidOCR, Whisper SRT subtitles & barcode scan."],
-          ["9-Tool Probe, Clipper & RSS", "Detect 9 external CLI tools, manage 127.0.0.1 browser clipper & RSS/RSSHub feeds."],
+          ["11-Tool Probe, Clipper & RSS", "Detect 11 external CLI tools, manage 127.0.0.1 browser clipper & RSS/RSSHub feeds."],
           ["Full Dark Theme Showcase", "Consistent Light/Dark/System themes across all modules with crisp contrast."]
         ],
         dl_kicker: "LATEST PREVIEW RELEASE",
@@ -2106,123 +2409,254 @@
           }
         ],
         gal_kicker: "实机界面全览",
-        tut_kicker: "从零到精通图文手册",
-        tut_title: "详细分步使用教程",
-        tut_sub: "6 大核心章节手把手带你掌握：首次安装配置、多平台采集与浏览器剪藏、供应商 PDF 画册无损抽图、5 万级素材库与 Pro Studio 精修、本地 MCP 接入 Claude/Cursor、应用内更新与热备份。",
-        tut_tips_label: "实用技巧与避坑建议",
-        tut_ex1_t: "高频效率快捷键",
-        tut_ex1_d: "在 5 万级商品与素材库中无需频繁点鼠标，键盘操作更丝滑：",
-        kbd_cmd: "全局命令面板",
-        kbd_space: "空格极速预览",
+        tut_kicker: "3 分钟可视化上手",
+        tut_title: "看图即懂 · 交互式分步教程",
+        tut_sub: "选一个主题，点右侧任意步骤卡片——左侧实机大图立刻同步切换，不用啃长文，照着路径点就行。",
+        tut_qs1_t: "1 分钟完成安装",
+        tut_qs1_d: "纯本地 SQLite · 无需 API Key 即可用",
+        tut_qs2_t: "采集链接或导 PDF 画册",
+        tut_qs2_d: "多平台自动路由 · 无损抽取原图",
+        tut_qs3_t: "整理、精修与一键导出",
+        tut_qs3_d: "去水印 / 4× 超分 / 剪映 FCPXML / Eagle",
+        tut_click_hint: "点击下方任意步骤，左侧大图会同步切换对应界面 →",
+        tut_step_prefix: "步骤",
+        tut_tip_tag: "小技巧",
+        tut_prev: "← 上一章",
+        tut_next: "下一章 →",
+        tut_ex1_t: "高频快捷键",
+        tut_ex1_d: "管理 5 万级素材库不离键盘：",
+        kbd_cmd: "命令面板",
+        kbd_space: "空格快览",
         kbd_esc: "关闭弹窗",
-        tut_ex2_t: "11 项外接工具（均带内置兜底）",
-        tut_ex2_d: "进入「设置 → 工具探测向导」一键扫描 FFmpeg、yt-dlp、gallery-dl、Real-ESRGAN、auto-editor、Demucs、IOPaint。未装外接加速组件时，内置引擎也会无缝兜底运行。",
-        tut_ex3_t: "应用内更新与最近 5 版保留机制",
-        tut_ex3_d: "在「设置 → 检查更新」即可下载官方安装包、自动校验 SHA-256 并拉起覆盖升级。GitHub Releases 自动仅保留最近 5 个正式版本，页面清爽不杂乱。",
+        tut_ex2_t: "11 项可选外接加速工具",
+        tut_ex2_d: "在「设置 → 工具探测向导」一键扫描 FFmpeg、yt-dlp、Real-ESRGAN、auto-editor、Demucs、IOPaint；不装也有内置兜底。",
+        tut_ex3_t: "应用内更新 · 仅保留最近 5 版",
+        tut_ex3_d: "在「设置 → 检查更新」即可下载并自动校验 SHA-256 覆盖升级；GitHub 自动仅保留最近 5 个正式版本。",
         tutorials: [
           {
-            badge: "第 01 章 · 3 分钟上手",
-            shortTitle: "安装、存储与首次配置",
-            shortSub: "SmartScreen 放行、本地目录、语言切换",
-            title: "1. 下载安装、本地归档目录与首次配置",
-            intro: "3 分钟完成 Windows 10/11（64 位）安装与初始化。全部数据库和素材文件均存在你指定的本地磁盘，绝不强制上云。",
-            steps: [
-              ["下载并运行 Windows 安装包", "在下方下载区获取 CommerceCollector-Setup-0.7.1-x64.exe（可对照页面上的 SHA-256 校验值）。首次运行如遇 Windows SmartScreen 蓝色提示框，点击「更多信息」→「仍要运行」即可完成安装。"],
-              ["确认本地存储与归档目录", "启动软件后进入「设置 → 存储与备份」，查看或修改本地 SQLite 数据库及素材归档根目录。建议放在剩余空间 ≥ 20 GB 的固态硬盘（SSD）分区，翻页与缩略图缓存更流畅。"],
-              ["切换中/英双语与浅色/深色主题", "点击顶部栏或「设置 → 外观」可随时切换简体中文 / English 以及浅色 / 深色 / 跟随系统主题，重启后自动记住你的偏好。"],
-              ["可选：配置 AI 模型密钥（Windows DPAPI 加密）", "不填任何 API Key 即可 100% 离线使用采集、画册抽图、素材管理、视频图片批处理与全部导出功能。如需 AI 选品打分，在「设置 → AI 模型」填入 DeepSeek 或 OpenAI 兼容 Key 即可（系统级 DPAPI 加密保存）。"]
+            "badge": "第 01 章 · 新手必看",
+            "time": "约 1 分钟",
+            "shortTitle": "安装与上手",
+            "title": "1 分钟完成安装与初始化",
+            "steps": [
+              [
+                "运行安装包（遇蓝屏点仍要运行）",
+                [
+                  "下载 .exe",
+                  "更多信息",
+                  "仍要运行"
+                ],
+                "单文件内置界面与本地引擎；老版本直接覆盖升级，零数据丢失。",
+                0
+              ],
+              [
+                "确认本地归档目录",
+                [
+                  "设置",
+                  "存储与备份"
+                ],
+                "建议选剩余 ≥ 20 GB 的 SSD 盘，5 万级素材翻页更丝滑。",
+                10
+              ],
+              [
+                "按需切换中英文与深浅主题",
+                [
+                  "顶部栏",
+                  "中文 / EN · 浅色 / 深色"
+                ],
+                "无需 AI Key 即可 100% 离线使用，AI 密钥按需填写并经 DPAPI 加密。",
+                11
+              ]
             ],
-            tips: [
-              "在软件任意页面按 Ctrl+K 可呼出全局命令面板，输入关键词直达商品库、素材库、画册导入或设置页。",
-              "老版本升级无需卸载！直接运行新版安装包覆盖安装，首次启动会自动执行 SQLite 迁移，原有商品、报价和素材绑定 100% 保留。"
-            ]
+            "tip": "在软件任意页面按 Ctrl+K，输入关键词一秒直达任何功能页。"
           },
           {
-            badge: "第 02 章 · 全渠道素材采集",
-            shortTitle: "URL 采集、剪藏、RSS 与热目录",
-            shortSub: "1688/淘宝/Shopify、无 Cookie 剪藏扩展",
-            title: "2. 多平台 URL 采集、Chrome/Edge 剪藏与自动追更",
-            intro: "把电商商品页、独立站、社媒图文视频、RSS 订阅和本地文件夹统一汇入采集队列，自动去重并落盘高清原图。",
-            steps: [
-              ["批量粘贴链接智能路由采集", "进入「URL 采集」，每行粘贴一条 1688、淘宝、天猫、拼多多、Shopify/Schema.org 独立站、B站或小红书链接。引擎会自动匹配 Provider、按域名礼貌限速退避，并应用 9 类 CDN 原图升级规则拉取高清大图。"],
-              ["一键安装 Chrome / Edge 无 Cookie 浏览器剪藏", "进入「设置 → 浏览器剪藏」，点击「导出扩展压缩包 (.zip)」并解压；在 Chrome/Edge 打开 chrome://extensions 开启「开发者模式」→「加载已解压的扩展程序」。把设置页显示的 127.0.0.1 Bearer Token 填入扩展，即可在任意已打开的网页一键剪藏入库（全程绝不读取 Cookie）。"],
-              ["配置 RSS / RSSHub 定时追更", "在「设置 → RSS 订阅」添加竞品店铺、博客或 RSSHub 订阅源，设定自动同步间隔，新发布的图文与媒体会自动进入待整理素材库。"],
-              ["本地文件夹拖拽导入与热文件夹监听", "进入「本地导入」，直接拖入摄影师/工厂发来的大文件夹，或开启「热文件夹监听」——后续只要往该目录丢进新图片/视频，软件会自动按 SHA-256 去重入库并生成 WebP 缩略图。"]
+            "badge": "第 02 章 · 获取素材",
+            "time": "约 2 分钟",
+            "shortTitle": "采集与剪藏",
+            "title": "批量采链接、浏览器剪藏与本地监听",
+            "steps": [
+              [
+                "批量粘贴链接自动采集原图",
+                [
+                  "URL 采集",
+                  "粘贴链接",
+                  "开始采集"
+                ],
+                "自动识别 1688/淘宝/Shopify/B站/小红书，并升级高清 CDN 原图。",
+                1
+              ],
+              [
+                "安装无 Cookie 浏览器剪藏",
+                [
+                  "设置",
+                  "浏览器剪藏",
+                  "导出 ZIP"
+                ],
+                "Chrome/Edge 加载扩展并填入本机 127.0.0.1 Token，绝不读取 Cookie。",
+                10
+              ],
+              [
+                "本地文件夹拖拽 / 热目录自动入库",
+                [
+                  "本地导入",
+                  "热文件夹监听"
+                ],
+                "拖入文件夹或开启监听，新增素材自动按 SHA-256 去重归档。",
+                2
+              ]
             ],
-            tips: [
-              "所有下载任务支持断点续传，并保留原始抓取快照，便于后续字段改版时无损重新解析。",
-              "遇到需要登录态才能看的平台页面，建议由你自己正常登录后，用浏览器剪藏扩展直接采集当前页面内容，100% 合规稳定。"
-            ]
+            "tip": "遇到需要登录才能看的网页，自己正常打开后点浏览器剪藏扩展即可稳定入库。"
           },
           {
-            badge: "第 03 章 · 画册解析与选品建档",
-            shortTitle: "供应商 PDF 画册与选品 CRM",
-            shortSub: "pypdf 无损抽图、报价核对、AI 打分",
-            title: "3. 供应商 PDF/PPTX 画册无损抽图、商品库与 AI 选品",
-            intro: "彻底告别手动截供应商 PDF 画册的模糊图！直接提取文档内嵌高分辨率原图，并自动生成可编辑的 SKU 报价建档表。",
-            steps: [
-              ["一键导入供应商 PDF / PPTX / DOCX / XLSX 画册", "在「商品库」或「本地导入」顶栏点击一级入口「导入画册」，选择供应商发来的 PDF、PPTX、Word 或 Excel 报价单。MarkItDown（或可选 Docling）会自动解析出 SKU、价格、币种与起订量（MOQ）表格。"],
-              ["无损提取内嵌原图并自动去重", "在预览弹窗勾选「无损提取内嵌原图」，引擎通过 pypdf 与 Office 媒体层直接抽取原始无压缩图片并按 SHA-256 自动去重，彻底告别截图失真。"],
-              ["商品去重合并、供应商 CRM 与历史调价追踪", "在「商品库」切换网格/表格双视图，使用「安全合并重复项」清理同款重复链接；在「供应商 CRM」维护工厂联系人、多档起订价和历次报价曲线。"],
-              ["AI 多维选品打分与对比汇报", "勾选多个候选商品，在「AI 任务中心」运行多模型选品评分，自动生成优缺点分析、干净 Markdown 选品文档与横向对比报告。"]
+            "badge": "第 03 章 · 选品建档",
+            "time": "约 2 分钟",
+            "shortTitle": "画册与选品",
+            "title": "供应商 PDF 画册无损抽图与比价",
+            "steps": [
+              [
+                "一键导入 PDF / PPTX / Excel 画册",
+                [
+                  "商品库",
+                  "导入画册"
+                ],
+                "自动识别货号 SKU、单价、币种与起订量，支持入库前在线微调。",
+                4
+              ],
+              [
+                "无损提取文档内嵌高分辨率原图",
+                [
+                  "预览弹窗",
+                  "勾选无损抽图"
+                ],
+                "通过 pypdf 直接抽取原始图片并自动去重，彻底告别模糊截图。",
+                3
+              ],
+              [
+                "供应商 CRM 查历次报价与 AI 打分",
+                [
+                  "供应商 CRM",
+                  "AI 任务中心"
+                ],
+                "维护工厂联系人与调价曲线，多模型一键生成选品评分对比。",
+                5
+              ]
             ],
-            tips: [
-              "画册预览弹窗的数字输入框已经过 Windows 100% / 150% / 200% 高 DPI 实机核验，大数值起订量和价格显示完整不截断。",
-              "已有整理好的表格？商品库原生支持 CSV / XLSX 以及旧版 .xls（BIFF）表格直接批量导入建档。"
-            ]
+            "tip": "画册预览表已通过 Windows 150%/200% 高 DPI 实测，起订量和大额价格绝不截断。"
           },
           {
-            badge: "第 04 章 · 5 万级素材库与精修交付",
-            shortTitle: "素材库、以图搜图与 Pro Studio",
-            shortSub: "PSD/HEIC、涂抹去水印、拆镜、FCPXML",
-            title: "4. 5 万级高速素材库、全库以图搜图、Pro Studio 与一键交付",
-            intro: "50,000+ 条本地素材翻页仅 11–12 ms，原生预览 PSD/HEIC，一站式完成涂抹去水印、口播静音剪辑、人声分离与剪映/PR 导出。",
-            steps: [
-              ["毫秒级筛选、主色卡检索与全库以图搜图", "在「素材库」按文件类型（原生支持 Adobe PSD 图层与苹果 HEIC/HEIF）、标签、主色板色系或智能保存视图秒级筛选。点击「全库以图搜图」（基于持久化 sqlite-vec 向量索引），拖入一张参考图即可全库秒搜同款与相似素材。"],
-              ["空格键极速审图与 17 分钟长视频秒拖", "选中任意素材按空格键即可弹出大图预览、主色卡和 EXIF 信息；内置 HTTP 206 流式播放器支持长视频任意进度 ~160 ms 瞬时跳转。"],
-              ["Pro Studio 精修：涂抹去水印、静音剪辑、人声分离与超分", "进入「工作流 → 批量加工」：用画笔涂抹去水印（IOPaint LaMa / OpenCV 兜底）、口播自动删静音并导出剪映 FCPXML（auto-editor / FFmpeg）、一键分离人声与 BGM 伴奏（Demucs / FFmpeg）、BiRefNet/rembg 抠白底图、Real-ESRGAN 2×/4× AI 超分。"],
-              ["可视化 Moodboard 灵感拼板与下游一键交付", "在「灵感拼板 (Moodboard)」自由拖拽排版并导出高清 PNG 提案图；或在「工作流 → 一键导出」直接生成淘宝/小红书/亚马逊上架包、剪映/PR FCPXML 时间线、Eagle/Notion 素材包与离线 HTML 审片画廊。"]
+            "badge": "第 04 章 · 整理与交付",
+            "time": "约 3 分钟",
+            "shortTitle": "素材与精修",
+            "title": "5 万级素材库、Pro Studio 与一键导出",
+            "steps": [
+              [
+                "色卡筛选、PSD/HEIC 预览与以图搜图",
+                [
+                  "素材库",
+                  "全库以图搜图"
+                ],
+                "11–12 ms 极速翻页，空格快览（长视频 ~160 ms 秒拖），sqlite-vec 秒找同款。",
+                6
+              ],
+              [
+                "Pro Studio 涂抹去水印、去气口与超分",
+                [
+                  "工作流",
+                  "批量加工"
+                ],
+                "画笔消除水印、口播自动删静音、人声/BGM 分离与 2×/4× AI 超分。",
+                7
+              ],
+              [
+                "一键导出剪映 FCPXML、Eagle 与画廊",
+                [
+                  "工作流",
+                  "一键导出"
+                ],
+                "直出剪映/PR 时间线、上架物料包、Moodboard PNG 与离线 HTML 画廊。",
+                8
+              ]
             ],
-            tips: [
-              "所有超分、去水印、抠图和转码产物都会自动记录「父子衍生血缘」，原始高清母带文件绝对不会被覆盖损坏。",
-              "内置本地 RapidOCR 图文识别、faster-whisper 离线字幕生成与 zxing-cpp 包装条码/二维码扫码，全程离线不花一分钱。"
-            ]
+            "tip": "所有精修/超分产物自动记录父子血缘，你的原始高清母带永远不会被覆盖。"
           },
           {
-            badge: "第 05 章 · AI 生态与工具向导",
-            shortTitle: "本地 MCP 接入与 11 项工具探测",
-            shortSub: "Claude/Cursor 只读对接、一键路径配置",
-            title: "5. 本地只读 MCP 接入 Claude/Cursor 与 11 项外接工具配置",
-            intro: "让 Claude Desktop、Cursor 等 AI 编程/办公助手直接安全查询你的本地选品库与素材库，同时一键配齐 11 项音视频与 AI CLI 工具。",
-            steps: [
-              ["开启本地只读 MCP Server", "进入「设置 → 本地 MCP 服务」点击开启。服务严格仅绑定在 127.0.0.1 本机回环地址，并生成随机 Bearer Token，向外部客户端开放 search_products、search_assets、list_suppliers、get_workspace_stats 等只读查询工具。"],
-              ["复制 JSON 配置到 Claude Desktop / Cursor", "复制右侧配置模板（把端口和 Bearer Token 替换为设置页实时显示的数值），粘贴到 Claude Desktop 或 Cursor 的 MCP 配置文件后重启客户端，即可直接对话问：「帮我查库里最近采集的露营灯报价和素材」。"],
-              ["一键运行 11 项外接工具探测向导", "进入「设置 → 工具探测向导」点击「一键全面扫描」，自动检测系统中已安装的 FFmpeg、ffprobe、yt-dlp、gallery-dl、Real-ESRGAN、auto-editor、Demucs、IOPaint、exiftool 等 11 项工具状态。"],
-              ["自定义便携版工具路径", "如果你下载了绿色免安装版 CLI 工具（如 Real-ESRGAN 或 FFmpeg），直接点击对应工具右侧「浏览选择 .exe」即可永久保存路径并立即生效。"]
+            "badge": "第 05 章 · AI 联动",
+            "time": "约 2 分钟",
+            "shortTitle": "MCP 与工具",
+            "title": "本地只读 MCP 接 Claude/Cursor 与 11 项工具",
+            "steps": [
+              [
+                "开启 127.0.0.1 本地只读 MCP",
+                [
+                  "设置",
+                  "本地 MCP 服务",
+                  "开启"
+                ],
+                "带随机 Bearer Token 鉴权，严格只读，外部 AI 绝无法删改数据库。",
+                10
+              ],
+              [
+                "复制下方 JSON 粘贴到 Claude / Cursor",
+                [
+                  "复制 JSON",
+                  "重载 AI 客户端"
+                ],
+                "直接用自然语言让 AI 检索你本地的商品报价、供应商与高分素材。",
+                9
+              ],
+              [
+                "一键扫描 11 项可选 CLI 加速工具",
+                [
+                  "设置",
+                  "工具探测向导",
+                  "一键扫描"
+                ],
+                "自动识别 FFmpeg、yt-dlp、Real-ESRGAN、auto-editor、Demucs 与 IOPaint。",
+                10
+              ]
             ],
-            codeTitle: "Claude Desktop / Cursor MCP 配置模板（127.0.0.1 只读）",
-            code: MCP_SAMPLE_JSON,
-            tips: [
-              "安全边界：本地 MCP 服务为严格只读设计，外部 AI 客户端只能检索和汇总分析你的资料，绝无法删除或篡改数据库内容。",
-              "11 项工具全部为按需可选——即使一台新电脑什么外接工具都没装，软件内置的兜底算法也能跑通核心流程。"
-            ]
+            "codeTitle": "Claude Desktop / Cursor MCP 配置（127.0.0.1 只读）",
+            "code": MCP_SAMPLE_JSON,
+            "tip": "11 项外接工具均按需可选——一台新电脑零配置也能直接跑通全部核心流程。"
           },
           {
-            badge: "第 06 章 · 更新、备份与排障",
-            shortTitle: "应用内更新、热备份与常见问题",
-            shortSub: "SHA-256 自动校验、SQLite 热备、代理排障",
-            title: "6. 应用内准自动更新、SQLite 热备份与常见排障",
-            intro: "随时安全升级到最新版、在软件运行中零风险备份整个选品数据库，并快速排查 Windows 代理或网络异常。",
-            steps: [
-              ["应用内一键下载、SHA-256 校验与覆盖升级", "进入「设置 → 检查更新」点击「检查新版本」。发现新版后点击「应用内下载更新」，软件将实时显示下载进度、下载完成后自动比对官方 SHA-256 摘要，校验通过后一键拉起 NSIS 覆盖安装。"],
-              ["GitHub Releases 最近 5 版自动保留策略", "为保证下载页面清晰简洁、避免旧测试包干扰，GitHub 仓库已启用自动化策略，仅保留最近 5 个正式发布版本，更早的历史版本会自动清理下线。"],
-              ["SQLite 在线热备份与换机无缝迁移", "进入「设置 → 存储与备份」点击「立即热备份」，无需关闭软件即可安全导出完整数据库快照；换新电脑时只需拷贝归档目录并使用「从备份还原」即可完整恢复。"],
-              ["代理 TUN 模式与脱敏诊断包排障", "使用 Clash/Mihomo 等 TUN 虚拟网卡代理时，软件已为官方 GitHub 更新域名自动放行，不会误报私网拦截。遇到疑难问题可点击「导出脱敏诊断包」（自动抹除 API Key 与 Token），附带发邮件或微信给开发者快速定位。"]
+            "badge": "第 06 章 · 维护与升级",
+            "time": "约 1 分钟",
+            "shortTitle": "更新与备份",
+            "title": "应用内准自动更新与在线热备份",
+            "steps": [
+              [
+                "应用内下载、校验并一键覆盖升级",
+                [
+                  "设置",
+                  "检查更新",
+                  "应用内下载"
+                ],
+                "实时显示进度、自动核对官方 SHA-256 摘要，一键拉起安装。",
+                10
+              ],
+              [
+                "运行中一键 SQLite 在线热备份",
+                [
+                  "设置",
+                  "存储与备份",
+                  "立即热备份"
+                ],
+                "无需关闭软件即可导出完整库快照，换机迁移还原无压力。",
+                0
+              ],
+              [
+                "自动保留最近 5 版 · 兼容 TUN 代理",
+                [
+                  "GitHub Releases",
+                  "保留最新 5 版"
+                ],
+                "已原生放行官方更新域名适配 Clash/Mihomo TUN；支持导出脱敏诊断包。",
+                11
+              ]
             ],
-            tips: [
-              "想提新功能建议或反馈 Bug？点击软件顶栏「联系开发者」或直接在本页底部发邮件（l3254366784@outlook.com）/ 扫码加微信即可。",
-              "每次正式发布都会同步提供 SHA256SUMS.txt 校验清单，随时可用 PowerShell Get-FileHash 独立复核安装包完整性。"
-            ]
+            "tip": "有想法或问题？点软件顶部「联系开发者」，或发邮件至 l3254366784@outlook.com。"
           }
         ],
         gal_title: "12 张 Windows 真实软件截图",
@@ -2244,7 +2678,7 @@
           ["素材加工与 AI 超分", "FFmpeg 视频批处理、拼图长图、白底抠图、清 EXIF/水印与 2×/4× 超分。"],
           ["一键下游交付导出", "导出淘宝/小红书/亚马逊上架包、剪映/PR FCPXML 时间线、Eagle 包与离线 HTML 画廊。"],
           ["AI 任务中心与分析", "多模型选品打分对比、本地 RapidOCR、Whisper SRT 字幕与条码扫描。"],
-          ["9 项工具探测、剪藏与 RSS", "一键检测外部 CLI 工具、管理 127.0.0.1 剪藏桥接与 RSS/RSSHub 追更。"],
+          ["11 项工具探测、剪藏与 RSS", "一键检测 11 项外部 CLI 工具、管理 127.0.0.1 剪藏桥接与 RSS/RSSHub 追更。"],
           ["全局深色主题实机效果", "浅色/深色/跟随系统三态切换，全模块对比度与层次经过实机核验。"]
         ],
         dl_kicker: "最新预览版下载",
@@ -2345,123 +2779,254 @@
           }
         ],
         gal_kicker: "РЕАЛЬНЫЕ СКРИНШОТЫ",
-        tut_kicker: "ПОШАГОВОЕ РУКОВОДСТВО",
-        tut_title: "Подробное иллюстрированное руководство",
-        tut_sub: "6 практических глав: установка, сбор с маркетплейсов и клиппер, извлечение оригиналов из PDF-каталогов, медиатека 50K+ и Pro Studio, локальный MCP для Claude/Cursor, обновления и бэкапы.",
-        tut_tips_label: "ПОЛЕЗНЫЕ СОВЕТЫ",
+        tut_kicker: "ВИЗУАЛЬНЫЙ ГИД ЗА 3 МИНУТЫ",
+        tut_title: "Интерактивное пошаговое руководство",
+        tut_sub: "Выберите тему и нажмите любой шаг справа — крупный скриншот слева переключится мгновенно.",
+        tut_qs1_t: "Установка за 1 минуту",
+        tut_qs1_d: "100% локальный SQLite · Без API-ключа",
+        tut_qs2_t: "Сбор URL и PDF-каталогов",
+        tut_qs2_d: "Автомаршрутизация и оригиналы фото",
+        tut_qs3_t: "Обработка и экспорт",
+        tut_qs3_d: "Inpaint, 4× апскейл, CapCut FCPXML и Eagle",
+        tut_click_hint: "Нажмите на шаг ниже, чтобы увидеть нужный экран →",
+        tut_step_prefix: "Шаг",
+        tut_tip_tag: "СОВЕТ",
+        tut_prev: "← Назад",
+        tut_next: "Далее →",
         tut_ex1_t: "Горячие клавиши",
-        tut_ex1_d: "Работайте с базой 50 000+ файлов быстрее прямо с клавиатуры:",
+        tut_ex1_d: "Работайте с базой 50K+ файлов прямо с клавиатуры:",
         kbd_cmd: "Палитра команд",
         kbd_space: "Быстрый просмотр",
-        kbd_esc: "Закрыть окно",
-        tut_ex2_t: "11 опциональных CLI-инструментов",
-        tut_ex2_d: "Откройте «Настройки → Мастер инструментов» для автообнаружения FFmpeg, yt-dlp, gallery-dl, Real-ESRGAN, auto-editor, Demucs и IOPaint. Встроенные резервные движки работают сразу из коробки.",
-        tut_ex3_t: "Обновления в приложении и хранение 5 версий",
-        tut_ex3_d: "Скачивайте обновления с проверкой SHA-256 прямо в «Настройки → Обновления». В GitHub Releases автоматически сохраняются только 5 последних релизов.",
+        kbd_esc: "Закрыть",
+        tut_ex2_t: "11 опциональных CLI-ускорителей",
+        tut_ex2_d: "Автопоиск в «Настройки → Мастер инструментов» (FFmpeg, yt-dlp, Real-ESRGAN, auto-editor, Demucs, IOPaint).",
+        tut_ex3_t: "Обновления в приложении · 5 релизов",
+        tut_ex3_d: "Скачивание и проверка SHA-256 прямо в настройках. GitHub Releases хранит только 5 последних версий.",
         tutorials: [
           {
-            badge: "Глава 01 · Быстрый старт",
-            shortTitle: "Установка и настройка",
-            shortSub: "SmartScreen, папка архива, язык",
-            title: "1. Установка, выбор локального архива и первый запуск",
-            intro: "Запустите CommerceCollector за 3 минуты на Windows 10/11 (64-bit). Все файлы и база SQLite остаются только на вашем ПК.",
-            steps: [
-              ["Запустите NSIS-установщик Windows", "Скачайте CommerceCollector-Setup-0.7.1-x64.exe и при желании сверьте SHA-256. Если Windows SmartScreen покажет предупреждение, нажмите «Подробнее» → «Выполнить в любом случае»."],
-              ["Выберите локальную папку хранения", "В разделе «Настройки → Хранилище и бэкап» укажите директорию базы SQLite и медиаархива (рекомендуется SSD с запасом от 20 ГБ)."],
-              ["Настройте язык и тему оформления", "Переключайте язык интерфейса (EN/ZH) и светлую/тёмную тему в верхней панели — выбор сохраняется после перезапуска."],
-              ["Опционально: добавьте AI API-ключ", "Базовые функции работают 100% офлайн без ключа. Для AI-оценки товаров укажите ключ DeepSeek/OpenAI в «Настройки → AI» (шифруется через Windows DPAPI)."]
+            "badge": "Глава 01",
+            "time": "~1 мин",
+            "shortTitle": "Установка",
+            "title": "Установка и первый запуск за 1 минуту",
+            "steps": [
+              [
+                "Запустите установщик Windows",
+                [
+                  "Скачать .exe",
+                  "Подробнее",
+                  "Выполнить"
+                ],
+                "Один файл включает интерфейс и движок; обновление сохраняет всю базу.",
+                0
+              ],
+              [
+                "Выберите папку локального архива",
+                [
+                  "Настройки",
+                  "Хранилище и бэкап"
+                ],
+                "Рекомендуется SSD (20+ ГБ свободно) для SQLite и медиатеки.",
+                10
+              ],
+              [
+                "Настройте язык и тему",
+                [
+                  "Верхняя панель",
+                  "EN / 中文 · Тема"
+                ],
+                "Работает 100% офлайн без API-ключа; ключ AI шифруется через DPAPI.",
+                11
+              ]
             ],
-            tips: [
-              "Нажмите Ctrl+K в любом экране для вызова быстрой палитры команд.",
-              "Обновление поверх старой версии автоматически мигрирует SQLite без потери данных."
-            ]
+            "tip": "Нажмите Ctrl+K в любом экране для мгновенного перехода к нужному модулю."
           },
           {
-            badge: "Глава 02 · Сбор материалов",
-            shortTitle: "URL, клиппер, RSS и папки",
-            shortSub: "1688, Taobao, Shopify, клиппер 127.0.0.1",
-            title: "2. Сбор по URL, клиппер Chrome/Edge и автосинхронизация",
-            intro: "Собирайте карточки товаров, оригиналы фото и видео с маркетплейсов, независимых магазинов, RSS-лент и локальных папок.",
-            steps: [
-              ["Пакетная вставка ссылок", "Вставьте ссылки 1688, Taobao, Shopify, Bilibili или Xiaohongshu в «Сбор URL» — движок сам выберет провайдер, применит лимиты частоты и повысит качество CDN-изображений."],
-              ["Установите браузерный клиппер без Cookie", "В «Настройки → Клиппер» экспортируйте ZIP-архив расширения, загрузите его в Chrome/Edge в режиме разработчика и вставьте Bearer-токен 127.0.0.1."],
-              ["Подпишитесь на RSS / RSSHub", "Добавьте RSS-ленты в настройках, чтобы новые публикации и медиа автоматически попадали в базу."],
-              ["Локальный импорт и горячие папки", "Перетаскивайте папки поставщиков или включите мониторинг горячей папки с автоматической дедупликацией SHA-256."]
+            "badge": "Глава 02",
+            "time": "~2 мин",
+            "shortTitle": "Сбор и клиппер",
+            "title": "Сбор по URL, клиппер и локальные папки",
+            "steps": [
+              [
+                "Вставьте список ссылок",
+                [
+                  "Сбор URL",
+                  "Вставить",
+                  "Старт"
+                ],
+                "Автовыбор 1688, Taobao, Shopify, Bilibili и Xiaohongshu с апгрейдом CDN.",
+                1
+              ],
+              [
+                "Установите клиппер без Cookie",
+                [
+                  "Настройки",
+                  "Клиппер",
+                  "Экспорт ZIP"
+                ],
+                "Загрузите в Chrome/Edge и вставьте локальный Bearer-токен 127.0.0.1.",
+                10
+              ],
+              [
+                "Перетащите папки или горячую папку",
+                [
+                  "Локальный импорт",
+                  "Горячая папка"
+                ],
+                "Автоиндексация новых файлов с мгновенной дедупликацией SHA-256.",
+                2
+              ]
             ],
-            tips: [
-              "Загрузки поддерживают докачку и сохраняют исходные снимки данных.",
-              "Клиппер работает только с открытой вами страницей и никогда не читает Cookie браузера."
-            ]
+            "tip": "Для закрытых страниц откройте их в браузере и нажмите кнопку клиппера."
           },
           {
-            badge: "Глава 03 · Каталоги и CRM",
-            shortTitle: "PDF-каталоги и CRM поставщиков",
-            shortSub: "Оригиналы pypdf, цены/MOQ, AI-оценка",
-            title: "3. Разбор PDF/PPTX каталогов поставщиков и CRM",
-            intro: "Извлекайте встроенные оригинальные фото без пережатия и превращайте прайс-листы поставщиков в структурированную базу товаров.",
-            steps: [
-              ["Импортируйте PDF / PPTX / DOCX / XLSX", "Откройте «Импорт каталога» из каталога товаров или локального импорта — MarkItDown разберёт SKU, цены, валюту и MOQ в редактируемую таблицу."],
-              ["Извлеките оригинальные фото без потерь", "Включите опцию извлечения оригиналов: pypdf и слой Office достанут полные изображения с автодедупликацией SHA-256."],
-              ["Дедупликация и история закупочных цен", "Объединяйте дубли карточек, сохраняйте контакты фабрик в CRM поставщиков и отслеживайте динамику цен."],
-              ["AI-анализ и сравнение товаров", "Запустите AI-оценку выбранных позиций в Центре AI-задач для создания отчётов и Markdown-брифов."]
+            "badge": "Глава 03",
+            "time": "~2 мин",
+            "shortTitle": "PDF-каталоги",
+            "title": "Извлечение оригиналов из PDF поставщиков",
+            "steps": [
+              [
+                "Импортируйте PDF / PPTX / Excel",
+                [
+                  "Товары",
+                  "Импорт каталога"
+                ],
+                "MarkItDown превращает прайсы в редактируемую таблицу SKU, цен и MOQ.",
+                4
+              ],
+              [
+                "Извлеките оригинальные фото без потерь",
+                [
+                  "Предпросмотр",
+                  "Оригиналы pypdf"
+                ],
+                "Достаёт встроенные фото в полном разрешении без размытых скриншотов.",
+                3
+              ],
+              [
+                "CRM поставщиков и AI-оценка",
+                [
+                  "CRM поставщиков",
+                  "AI-центр"
+                ],
+                "Отслеживайте историю цен фабрик и сравнивайте товары с помощью AI.",
+                5
+              ]
             ],
-            tips: [
-              "Числовые поля цены и MOQ проверены при масштабировании Windows 150% и 200% DPI без обрезки.",
-              "Поддерживается также импорт таблиц CSV, XLSX и старого формата XLS."
-            ]
+            "tip": "Числовые поля цены и MOQ проверены при масштабировании 150% и 200% DPI."
           },
           {
-            badge: "Глава 04 · Медиатека 50K+ и Pro Studio",
-            shortTitle: "Медиатека, поиск и Pro Studio",
-            shortSub: "PSD/HEIC, sqlite-vec, Inpaint, FCPXML",
-            title: "4. Медиатека 50 000+, визуальный поиск, Pro Studio и экспорт",
-            intro: "Пагинация 11–12 мс, поддержка PSD/HEIC, локальный поиск по картинке, удаление водяных знаков, вырезка пауз и экспорт в CapCut/Premiere.",
-            steps: [
-              ["Фильтрация по цвету, PSD/HEIC и поиск по фото", "Фильтруйте файлы по типу (включая Adobe PSD и Apple HEIC), палитре цветов или перетащите фото в визуальный поиск (индекс sqlite-vec)."],
-              ["Просмотр по Пробелу и мгновенная перемотка видео", "Нажмите Пробел для просмотра оригинала, метаданных EXIF и перемотки длинных видео за ~160 мс (HTTP 206)."],
-              ["Pro Studio: Inpaint, вырезка пауз, стемы и апскейл", "В «Потоки → Обработка» удаляйте водяные знаки кистью (IOPaint/OpenCV), вырезайте паузы речи (auto-editor/FFmpeg), разделяйте вокал/музыку (Demucs) и делайте апскейл 2×/4× (Real-ESRGAN)."],
-              ["Moodboard и экспорт в один клик", "Собирайте мудборды с экспортом в PNG или выгружайте таймлайны FCPXML для CapCut/Premiere, пакеты Eagle/Notion и офлайн-HTML галереи."]
+            "badge": "Глава 04",
+            "time": "~3 мин",
+            "shortTitle": "Медиа и студия",
+            "title": "Медиатека 50K+, Pro Studio и экспорт",
+            "steps": [
+              [
+                "Цвет, PSD/HEIC и поиск по картинке",
+                [
+                  "Медиатека",
+                  "Поиск по фото"
+                ],
+                "Пагинация 11–12 мс, просмотр по Пробелу (~160 мс видео) и sqlite-vec.",
+                6
+              ],
+              [
+                "Pro Studio: Inpaint, паузы и 4× апскейл",
+                [
+                  "Потоки",
+                  "Обработка"
+                ],
+                "Удаление водяных знаков, вырезка пауз речи, стемы вокала/BGM и апскейл.",
+                7
+              ],
+              [
+                "Экспорт CapCut FCPXML, Eagle и HTML",
+                [
+                  "Потоки",
+                  "Экспорт"
+                ],
+                "Таймлайны монтажа, комплекты для маркетплейсов, Moodboard PNG и галереи.",
+                8
+              ]
             ],
-            tips: [
-              "Каждая обработанная копия связана с исходником — оригинальные файлы никогда не перезаписываются.",
-              "Локальные RapidOCR, субтитры faster-whisper и сканер штрихкодов zxing-cpp работают полностью офлайн."
-            ]
+            "tip": "Все обработанные копии связаны с исходником — оригиналы никогда не перезаписываются."
           },
           {
-            badge: "Глава 05 · Локальный MCP и 11 инструментов",
-            shortTitle: "MCP-сервер и мастер 11 CLI",
-            shortSub: "Claude/Cursor JSON-RPC, автоскан",
-            title: "5. Подключение Claude / Cursor через MCP и настройка 11 CLI",
-            intro: "Предоставьте ИИ-ассистенту безопасный доступ только для чтения к вашей локальной базе товаров и подключите CLI-ускорители.",
-            steps: [
-              ["Включите локальный MCP-сервер (только чтение)", "В «Настройки → Локальный MCP» активируйте сервер на 127.0.0.1 со случайным Bearer-токеном."],
-              ["Скопируйте JSON в Claude Desktop или Cursor", "Вставьте конфигурацию справа (подставив порт и токен из настроек) в конфиг Claude Desktop или Cursor и перезапустите клиент."],
-              ["Просканируйте 11 внешних CLI-инструментов", "В «Настройки → Мастер инструментов» нажмите «Сканировать все», чтобы обнаружить FFmpeg, yt-dlp, gallery-dl, Real-ESRGAN, auto-editor, Demucs и IOPaint."],
-              ["Укажите пути к портативным утилитам", "Нажмите «Обзор» рядом с любым инструментом, чтобы вручную выбрать его .exe-файл."]
+            "badge": "Глава 05",
+            "time": "~2 мин",
+            "shortTitle": "MCP и 11 CLI",
+            "title": "Подключение Claude / Cursor (MCP) и 11 CLI",
+            "steps": [
+              [
+                "Включите локальный MCP (только чтение)",
+                [
+                  "Настройки",
+                  "Локальный MCP",
+                  "Вкл"
+                ],
+                "Работает только на 127.0.0.1 с Bearer-токеном — без права записи.",
+                10
+              ],
+              [
+                "Вставьте JSON в Claude или Cursor",
+                [
+                  "Копировать JSON",
+                  "Перезапуск"
+                ],
+                "Позвольте ИИ-ассистенту искать по вашей локальной базе товаров и медиа.",
+                9
+              ],
+              [
+                "Просканируйте 11 CLI-утилит",
+                [
+                  "Настройки",
+                  "Мастер инструментов",
+                  "Скан"
+                ],
+                "Автопоиск FFmpeg, yt-dlp, Real-ESRGAN, auto-editor, Demucs и IOPaint.",
+                10
+              ]
             ],
-            codeTitle: "Конфигурация MCP для Claude Desktop / Cursor (только чтение)",
-            code: MCP_SAMPLE_JSON,
-            tips: [
-              "MCP-сервер работает строго в режиме чтения: внешние агенты не могут удалять или изменять вашу базу.",
-              "Устанавливать все 11 CLI-утилит необязательно — базовые сценарии работают сразу за счёт встроенных алгоритмов."
-            ]
+            "codeTitle": "Конфиг MCP для Claude Desktop / Cursor (127.0.0.1, только чтение)",
+            "code": MCP_SAMPLE_JSON,
+            "tip": "Все 11 CLI-инструментов опциональны — встроенные движки работают сразу."
           },
           {
-            badge: "Глава 06 · Обновления и резервные копии",
-            shortTitle: "Обновления, бэкап и диагностика",
-            shortSub: "SHA-256, горячий бэкап SQLite, прокси",
-            title: "6. Обновления в приложении, горячий бэкап и устранение неполадок",
-            intro: "Обновляйтесь с криптографической проверкой SHA-256 и создавайте резервные копии SQLite прямо во время работы.",
-            steps: [
-              ["Скачивание и проверка обновлений в приложении", "Откройте «Настройки → Обновления» → «Проверить». Приложение скачает официальный установщик, сверит SHA-256 и запустит установку в один клик."],
-              ["Политика хранения 5 последних релизов", "В GitHub Releases автоматически сохраняются только 5 последних стабильных/актуальных версий, а более старые удаляются."],
-              ["Горячий онлайн-бэкап SQLite", "В «Настройки → Хранилище и бэкап» создавайте снимок базы без закрытия программы для надёжного переноса на другой ПК."],
-              ["Прокси TUN и обезличенная диагностика", "Официальные домены обновлений GitHub автоматически разрешены в TUN-прокси. Кнопка «Экспорт диагностики» очищает все API-ключи и токены перед сохранением."]
+            "badge": "Глава 06",
+            "time": "~1 мин",
+            "shortTitle": "Обновления",
+            "title": "Обновления в приложении и горячий бэкап",
+            "steps": [
+              [
+                "Скачайте и проверьте обновление",
+                [
+                  "Настройки",
+                  "Обновления",
+                  "Скачать"
+                ],
+                "Загрузка официального релиза, сверка SHA-256 и запуск в 1 клик.",
+                10
+              ],
+              [
+                "Создайте горячий бэкап SQLite",
+                [
+                  "Настройки",
+                  "Хранилище",
+                  "Горячий бэкап"
+                ],
+                "Безопасный снимок базы прямо во время работы для переноса на другой ПК.",
+                0
+              ],
+              [
+                "Хранение 5 версий и поддержка TUN",
+                [
+                  "GitHub Releases",
+                  "5 последних версий"
+                ],
+                "Официальные хосты работают с TUN-прокси; экспорт обезличенной диагностики.",
+                11
+              ]
             ],
-            tips: [
-              "Связаться с разработчиком можно через верхнюю панель приложения или по почте l3254366784@outlook.com.",
-              "Каждый релиз сопровождается файлом SHA256SUMS.txt для независимой проверки."
-            ]
+            "tip": "Вопросы или идеи? Нажмите «Контакты» в приложении или пишите на l3254366784@outlook.com."
           }
         ],
         gal_title: "Все 12 модулей — живые снимки Windows-версии",
@@ -2483,7 +3048,7 @@
           ["Обработка и AI-апскейл 2×/4×", "FFmpeg-пресеты, коллажи, вырезка фона, очистка EXIF и Real-ESRGAN."],
           ["Экспорт в один клик", "Комплекты для маркетплейсов, CapCut/Premiere FCPXML, Eagle и HTML-галереи."],
           ["AI-центр задач", "AI-оценка товаров, RapidOCR, субтитры Whisper SRT и штрихкоды."],
-          ["9 CLI-инструментов, клиппер и RSS", "Проверка инструментов, локальный клиппер 127.0.0.1 и RSS-подписки."],
+          ["11 CLI-инструментов, клиппер и RSS", "Проверка 11 инструментов, локальный клиппер 127.0.0.1 и RSS-подписки."],
           ["Тёмная тема интерфейса", "Единая тёмная и светлая тема для всех экранов с высокой читаемостью."]
         ],
         dl_kicker: "АКТУАЛЬНЫЙ РЕЛИЗ",
@@ -2584,123 +3149,254 @@
           }
         ],
         gal_kicker: "لقطات حقيقية من البرنامج",
-        tut_kicker: "دليل المستخدم خطوة بخطوة",
-        tut_title: "الدليل المصور الكامل",
-        tut_sub: "اتبع الفصول الستة التالية لإتقان التثبيت، الجمع متعدد المنصات وجسر المتصفح، استخراج صور كتالوجات PDF الأصلية، مكتبة 50K+ وأدوات Pro Studio، ربط MCP المحلي، والتحديثات الآمنة.",
-        tut_tips_label: "نصائح عملية وأفضل الممارسات",
+        tut_kicker: "دليل مرئي في 3 دقائق",
+        tut_title: "دليل تفاعلي خطوة بخطوة",
+        tut_sub: "اختر الموضوع واضغط أي خطوة — تتبدل اللقطة الحقيقية تلقائياً لتعرف مكان النقر فوراً.",
+        tut_qs1_t: "تثبيت خلال دقيقة",
+        tut_qs1_d: "قاعدة SQLite محلية 100% · دون مفتاح API",
+        tut_qs2_t: "جمع الروابط أو كتالوجات PDF",
+        tut_qs2_d: "توجيه تلقائي واستخراج الصور الأصلية",
+        tut_qs3_t: "تنظيم ومعالجة وتصدير",
+        tut_qs3_d: "إزالة علامة مائية، تكبير 4×، FCPXML وEagle",
+        tut_click_hint: "اضغط أي خطوة بالأسفل لعرض شاشتها الحقيقية ←",
+        tut_step_prefix: "الخطوة",
+        tut_tip_tag: "نصيحة",
+        tut_prev: "السابق →",
+        tut_next: "← التالي",
         tut_ex1_t: "اختصارات لوحة المفاتيح",
-        tut_ex1_d: "تنقّل بسرعة داخل مكتبة المنتجات والوسائط دون ترك لوحة المفاتيح:",
+        tut_ex1_d: "تنقّل في مكتبة 50K+ بسرعة:",
         kbd_cmd: "لوحة الأوامر",
         kbd_space: "معاينة سريعة",
-        kbd_esc: "إغلاق النافذة",
-        tut_ex2_t: "11 أداة CLI اختيارية (مع بدائل مدمجة)",
-        tut_ex2_d: "افتح «الإعدادات ← معالج الأدوات» لاكتشاف FFmpeg وyt-dlp وgallery-dl وReal-ESRGAN وauto-editor وDemucs وIOPaint تلقائياً.",
-        tut_ex3_t: "التحديث داخل التطبيق والاحتفاظ بآخر 5 إصدارات",
-        tut_ex3_d: "تحقق من التحديثات وحمّلها مع فحص SHA-256 مباشرة من الإعدادات. يحتفظ GitHub Releases تلقائياً بآخر 5 إصدارات منشورة فقط.",
+        kbd_esc: "إغلاق",
+        tut_ex2_t: "11 أداة CLI اختيارية",
+        tut_ex2_d: "اكتشاف تلقائي في «الإعدادات ← معالج الأدوات» (FFmpeg وyt-dlp وReal-ESRGAN وauto-editor وDemucs وIOPaint).",
+        tut_ex3_t: "تحديث داخلي · الاحتفاظ بآخر 5 إصدارات",
+        tut_ex3_d: "تنزيل وفحص SHA-256 من الإعدادات. يحتفظ GitHub Releases تلقائياً بآخر 5 إصدارات فقط.",
         tutorials: [
           {
-            badge: "الفصل 01 · بداية سريعة",
-            shortTitle: "التثبيت والإعداد الأولي",
-            shortSub: "SmartScreen، مجلد الأرشيف، اللغة",
-            title: "1. التثبيت، اختيار مجلد التخزين المحلي والتشغيل الأول",
-            intro: "ابدأ العمل على Windows 10/11 (64-bit) خلال 3 دقائق مع بقاء جميع بياناتك محلياً بالكامل.",
-            steps: [
-              ["تشغيل مثبّت Windows NSIS", "حمّل CommerceCollector-Setup-0.7.1-x64.exe وتحقّق من بصمة SHA-256. عند ظهور تنبيه SmartScreen لأول مرة اضغط «معلومات إضافية» ← «التشغيل على أي حال»."],
-              ["تحديد مجلد الأرشيف المحلي", "من «الإعدادات ← التخزين والنسخ الاحتياطي» اختر مجلد قاعدة بيانات SQLite والوسائط (يفضّل قرص SSD بمساحة 20 جيجابايت على الأقل)."],
-              ["تبديل اللغة والمظهر", "بدّل بين الإنجليزية والصينية والوضع الفاتح أو الداكن من الشريط العلوي مع حفظ التفضيل تلقائياً."],
-              ["اختياري: إضافة مفتاح AI API", "تعمل جميع وظائف الجمع والكتالوجات والوسائط والتصدير محلياً 100% دون مفتاح، وعند إضافة مفتاح AI يتم تشفيره عبر Windows DPAPI."]
+            "badge": "الفصل 01",
+            "time": "~دقيقة",
+            "shortTitle": "التثبيت",
+            "title": "التثبيت والتشغيل الأول في دقيقة",
+            "steps": [
+              [
+                "تشغيل مثبّت Windows",
+                [
+                  "تحميل .exe",
+                  "معلومات إضافية",
+                  "التشغيل على أي حال"
+                ],
+                "ملف واحد يجمع الواجهة والمحرك المحلي، والترقية تحفظ بياناتك.",
+                0
+              ],
+              [
+                "اختيار مجلد الأرشيف المحلي",
+                [
+                  "الإعدادات",
+                  "التخزين والنسخ الاحتياطي"
+                ],
+                "يفضّل قرص SSD بمساحة 20 جيجابايت فأكثر لسرعة التصفح.",
+                10
+              ],
+              [
+                "تبديل اللغة والمظهر",
+                [
+                  "الشريط العلوي",
+                  "EN / 中文 · فاتح / داكن"
+                ],
+                "يعمل 100% بدون مفتاح API؛ والمفتاح الاختياري مشفر عبر DPAPI.",
+                11
+              ]
             ],
-            tips: [
-              "اضغط Ctrl+K في أي صفحة لفتح لوحة الأوامر والانتقال الفوري.",
-              "الترقية فوق إصدار سابق ترحّل قاعدة SQLite تلقائياً دون فقدان أي بيانات."
-            ]
+            "tip": "اضغط Ctrl+K في أي صفحة للانتقال الفوري لأي وحدة."
           },
           {
-            badge: "الفصل 02 · الجمع متعدد المنصات",
-            shortTitle: "الروابط، جسر المتصفح وRSS",
-            shortSub: "1688 وTaobao وShopify وإضافة Chrome/Edge",
-            title: "2. جمع الروابط متعدد المنصات وإضافة المتصفح والمجلدات المراقبة",
-            intro: "اجمع روابط المنتجات والوسائط من المتاجر والمنصات الاجتماعية وخلاصات RSS والمجلدات المحلية في قائمة واحدة منظمة.",
-            steps: [
-              ["لصق روابط المنتجات والوسائط دفعة واحدة", "الصق روابط 1688 وTaobao وShopify وBilibili وXiaohongshu في «جمع الروابط» ليتم التوجيه التلقائي وترقية صور CDN إلى الدقة الأصلية."],
-              ["تثبيت إضافة المتصفح بدون قراءة Cookie", "من «الإعدادات ← جسر المتصفح» صدّر ملف ZIP للإضافة وحمّله في Chrome/Edge في وضع المطور ثم الصق رمز Bearer المحلي 127.0.0.1."],
-              ["الاشتراك في خلاصات RSS / RSSHub", "أضف روابط RSS في الإعدادات لسحب المنشورات والوسائط الجديدة تلقائياً."],
-              ["الاستيراد المحلي والمجلدات الساخنة", "اسحب مجلدات الموردين مباشرة أو فعّل مراقبة المجلدات الساخنة مع إزالة التكرار تلقائياً عبر SHA-256."]
+            "badge": "الفصل 02",
+            "time": "~دقيقتان",
+            "shortTitle": "الجمع والقص",
+            "title": "جمع الروابط وجسر المتصفح والمجلدات",
+            "steps": [
+              [
+                "لصق الروابط دفعة واحدة",
+                [
+                  "جمع الروابط",
+                  "لصق الروابط",
+                  "بدء"
+                ],
+                "توجيه تلقائي لـ 1688 وTaobao وShopify مع ترقية صور CDN.",
+                1
+              ],
+              [
+                "تثبيت إضافة المتصفح بدون Cookie",
+                [
+                  "الإعدادات",
+                  "جسر المتصفح",
+                  "تصدير ZIP"
+                ],
+                "حمّل الإضافة في Chrome/Edge وألصق رمز Bearer المحلي 127.0.0.1.",
+                10
+              ],
+              [
+                "سحب المجلدات أو مراقبة مجلد ساخن",
+                [
+                  "الاستيراد المحلي",
+                  "مجلد ساخن"
+                ],
+                "فهرسة تلقائية للملفات الجديدة مع إزالة التكرار عبر SHA-256.",
+                2
+              ]
             ],
-            tips: [
-              "تدعم التنزيلات الاستئناف وتحفظ لقطة البيانات الخام لإعادة التحليل لاحقاً.",
-              "إضافة المتصفح لا تقرأ ملفات تعريف الارتباط (Cookie) مطلقاً وتعمل فقط على الصفحة التي تفتحها بنفسك."
-            ]
+            "tip": "للصفحات التي تتطلب تسجيل دخول، افتحها بنفسك واستخدم إضافة المتصفح بأمان."
           },
           {
-            badge: "الفصل 03 · الكتالوجات وإدارة الموردين",
-            shortTitle: "كتالوجات PDF وإدارة الموردين",
-            shortSub: "استخراج صور pypdf، الأسعار وMOQ",
-            title: "3. استخراج صور كتالوجات PDF/PPTX الأصلية وإدارة الموردين",
-            intro: "ودّع لقطات الشاشة الضبابية؛ استخرج الصور المضمنة الأصلية بدقتها الكاملة وحوّل قوائم الأسعار إلى جداول منتجات قابلة للتعديل.",
-            steps: [
-              ["استيراد ملفات PDF / PPTX / DOCX / XLSX", "افتح «استيراد الكتالوج» مباشرة من مكتبة المنتجات لتحويل الجداول إلى SKU وسعر وعملة وحد أدنى للطلب (MOQ)."],
-              ["استخراج الصور الأصلية بدون فقدان جودة", "فعّل خيار استخراج الصور الأصلية لسحب الصور المضمنة عبر pypdf وOffice مع إزالة التكرار ببصمة SHA-256."],
-              ["دمج التكرارات وسجل الأسعار في CRM", "استخدم عرض الشبكة أو الجدول لدمج المنتجات المكررة ومتابعة بيانات المصانع وتطور الأسعار."],
-              ["تقييم المنتجات بالذكاء الاصطناعي", "شغّل بطاقات التقييم في «مركز مهام AI» لإنشاء مقارنات وتقارير Markdown جاهزة."]
+            "badge": "الفصل 03",
+            "time": "~دقيقتان",
+            "shortTitle": "كتالوجات PDF",
+            "title": "استخراج الصور الأصلية من PDF الموردين",
+            "steps": [
+              [
+                "استيراد PDF / PPTX / Excel",
+                [
+                  "المنتجات",
+                  "استيراد الكتالوج"
+                ],
+                "تحويل تلقائي لجداول SKU والسعر والعملة والحد الأدنى MOQ.",
+                4
+              ],
+              [
+                "استخراج الصور الأصلية دون فقدان",
+                [
+                  "نافذة المعاينة",
+                  "استخراج الصور الأصلية"
+                ],
+                "سحب الصور المضمنة بالدقة الكاملة عبر pypdf بدون لقطات شاشة.",
+                3
+              ],
+              [
+                "إدارة الموردين وتقييم AI",
+                [
+                  "CRM الموردين",
+                  "مركز مهام AI"
+                ],
+                "متابعة تاريخ الأسعار وتوليد بطاقات تقييم ومقارنة بالذكاء الاصطناعي.",
+                5
+              ]
             ],
-            tips: [
-              "حقول الأرقام في معاينة الكتالوج مختبرة بوضوح كامل عند تكبير شاشة Windows بنسبة 150% و200% DPI.",
-              "يدعم البرنامج أيضاً استيراد جداول CSV وXLSX وملفات XLS القديمة."
-            ]
+            "tip": "حقول الأسعار وMOQ واضحة بدون قص عند تكبير شاشة Windows بنسبة 150% و200%."
           },
           {
-            badge: "الفصل 04 · مكتبة 50K+ وPro Studio",
-            shortTitle: "مكتبة الوسائط، البحث وPro Studio",
-            shortSub: "PSD/HEIC، sqlite-vec، إزالة العلامة، FCPXML",
-            title: "4. مكتبة 50,000+ وسائط، البحث بالصورة، Pro Studio والتصدير",
-            intro: "تصفح عشرات الآلاف من الصور وملفات PSD/HEIC والفيديو بزمن استجابة 11–12 مللي ثانية، ثم نفّذ المعالجة الجماعية والتصدير.",
-            steps: [
-              ["الفلترة بالألوان وPSD/HEIC والبحث بالصورة", "فلتر حسب نوع الملف واللون السائد، أو اسحب أي صورة مرجعية للبحث العكسي عبر فهرس sqlite-vec المحلي."],
-              ["المعاينة بمفتاح المسافة وتقديم الفيديو الفوري", "اضغط المسافة لمعاينة الدقة الكاملة وبيانات EXIF وتقديم الفيديوهات الطويلة خلال ~160 مللي ثانية."],
-              ["أدوات Pro Studio المتقدمة", "في «سير العمل ← المعالجة» أزل العلامات المائية بالفرشاة (IOPaint/OpenCV)، اقطع الصمت (auto-editor/FFmpeg)، افصل الصوت والموسيقى (Demucs)، وكبّر الصور 2×/4× (Real-ESRGAN)."],
-              ["لوحة Moodboard والتصدير بنقرة واحدة", "رتّب الصور على لوحة Moodboard وصدّر PNG عالي الدقة، أو صدّر FCPXML لـ CapCut/Premiere وحزم Eagle ومعارض HTML بدون إنترنت."]
+            "badge": "الفصل 04",
+            "time": "~3 دقائق",
+            "shortTitle": "الوسائط والاستوديو",
+            "title": "مكتبة 50K+ وPro Studio والتصدير",
+            "steps": [
+              [
+                "الألوان وPSD/HEIC والبحث بالصورة",
+                [
+                  "مكتبة الوسائط",
+                  "البحث بالصورة"
+                ],
+                "تصفح 11–12 مللي ثانية ومعاينة بالمسافة وفهرس sqlite-vec.",
+                6
+              ],
+              [
+                "Pro Studio: إزالة العلامة والقص والتكبير",
+                [
+                  "سير العمل",
+                  "المعالجة"
+                ],
+                "إزالة العلامات بالفرشاة وقطع الصمت وفصل الصوت والموسيقى وتكبير 4×.",
+                7
+              ],
+              [
+                "تصدير FCPXML وEagle ومعرض HTML",
+                [
+                  "سير العمل",
+                  "التصدير"
+                ],
+                "تصدير فوري لـ CapCut/Premiere وحزم المتاجر ولوحات Moodboard.",
+                8
+              ]
             ],
-            tips: [
-              "يحتفظ البرنامج بسلسلة النسب لكل ملف مشتق ولا يكتب فوق ملفاتك الأصلية أبداً.",
-              "يعمل RapidOCR وترجمات faster-whisper ومسح الباركود zxing-cpp محلياً بالكامل."
-            ]
+            "tip": "يحفظ البرنامج سلسلة النسب لكل ملف مشتق ولا يكتب فوق ملفاتك الأصلية أبداً."
           },
           {
-            badge: "الفصل 05 · خادم MCP ومعالج 11 أداة",
-            shortTitle: "خادم MCP ومعالج 11 أداة",
-            shortSub: "ربط Claude/Cursor وفحص أدوات CLI",
-            title: "5. ربط Claude / Cursor عبر MCP المحلي وضبط 11 أداة CLI",
-            intro: "اسمح لمساعد الذكاء الاصطناعي بالبحث في كتالوجك المحلي بأمان للقراءة فقط، وافحص أدوات التسريع الاختيارية بنقرة واحدة.",
-            steps: [
-              ["تفعيل خادم MCP المحلي للقراءة فقط", "من «الإعدادات ← خادم MCP المحلي» فعّل الخادم المرتبط بـ 127.0.0.1 فقط مع رمز Bearer عشوائي."],
-              ["نسخ إعدادات JSON إلى Claude أو Cursor", "انسخ مقتطف JSON الظاهر جانباً مع استبدال المنفذ والرمز من صفحة الإعدادات ثم أعد تحميل العميل."],
-              ["تشغيل معالج فحص 11 أداة CLI", "اضغط «فحص جميع الأدوات» لاكتشاف FFmpeg وyt-dlp وgallery-dl وReal-ESRGAN وauto-editor وDemucs وIOPaint."],
-              ["تحديد مسارات الأدوات المحمولة يدوياً", "اضغط «استعراض» بجانب أي أداة لاختيار ملف .exe المخصص وحفظه فوراً."]
+            "badge": "الفصل 05",
+            "time": "~دقيقتان",
+            "shortTitle": "MCP و11 أداة",
+            "title": "ربط Claude / Cursor عبر MCP و11 أداة CLI",
+            "steps": [
+              [
+                "تفعيل خادم MCP للقراءة فقط",
+                [
+                  "الإعدادات",
+                  "خادم MCP",
+                  "تفعيل"
+                ],
+                "يعمل محلياً على 127.0.0.1 برمز Bearer دون أي صلاحية تعديل أو حذف.",
+                10
+              ],
+              [
+                "نسخ JSON إلى Claude أو Cursor",
+                [
+                  "نسخ JSON",
+                  "إعادة تحميل العميل"
+                ],
+                "اسأل مساعدك الذكي مباشرة عن منتجاتك وأسعار الموردين والوسائط.",
+                9
+              ],
+              [
+                "فحص 11 أداة CLI بنقرة واحدة",
+                [
+                  "الإعدادات",
+                  "معالج الأدوات",
+                  "فحص الكل"
+                ],
+                "يكتشف FFmpeg وyt-dlp وReal-ESRGAN وauto-editor وDemucs وIOPaint.",
+                10
+              ]
             ],
-            codeTitle: "إعداد MCP لتطبيق Claude Desktop / Cursor (للقراءة فقط)",
-            code: MCP_SAMPLE_JSON,
-            tips: [
-              "خادم MCP للقراءة فقط بالكامل: لا يمكن لأي عميل خارجي حذف أو تعديل بياناتك.",
-              "لا يلزم تثبيت جميع الأدوات الأحد عشر للبدء؛ البدائل المدمجة تغطي سير العمل الأساسي."
-            ]
+            "codeTitle": "إعداد MCP لتطبيق Claude Desktop / Cursor (للقراءة فقط)",
+            "code": MCP_SAMPLE_JSON,
+            "tip": "الأدوات الخارجية اختيارية بالكامل — البدائل المدمجة تغطي المهام الأساسية فوراً."
           },
           {
-            badge: "الفصل 06 · التحديث والنسخ الاحتياطي",
-            shortTitle: "التحديث التلقائي والنسخ الاحتياطي",
-            shortSub: "فحص SHA-256، نسخ SQLite، البروكسي",
-            title: "6. التحديث داخل التطبيق، النسخ الاحتياطي الفوري وحل المشكلات",
-            intro: "حدّث التطبيق بأمان مع التحقق التشفيري SHA-256 واحتفظ بنسخة احتياطية فورية لقاعدة بياناتك في أي لحظة.",
-            steps: [
-              ["تنزيل التحديثات والتحقق من SHA-256 داخل التطبيق", "افتح «الإعدادات ← التحديثات» واضغط «التحقق من التحديثات» لتنزيل المثبّت الرسمي والتحقق من بصمته وتشغيل الترقية بنقرة واحدة."],
-              ["الاحتفاظ بآخر 5 إصدارات على GitHub", "تُحفظ آخر 5 إصدارات منشورة فقط تلقائياً على GitHub Releases لإبقاء صفحة التحميل واضحة ومرتبة."],
-              ["النسخ الاحتياطي الساخن لقاعدة SQLite", "أنشئ نسخة احتياطية آمنة أثناء تشغيل التطبيق من «الإعدادات ← التخزين والنسخ الاحتياطي» لسهولة النقل أو الاستعادة."],
-              ["دعم بروكسي TUN وحزمة التشخيص المنقّاة", "نطاقات تحديث GitHub الرسمية مسموح بها تلقائياً مع بروكسي TUN، وحزمة التشخيص تحذف جميع مفاتيح API والرموز قبل التصدير."]
+            "badge": "الفصل 06",
+            "time": "~دقيقة",
+            "shortTitle": "التحديث والنسخ",
+            "title": "التحديث داخل التطبيق والنسخ الاحتياطي",
+            "steps": [
+              [
+                "تنزيل التحديث وفحص SHA-256",
+                [
+                  "الإعدادات",
+                  "التحديثات",
+                  "تنزيل"
+                ],
+                "تنزيل المثبّت الرسمي والتحقق التشفيري وتشغيل الترقية بنقرة واحدة.",
+                10
+              ],
+              [
+                "نسخ احتياطي ساخن لقاعدة SQLite",
+                [
+                  "الإعدادات",
+                  "التخزين",
+                  "نسخ ساخن"
+                ],
+                "احفظ نسخة كاملة أثناء التشغيل لسهولة النقل إلى جهاز جديد.",
+                0
+              ],
+              [
+                "آخر 5 إصدارات ودعم بروكسي TUN",
+                [
+                  "GitHub Releases",
+                  "آخر 5 إصدارات"
+                ],
+                "دعم تلقائي لنطاقات GitHub الرسمية مع تصدير تشخيص منقّى من الأسرار.",
+                11
+              ]
             ],
-            tips: [
-              "للتواصل مع المطور استخدم زر التواصل في الشريط العلوي أو البريد l3254366784@outlook.com.",
-              "يتوفر ملف SHA256SUMS.txt مع كل إصدار رسمي للتحقق المستقل."
-            ]
+            "tip": "للمساعدة أو الاقتراحات اضغط زر التواصل في التطبيق أو راسل l3254366784@outlook.com."
           }
         ],
         gal_title: "12 لقطة شاشة حقيقية من نسخة Windows",
@@ -2722,7 +3418,7 @@
           ["المعالجة الجماعية وتكبير AI", "قوالب FFmpeg وتفريغ الخلفية وإزالة EXIF والعلامات المائية وتكبير 2×/4×."],
           ["التصدير والتسليم بنقرة واحدة", "حزم المتاجر، ملفات FCPXML لـ CapCut/Premiere، حزم Eagle ومعارض HTML."],
           ["مركز مهام الذكاء الاصطناعي", "تقييم المنتجات متعدد النماذج وRapidOCR وترجمات Whisper ومسح الباركود."],
-          ["فحص 9 أدوات وجسر المتصفح وRSS", "فحص الأدوات الخارجية وإدارة جسر 127.0.0.1 وخلاصات RSS/RSSHub."],
+          ["فحص 11 أداة وجسر المتصفح وRSS", "فحص 11 أداة خارجية وإدارة جسر 127.0.0.1 وخلاصات RSS/RSSHub."],
           ["الوضع الداكن الكامل", "تصميم متناسق للوضع الفاتح والداكن بتباين واضح في جميع الشاشات."]
         ],
         dl_kicker: "أحدث إصدار متاح",
@@ -2823,123 +3519,254 @@
           }
         ],
         gal_kicker: "SCREENSHOT REALI DELL'APPLICAZIONE",
-        tut_kicker: "MANUALE PASSO DOPO PASSO",
-        tut_title: "Guida Illustrata Completa",
-        tut_sub: "Segui i 6 capitoli pratici per padroneggiare installazione, raccolta multipiattaforma e clipper, estrazione lossless da cataloghi PDF, libreria 50K+ e Pro Studio, server MCP locale e aggiornamenti sicuri.",
-        tut_tips_label: "CONSIGLI PRATICI",
-        tut_ex1_t: "Scorciatoie da tastiera",
-        tut_ex1_d: "Muoviti rapidamente tra 50.000+ prodotti e asset senza staccare le mani dalla tastiera:",
-        kbd_cmd: "Palette comandi",
-        kbd_space: "Anteprima rapida",
-        kbd_esc: "Chiudi finestra",
-        tut_ex2_t: "11 Tool CLI opzionali (con fallback integrati)",
-        tut_ex2_d: "Apri «Impostazioni → Procedura guidata Tool» per rilevare automaticamente FFmpeg, yt-dlp, gallery-dl, Real-ESRGAN, auto-editor, Demucs e IOPaint.",
-        tut_ex3_t: "Aggiornamenti in-app e conservazione 5 versioni",
-        tut_ex3_d: "Scarica, verifica SHA-256 e installa gli aggiornamenti direttamente in «Impostazioni → Aggiornamenti». GitHub Releases conserva solo le ultime 5 versioni pubblicate.",
+        tut_kicker: "GUIDA VISIVA IN 3 MINUTI",
+        tut_title: "Guida Interattiva Passo dopo Passo",
+        tut_sub: "Scegli un tema e clicca qualsiasi scheda a destra: lo screenshot reale a sinistra cambia subito per mostrarti dove cliccare.",
+        tut_qs1_t: "Installa in 1 Minuto",
+        tut_qs1_d: "100% SQLite locale · Nessuna chiave API",
+        tut_qs2_t: "Raccogli URL o Cataloghi PDF",
+        tut_qs2_d: "Routing automatico ed estrazione foto lossless",
+        tut_qs3_t: "Organizza, Elabora ed Esporta",
+        tut_qs3_d: "Inpaint, Upscale 4×, CapCut FCPXML ed Eagle",
+        tut_click_hint: "Clicca un passaggio qui sotto per vedere la schermata reale →",
+        tut_step_prefix: "Passo",
+        tut_tip_tag: "CONSIGLIO",
+        tut_prev: "← Prec.",
+        tut_next: "Succ. →",
+        tut_ex1_t: "Scorciatoie da Tastiera",
+        tut_ex1_d: "Gestisci 50K+ asset senza staccare le mani dalla tastiera:",
+        kbd_cmd: "Palette Comandi",
+        kbd_space: "Anteprima Rapida",
+        kbd_esc: "Chiudi",
+        tut_ex2_t: "11 Acceleratori CLI Opzionali",
+        tut_ex2_d: "Rilevati in Impostazioni → Procedura Tool (FFmpeg, yt-dlp, Real-ESRGAN, auto-editor, Demucs, IOPaint).",
+        tut_ex3_t: "Aggiornamenti In-App · Ultimi 5",
+        tut_ex3_d: "Scarica e verifica SHA-256 nelle Impostazioni. GitHub Releases conserva solo le ultime 5 versioni.",
         tutorials: [
           {
-            badge: "Capitolo 01 · Avvio rapido",
-            shortTitle: "Installazione e primo avvio",
-            shortSub: "SmartScreen, cartella archivio, lingua",
-            title: "1. Installazione, archivio locale e configurazione iniziale",
-            intro: "Avvia CommerceCollector in meno di 3 minuti su Windows 10/11 (64-bit). Tutti i file restano esclusivamente sul tuo PC.",
-            steps: [
-              ["Esegui l'installer Windows NSIS", "Scarica CommerceCollector-Setup-0.7.1-x64.exe e verifica l'hash SHA-256 se necessario. Se appare SmartScreen, clicca «Ulteriori informazioni» → «Esegui comunque»."],
-              ["Imposta la cartella di archiviazione locale", "In «Impostazioni → Archiviazione e backup» scegli dove salvare il database SQLite e i media (consigliato SSD con almeno 20 GB liberi)."],
-              ["Scegli lingua e tema", "Alterna Inglese/Cinese e tema Chiaro/Scuro dalla barra superiore; le preferenze vengono ricordate al riavvio."],
-              ["Opzionale: aggiungi una chiave AI API", "Tutte le funzioni principali funzionano al 100% offline senza chiave. Per le schede AI inserisci una chiave DeepSeek/OpenAI (cifrata via Windows DPAPI)."]
+            "badge": "Capitolo 01",
+            "time": "~1 min",
+            "shortTitle": "Installazione",
+            "title": "Installa e Avvia in 1 Minuto",
+            "steps": [
+              [
+                "Avvia l'Installer Windows",
+                [
+                  "Scarica .exe",
+                  "Ulteriori info",
+                  "Esegui"
+                ],
+                "Un unico file con UI e motore locale; gli aggiornamenti conservano i dati.",
+                0
+              ],
+              [
+                "Scegli la Cartella Archivio",
+                [
+                  "Impostazioni",
+                  "Archiviazione e Backup"
+                ],
+                "Consigliato un disco SSD (20+ GB liberi) per SQLite e media.",
+                10
+              ],
+              [
+                "Scegli Lingua e Tema",
+                [
+                  "Barra in alto",
+                  "EN / 中文 · Chiaro / Scuro"
+                ],
+                "Funziona 100% offline senza API; chiave AI opzionale cifrata via DPAPI.",
+                11
+              ]
             ],
-            tips: [
-              "Premi Ctrl+K ovunque nell'app per aprire la palette comandi rapida.",
-              "Gli aggiornamenti in-place migrano automaticamente SQLite mantenendo intatti prodotti e media."
-            ]
+            "tip": "Premi Ctrl+K ovunque per saltare istantaneamente a qualsiasi sezione."
           },
           {
-            badge: "Capitolo 02 · Raccolta multipiattaforma",
-            shortTitle: "URL, Clipper, RSS e cartelle",
-            shortSub: "1688, Taobao, Shopify, estensione Chrome/Edge",
-            title: "2. Raccolta URL, Clipper Chrome/Edge e cartelle sorvegliate",
-            intro: "Raccogli schede prodotto, immagini originali e video da marketplace, negozi indipendenti, feed RSS e cartelle locali.",
-            steps: [
-              ["Incolla link in blocco con routing automatico", "Inserisci URL di 1688, Taobao, Shopify, Bilibili o Xiaohongshu in «Raccolta URL»: il motore instrada automaticamente e aggiorna le immagini CDN alla piena risoluzione."],
-              ["Installa il Browser Clipper senza Cookie", "In «Impostazioni → Clipper» esporta lo ZIP dell'estensione, caricalo in Chrome/Edge in modalità sviluppatore e incolla il Bearer Token 127.0.0.1."],
-              ["Abbonati a feed RSS / RSSHub", "Aggiungi feed RSS per sincronizzare automaticamente nuovi post e media nella libreria."],
-              ["Import locale e Hot Folders", "Trascina cartelle esistenti o attiva il monitoraggio cartelle con deduplicazione automatica SHA-256."]
+            "badge": "Capitolo 02",
+            "time": "~2 min",
+            "shortTitle": "Raccolta",
+            "title": "Raccogli URL, Browser Clipper e Cartelle",
+            "steps": [
+              [
+                "Incolla Link in Blocco",
+                [
+                  "Raccolta URL",
+                  "Incolla Link",
+                  "Avvia"
+                ],
+                "Routing automatico per 1688, Taobao, Shopify, Bilibili e Xiaohongshu.",
+                1
+              ],
+              [
+                "Clipper Browser senza Cookie",
+                [
+                  "Impostazioni",
+                  "Clipper",
+                  "Esporta ZIP"
+                ],
+                "Carica in Chrome/Edge e incolla il token Bearer 127.0.0.1—zero lettura Cookie.",
+                10
+              ],
+              [
+                "Trascina o Monitora Cartelle",
+                [
+                  "Import Locale",
+                  "Hot Folder"
+                ],
+                "Indicizzazione automatica con deduplicazione istantanea SHA-256.",
+                2
+              ]
             ],
-            tips: [
-              "I download supportano il resume e conservano gli snapshot sorgente originali.",
-              "Il clipper locale non legge mai i Cookie del browser e agisce solo sulla pagina che hai aperto tu."
-            ]
+            "tip": "Per pagine con login, aprile normalmente e clicca il Clipper nel browser."
           },
           {
-            badge: "Capitolo 03 · Cataloghi e CRM",
-            shortTitle: "Cataloghi PDF e CRM fornitori",
-            shortSub: "Immagini lossless pypdf, MOQ, AI Score",
-            title: "3. Estrazione lossless da cataloghi PDF/PPTX e CRM fornitori",
-            intro: "Basta screenshot sfocati dai PDF dei fornitori: estrai le immagini originali incorporate e genera tabelle SKU/prezzi modificabili.",
-            steps: [
-              ["Importa cataloghi PDF / PPTX / DOCX / XLSX", "Apri «Importa catalogo» dalla libreria prodotti: MarkItDown trasforma listini e tabelle in righe SKU, Prezzo, Valuta e MOQ."],
-              ["Estrai immagini originali senza perdita", "Attiva l'estrazione lossless per recuperare foto full-res via pypdf e Office con deduplicazione SHA-256."],
-              ["Deduplica e storico prezzi CRM", "Unisci duplicati in sicurezza, gestisci contatti fabbrica e confronta l'andamento storico dei prezzi."],
-              ["Valutazione prodotti AI", "Esegui le schede punteggio nel Centro attività AI per generare report comparativi e brief Markdown."]
+            "badge": "Capitolo 03",
+            "time": "~2 min",
+            "shortTitle": "Cataloghi PDF",
+            "title": "Estrai Foto Originali dai PDF Fornitori",
+            "steps": [
+              [
+                "Importa PDF / PPTX / Excel",
+                [
+                  "Prodotti",
+                  "Importa Catalogo"
+                ],
+                "Converte i listini in tabelle modificabili SKU, Prezzo, Valuta e MOQ.",
+                4
+              ],
+              [
+                "Estrai Immagini Originali Lossless",
+                [
+                  "Anteprima",
+                  "Estrai Foto Lossless"
+                ],
+                "Recupera foto integrate full-res tramite pypdf—addio screenshot sfocati.",
+                3
+              ],
+              [
+                "CRM Fornitori e Valutazione AI",
+                [
+                  "CRM Fornitori",
+                  "Centro AI"
+                ],
+                "Salva storico prezzi e genera schede comparative AI in un clic.",
+                5
+              ]
             ],
-            tips: [
-              "I campi numerici di prezzo e MOQ sono verificati senza troncamenti al 150% e 200% DPI su Windows.",
-              "Supportato anche l'import diretto di fogli CSV, XLSX e vecchi file XLS."
-            ]
+            "tip": "I campi prezzo e MOQ sono verificati nitidi senza tagli al 150% e 200% DPI."
           },
           {
-            badge: "Capitolo 04 · Hub 50K+ e Pro Studio",
-            shortTitle: "Libreria asset, ricerca e Pro Studio",
-            shortSub: "PSD/HEIC, sqlite-vec, Inpaint, FCPXML",
-            title: "4. Libreria 50.000+ asset, ricerca visiva, Pro Studio ed export",
-            intro: "Sfoglia decine di migliaia di file PSD, HEIC, foto e video in 11–12 ms, elabora in batch ed esporta verso gli strumenti di montaggio.",
-            steps: [
-              ["Filtri colore, PSD/HEIC e ricerca per immagine", "Filtra per tipo (inclusi Adobe PSD e Apple HEIC) e colori dominanti, oppure trascina una foto nella ricerca visiva (indice sqlite-vec)."],
-              ["Revisione con Barra spaziatrice e seek video", "Premi Spazio per anteprima full-res, dati EXIF e salto istantaneo (~160 ms HTTP 206) su video lunghi."],
-              ["Pro Studio: Inpaint, taglio silenzi, stem e upscale", "In «Workflow → Elabora» rimuovi filigrane col pennello (IOPaint/OpenCV), taglia i silenzi parlati (auto-editor/FFmpeg), separa voce/BGM (Demucs) e scala 2×/4× (Real-ESRGAN)."],
-              ["Moodboard ed Export 1-Click", "Componi Moodboard con export PNG ad alta risoluzione o esporta timeline FCPXML (CapCut/Premiere), pacchetti Eagle e gallerie HTML offline."]
+            "badge": "Capitolo 04",
+            "time": "~3 min",
+            "shortTitle": "Asset e Studio",
+            "title": "Hub 50K+ Asset, Pro Studio ed Export",
+            "steps": [
+              [
+                "Colori, PSD/HEIC e Ricerca Visiva",
+                [
+                  "Libreria Asset",
+                  "Ricerca Visiva"
+                ],
+                "Paginazione 11–12 ms, anteprima Spazio (~160 ms seek) e indice sqlite-vec.",
+                6
+              ],
+              [
+                "Pro Studio: Inpaint, Silenzi e 4×",
+                [
+                  "Workflow",
+                  "Elabora"
+                ],
+                "Rimuovi filigrane col pennello, taglia silenzi, separa voce/BGM e scala 4×.",
+                7
+              ],
+              [
+                "Export CapCut FCPXML, Eagle e HTML",
+                [
+                  "Workflow",
+                  "Esporta"
+                ],
+                "Esporta timeline, kit marketplace, Moodboard PNG e gallerie offline.",
+                8
+              ]
             ],
-            tips: [
-              "Ogni file elaborato mantiene il tracciamento della derivazione: i file originali non vengono mai sovrascritti.",
-              "RapidOCR, sottotitoli faster-whisper e scanner codici a barre zxing-cpp girano 100% offline."
-            ]
+            "tip": "Ogni copia elaborata traccia la derivazione: i file originali non vengono mai sovrascritti."
           },
           {
-            badge: "Capitolo 05 · MCP locale e 11 Tool",
-            shortTitle: "Server MCP e procedura 11 CLI",
-            shortSub: "Claude/Cursor JSON-RPC, scansione tool",
-            title: "5. Collega Claude / Cursor via MCP locale e configura gli 11 CLI",
-            intro: "Consenti al tuo assistente AI di interrogare in sola lettura il catalogo locale e configura gli acceleratori esterni opzionali.",
-            steps: [
-              ["Attiva il server MCP locale in sola lettura", "In «Impostazioni → Server MCP locale» abilita l'endpoint su 127.0.0.1 protetto da Bearer Token casuale."],
-              ["Incolla il JSON in Claude Desktop o Cursor", "Copia il frammento JSON a lato (sostituendo porta e token mostrati nelle impostazioni) e ricarica il client."],
-              ["Scansiona gli 11 tool CLI opzionali", "In «Impostazioni → Procedura guidata Tool» clicca «Scansiona tutti» per rilevare FFmpeg, yt-dlp, gallery-dl, Real-ESRGAN, auto-editor, Demucs e IOPaint."],
-              ["Imposta percorsi personalizzati", "Clicca «Sfoglia» accanto a qualsiasi strumento portatile per selezionarne direttamente il file .exe."]
+            "badge": "Capitolo 05",
+            "time": "~2 min",
+            "shortTitle": "MCP e 11 Tool",
+            "title": "Collega Claude / Cursor (MCP) e 11 Tool",
+            "steps": [
+              [
+                "Attiva MCP Locale in Sola Lettura",
+                [
+                  "Impostazioni",
+                  "MCP Locale",
+                  "Attiva"
+                ],
+                "Vincolato a 127.0.0.1 con token Bearer—nessun rischio di modifica/cancellazione.",
+                10
+              ],
+              [
+                "Incolla JSON in Claude o Cursor",
+                [
+                  "Copia JSON",
+                  "Ricarica Client"
+                ],
+                "Interroga prodotti, preventivi e asset locali direttamente via chat AI.",
+                9
+              ],
+              [
+                "Scansiona gli 11 Tool CLI Opzionali",
+                [
+                  "Impostazioni",
+                  "Procedura Tool",
+                  "Scansiona"
+                ],
+                "Rileva FFmpeg, yt-dlp, Real-ESRGAN, auto-editor, Demucs e IOPaint.",
+                10
+              ]
             ],
-            codeTitle: "Configurazione MCP per Claude Desktop / Cursor (sola lettura)",
-            code: MCP_SAMPLE_JSON,
-            tips: [
-              "Il server MCP è rigorosamente in sola lettura: nessun client esterno può modificare o cancellare il database.",
-              "Tutti gli 11 tool CLI sono opzionali grazie ai motori di fallback già inclusi."
-            ]
+            "codeTitle": "Configurazione MCP Claude Desktop / Cursor (127.0.0.1 Sola Lettura)",
+            "code": MCP_SAMPLE_JSON,
+            "tip": "Tutti gli 11 tool esterni sono opzionali grazie ai motori integrati."
           },
           {
-            badge: "Capitolo 06 · Aggiornamenti e backup",
-            shortTitle: "Aggiornamento in-app e backup",
-            shortSub: "Verifica SHA-256, backup SQLite, proxy",
-            title: "6. Aggiornamenti in-app, backup a caldo SQLite e supporto",
-            intro: "Mantieni l'app aggiornata con verifica SHA-256, esegui backup a caldo senza chiudere il programma e risolvi rapidamente i problemi di rete.",
-            steps: [
-              ["Scarica e verifica gli aggiornamenti in-app", "Apri «Impostazioni → Aggiornamenti» per scaricare il nuovo installer ufficiale con barra di avanzamento, controllo SHA-256 automatico e avvio in 1 clic."],
-              ["Conservazione delle ultime 5 versioni su GitHub", "GitHub Releases conserva automaticamente solo le 5 release pubblicate più recenti per mantenere i download puliti e chiari."],
-              ["Backup a caldo online di SQLite", "Crea uno snapshot sicuro del database mentre lavori da «Impostazioni → Archiviazione e backup» per migrare su un nuovo PC senza rischi."],
-              ["Proxy TUN e pacchetto diagnostico oscurato", "I domini ufficiali GitHub sono autorizzati anche in modalità proxy TUN; il pacchetto diagnostico rimuove automaticamente chiavi API e token prima del salvataggio."]
+            "badge": "Capitolo 06",
+            "time": "~1 min",
+            "shortTitle": "Aggiornamenti",
+            "title": "Aggiornamenti In-App e Backup a Caldo",
+            "steps": [
+              [
+                "Scarica e Verifica In-App",
+                [
+                  "Impostazioni",
+                  "Aggiornamenti",
+                  "Scarica"
+                ],
+                "Download con barra progresso, controllo SHA-256 e installazione 1-click.",
+                10
+              ],
+              [
+                "Backup a Caldo SQLite Online",
+                [
+                  "Impostazioni",
+                  "Archiviazione",
+                  "Backup"
+                ],
+                "Snapshot sicuro del database mentre lavori per migrare su un nuovo PC.",
+                0
+              ],
+              [
+                "Ultimi 5 Rilasci e Proxy TUN",
+                [
+                  "GitHub Releases",
+                  "Ultimi 5"
+                ],
+                "Host ufficiali compatibili con proxy TUN ed export diagnostico oscurato.",
+                11
+              ]
             ],
-            tips: [
-              "Per supporto o idee usa il pulsante Contatti nella barra dell'app o scrivi a l3254366784@outlook.com.",
-              "Ogni rilascio include SHA256SUMS.txt per la verifica indipendente dell'integrità."
-            ]
+            "tip": "Hai suggerimenti? Usa Contatti nella barra dell'app o scrivi a l3254366784@outlook.com."
           }
         ],
         gal_title: "Tutti i 12 moduli catturati dal vivo su Windows",
@@ -2961,7 +3788,7 @@
           ["Batch creativo e Upscale AI", "Preset FFmpeg, collage, scontorno, pulizia EXIF, watermark e 2×/4×."],
           ["Consegna 1-Click verso valle", "Kit marketplace, timeline FCPXML per CapCut/Premiere, Eagle e HTML offline."],
           ["Centro attività AI", "Schede punteggio prodotti AI, RapidOCR, sottotitoli Whisper e barcode."],
-          ["Probe 9 Tool, Clipper e RSS", "Rilevamento strumenti CLI, clipper 127.0.0.1 e feed RSS/RSSHub."],
+          ["Probe 11 Tool, Clipper e RSS", "Rilevamento 11 strumenti CLI, clipper 127.0.0.1 e feed RSS/RSSHub."],
           ["Tema Scuro completo", "Temi Chiaro/Scuro/Sistema coerenti su ogni schermata con alto contrasto."]
         ],
         dl_kicker: "ULTIMA VERSIONE PREVIEW",
@@ -2992,6 +3819,7 @@
     let currentLang = "en";
     let currentSpot = 0;
     let currentTut = 0;
+    let currentTutStep = 0;
     let currentFilter = "all";
     let heroMode = "light";
     let lightboxIdx = 0;
@@ -3027,42 +3855,61 @@
       });
     }
 
+    function getActiveTutorialShotIdx() {
+      const t = I18N[currentLang];
+      const list = t.tutorials || I18N.en.tutorials;
+      const ch = list[currentTut] || list[0];
+      const step = (ch && ch.steps && ch.steps[currentTutStep]) || null;
+      if (step && typeof step[3] === "number") return step[3];
+      return TUTORIAL_SHOTS[currentTut] || 0;
+    }
+
     function renderTutorial() {
       const t = I18N[currentLang];
       const list = t.tutorials || I18N.en.tutorials;
       if (currentTut >= list.length) currentTut = 0;
       const ch = list[currentTut];
-      const shotIdx = TUTORIAL_SHOTS[currentTut] || 0;
+      if (!ch.steps || currentTutStep >= ch.steps.length) currentTutStep = 0;
+
+      const shotIdx = getActiveTutorialShotIdx();
       const [shotTitle] = t.shots[shotIdx] || I18N.en.shots[shotIdx];
+      const activeStep = ch.steps[currentTutStep];
 
       const nav = document.getElementById("tutorialNav");
       nav.innerHTML = list.map((item, idx) => `
-        <button class="tutorial-btn${idx === currentTut ? " active" : ""}" type="button" role="tab" aria-selected="${idx === currentTut}" data-tut="${idx}">
-          <span class="tutorial-btn-num">0${idx + 1}</span>
-          <span class="tutorial-btn-text">
-            <span class="tutorial-btn-title">${item.shortTitle}</span>
-            <span class="tutorial-btn-sub">${item.shortSub}</span>
-          </span>
+        <button class="tutorial-tab${idx === currentTut ? " active" : ""}" type="button" role="tab" aria-selected="${idx === currentTut}" data-tut="${idx}">
+          <span class="tutorial-tab-num">0${idx + 1}</span>
+          <span class="tutorial-tab-title">${item.shortTitle}</span>
         </button>
       `).join("");
 
       document.getElementById("tutBadge").textContent = ch.badge;
+      document.getElementById("tutTime").textContent = ch.time || "~1 min";
       document.getElementById("tutHeading").textContent = ch.title;
-      document.getElementById("tutIntro").textContent = ch.intro;
-      document.getElementById("tutSteps").innerHTML = ch.steps.map(([stTitle, stDesc], idx) => `
-        <div class="tutorial-step">
-          <span class="tutorial-step-idx">${idx + 1}</span>
-          <div>
-            <h4>${stTitle}</h4>
-            <p>${stDesc}</p>
-          </div>
-        </div>
-      `).join("");
+
+      const sepChar = t.dir === "rtl" ? "‹" : "›";
+      document.getElementById("tutSteps").innerHTML = ch.steps.map(([stTitle, stPath, stDesc], idx) => {
+        const pathHtml = Array.isArray(stPath) && stPath.length
+          ? `<div class="tutorial-path-row">${stPath.map((p, i) => `${i > 0 ? `<span class="tutorial-path-sep">${sepChar}</span>` : ""}<span class="tutorial-path-chip">${p}</span>`).join("")}</div>`
+          : "";
+        return `
+          <button class="tutorial-step-card${idx === currentTutStep ? " active" : ""}" type="button" data-step="${idx}">
+            <span class="tutorial-step-idx">${idx + 1}</span>
+            <div class="tutorial-step-body">
+              <h4>${stTitle}</h4>
+              ${pathHtml}
+              <p>${stDesc}</p>
+            </div>
+          </button>
+        `;
+      }).join("");
 
       const img = document.getElementById("tutImg");
       img.src = SHOTS[shotIdx].file;
-      img.alt = ch.title;
+      img.alt = activeStep ? activeStep[0] : ch.title;
       document.getElementById("tutShotLabel").textContent = shotTitle;
+      document.getElementById("tutShotStepTag").textContent = `${t.tut_step_prefix || "Step"} ${currentTutStep + 1}`;
+      document.getElementById("tutShotStepCap").textContent = activeStep ? activeStep[0] : "";
 
       const codeWrap = document.getElementById("tutCodeWrap");
       if (ch.code) {
@@ -3074,7 +3921,10 @@
         codeWrap.style.display = "none";
       }
 
-      document.getElementById("tutTips").innerHTML = ch.tips.map(tip => `<li>${tip}</li>`).join("");
+      document.getElementById("tutTipText").textContent = ch.tip || "";
+      document.getElementById("tutPagerIdx").textContent = `${currentTut + 1} / ${list.length}`;
+      document.getElementById("tutPrevBtn").disabled = currentTut === 0;
+      document.getElementById("tutNextBtn").disabled = currentTut === list.length - 1;
     }
 
     function renderGallery() {
@@ -3195,13 +4045,35 @@
     document.getElementById("spotZoomBtn").addEventListener("click", () => openLightbox(SPOT_SHOTS[currentSpot]));
 
     document.getElementById("tutorialNav").addEventListener("click", e => {
-      const btn = e.target.closest(".tutorial-btn");
+      const btn = e.target.closest(".tutorial-tab");
       if (!btn) return;
       currentTut = Number(btn.dataset.tut);
+      currentTutStep = 0;
       renderTutorial();
     });
-    document.getElementById("tutShotWrap").addEventListener("click", () => openLightbox(TUTORIAL_SHOTS[currentTut] || 0));
-    document.getElementById("tutZoomBtn").addEventListener("click", () => openLightbox(TUTORIAL_SHOTS[currentTut] || 0));
+    document.getElementById("tutSteps").addEventListener("click", e => {
+      const card = e.target.closest(".tutorial-step-card");
+      if (!card) return;
+      currentTutStep = Number(card.dataset.step);
+      renderTutorial();
+    });
+    document.getElementById("tutPrevBtn").addEventListener("click", () => {
+      if (currentTut > 0) {
+        currentTut -= 1;
+        currentTutStep = 0;
+        renderTutorial();
+      }
+    });
+    document.getElementById("tutNextBtn").addEventListener("click", () => {
+      const list = (I18N[currentLang] && I18N[currentLang].tutorials) || I18N.en.tutorials;
+      if (currentTut < list.length - 1) {
+        currentTut += 1;
+        currentTutStep = 0;
+        renderTutorial();
+      }
+    });
+    document.getElementById("tutShotWrap").addEventListener("click", () => openLightbox(getActiveTutorialShotIdx()));
+    document.getElementById("tutZoomBtn").addEventListener("click", () => openLightbox(getActiveTutorialShotIdx()));
     document.getElementById("copyMcpBtn").addEventListener("click", async () => {
       const code = document.getElementById("tutCodePre").textContent.trim();
       const btn = document.getElementById("copyMcpBtn");
