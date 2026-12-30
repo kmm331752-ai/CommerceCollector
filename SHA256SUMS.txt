@@ -1,1 +1,1 @@
-1da485aba7bf5f653d6bd4c78e907b8fbadcfc51786163db32e1b74cafc61931  CommerceCollector-Setup-0.7.1-x64.exe
+d697a0c179cd7069625a801cde05d7b5f3861a2fa1b549e6bf7ece77f8a4a884  CommerceCollector-Setup-0.8.0-x64.exe

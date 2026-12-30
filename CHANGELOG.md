@@ -5,6 +5,29 @@
 
 ---
 
+## [v0.8.0] — 2026-12-30
+
+### 本次更新解析（更新了什么）
+- **选品看板视图（Kanban）**：商品资料库新增 `列表 / 网格 / 看板` 三态切换，支持按「未评估 → 考虑中 → 入选候选 → 已选定 → 已排除」拖拽或下拉一键推进选品进度。
+- **批量重命名规则引擎 & 目录模板导出**：素材工作流支持按 `{sku}_{index:02d}_{color}_{tier}` 规则与 `{platform}/{sku}` 子目录模板实时预览、安全防冲突复制导出。
+- **全库健康体检与安全空间清理中心**：在「设置 → 存储」新增一键全库体检，统计失效原文件记录、SHA-256 重复副本可释放空间、缩略图缓存（`cache/thumbs`）与 SQLite 体积，支持显式确认后安全分项清理与 `VACUUM` 压缩（绝不删除唯一原文件）。
+- **应用内价格波动告警中心 & 短视频口播脚本生成器**：首页与设置页直显未读涨跌告警并支持一键已读；商品详情新增「生成短视频脚本」弹窗，一键生成 30s/45s/60s 黄金钩子、分镜表与核心卖点卡（离线也可用内置结构化模板）。
+- **双语覆盖深化 & 11 项工具快捷安装命令**：扩展首页、商品库、命令面板、工具向导与内置 6 章路径气泡教程的 `zh-CN / en-US` 双语支持；11 项可选工具新增官方下载直链 + 一键复制安装命令（`winget` / `pip`）。
+
+#### 安装包校验（SHA-256）
+- **安装包**：`CommerceCollector-Setup-0.8.0-x64.exe`（600,360,711 bytes，约 572.5 MB）
+- **SHA-256**：`D697A0C179CD7069625A801CDE05D7B5F3861A2FA1B549E6BF7ECE77F8A4A884`
+
+### English Summary (What Changed in v0.8.0)
+- **Product Sourcing Kanban Board**: Drag-and-drop or quick-move products across Unreviewed → Considering → Shortlisted → Selected → Rejected inside Product Library.
+- **Batch Rename & Structured Folder Export Engine**: Live preview and safe copy-export using `{sku}_{index:02d}_{color}_{tier}` and `{platform}/{sku}` templates.
+- **Library Health Audit & Safe Cleanup Center**: Inspect missing files, duplicate reclaimable space, WebP thumbnail cache, and DB bloat with safe opt-in cleanup + SQLite `VACUUM`.
+- **In-App Price Change Alerts & 1-Click Short-Video Script Generator**: Unread price drop/rise feed in Overview & Settings, plus talking-head scripts, storyboards, and selling-point cards in Product Detail.
+- **Bilingual Polish & 11-Tool Install Commands**: Expanded `en-US` / `zh-CN` coverage, copyable `winget`/`pip` commands in the 11-Tool Wizard, and upgraded in-app path-chip tutorial.
+- **SHA-256**: `D697A0C179CD7069625A801CDE05D7B5F3861A2FA1B549E6BF7ECE77F8A4A884`
+
+---
+
 ## [v0.7.1] — 2026-12-29
 
 ### 本次更新解析（更新了什么）

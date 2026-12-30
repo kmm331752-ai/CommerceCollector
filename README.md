@@ -93,8 +93,8 @@ Light/Dark/System themes; benchmarked at **11–12 ms pagination** on 10,000+ pr
 
 ## Download
 
-- **Installer**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-0.7.1-x64.exe`, Windows 10/11 x64, ~572.5 MB, self-contained)
-- **SHA-256**: `1DA485ABA7BF5F653D6BD4C78E907B8FBADCFC51786163DB32E1B74CAFC61931`
+- **Installer**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-0.8.0-x64.exe`, Windows 10/11 x64, ~572.5 MB, self-contained)
+- **SHA-256**: `D697A0C179CD7069625A801CDE05D7B5F3861A2FA1B549E6BF7ECE77F8A4A884`
 - **Update Breakdown**: See **[CHANGELOG.md](./CHANGELOG.md)** for every release's detailed "What Changed".
 - *Note: Preview builds are unsigned — if SmartScreen appears, click **More info → Run anyway**.*
 
