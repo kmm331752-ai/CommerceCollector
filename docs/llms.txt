@@ -30,9 +30,9 @@
 - Privacy & Security: 100% local-first SQLite with online hot backup/restore, Windows DPAPI encrypted API keys, redacted diagnostics export, loopback-only clipper bridge, unified public IPv4/IPv6 & fail-closed DNS SSRF protection, and zero CAPTCHA/login/anti-bot bypasses.
 
 ## Latest Release
-- Version: v0.9.0 (Windows 10/11 64-bit x64)
-- Installer: CommerceCollector-Setup-0.9.0-x64.exe (511,900,313 bytes, ~488.2 MB)
-- SHA-256: 91CCF7064B931C439ED42E92ED0183B0FD871B88ACF49D4EB3AFD99ED7B12D20
+- Version: v1.0.0 (Windows 10/11 64-bit x64)
+- Installer: CommerceCollector-Setup-1.0.0-x64.exe (511,903,381 bytes, ~488.2 MB)
+- SHA-256: 0DE96827E4874EAE6E6704E46ABF680D13835EE026E6039D0152E1FBB6302021
 - Highlights: Sourcing Profit & Margin Calculator (Amazon FBA, TikTok Shop, Shopify DTC, Taobao/Tmall, PDD templates + FX + MOQ tiers) with 1-click Excel/PDF purchase comparison export, Multi-Workspace / Project Profile Switcher (isolated local SQLite databases per store/client/category), AI Vision Auto-Tagging (multimodal Vision LLM + 100% offline local visual analyzer indexing untexted photos for Text Search), slimmed 488 MB installer, full en-US / zh-CN bilingual UI, Kanban Board, Batch Rename Engine, Library Health Audit, In-App Price Alerts, Short-Video Script Generator, persisted sqlite-vec visual search, native PSD/HEIC support, Pro Studio, Visual Moodboard, and local read-only MCP Server.
 
 ## Contact

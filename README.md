@@ -85,7 +85,21 @@ Scan missing files, duplicate copies, WebP thumbnail cache & SQLite fragmentatio
 
 ---
 
-### 11. Dark Theme & 100% Local-First Architecture (English / 中文 Bilingual UI)
+### 11. Sourcing Profit & Margin Calculator + Supplier MOQ Tiers & Excel/PDF Export
+Built-in presets for **Amazon FBA, TikTok Shop, Shopify DTC, Taobao/Tmall & Douyin**, multi-currency FX, auto-linked supplier MOQ tiers, and 1-click **Excel (`.xlsx`) / PDF** comparison reports.
+![Sourcing Profit Calculator & MOQ Tiers](./screenshots/en-08-profit-calculator.png)
+
+---
+
+### 12. Multi-Workspace Project Switcher & AI Vision Auto-Tagging
+Isolate local SQLite libraries and backups per store, client, or category from the topbar, and auto-tag untexted photos with scene/style/composition/material tags via **Vision LLM + 100% offline fallback**.
+![Multi-Workspace Project Manager](./screenshots/en-09-workspaces.png)
+
+![AI Vision Auto-Tagging & Visual Search](./screenshots/en-10-vision-autotag.png)
+
+---
+
+### 13. Dark Theme & 100% Local-First Architecture (100% Pure English / 中文 Bilingual UI)
 Full Light/Dark/System themes and instant `EN / 中文` switching; benchmarked at **11–12 ms pagination** on 10,000+ products / 50,000+ assets; Windows DPAPI key encryption, Electron Fuses hardening, and zero anti-bot/CAPTCHA bypasses.
 ![Dark Mode Showcase (English UI)](./screenshots/en-07-dark-mode.png)
 
@@ -93,8 +107,8 @@ Full Light/Dark/System themes and instant `EN / 中文` switching; benchmarked a
 
 ## Download
 
-- **Installer**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-0.9.0-x64.exe`, Windows 10/11 x64, ~488.2 MB, self-contained)
-- **SHA-256**: `91CCF7064B931C439ED42E92ED0183B0FD871B88ACF49D4EB3AFD99ED7B12D20`
+- **Installer**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-1.0.0-x64.exe`, Windows 10/11 x64, ~488.2 MB, self-contained)
+- **SHA-256**: `0DE96827E4874EAE6E6704E46ABF680D13835EE026E6039D0152E1FBB6302021`
 - **Update Breakdown**: See **[CHANGELOG.md](./CHANGELOG.md)** for every release's detailed "What Changed".
 - *Note: Preview builds are unsigned — if SmartScreen appears, click **More info → Run anyway**.*
 

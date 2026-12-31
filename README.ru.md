@@ -85,7 +85,17 @@
 
 ---
 
-### 11. Тёмная тема (Dark Theme) и 100% локальная безопасность
+### 11. Калькулятор маржи (MOQ + Excel/PDF) · Мульти-пространства · AI-тегирование фото
+Шаблоны комиссий **Amazon FBA / TikTok Shop / Shopify**, изолированные локальные базы SQLite для разных магазинов и автоматическое визуальное тегирование фото (Vision LLM + офлайн-движок).
+![Калькулятор маржи и MOQ](./screenshots/en-08-profit-calculator.png)
+
+![Мульти-пространства](./screenshots/en-09-workspaces.png)
+
+![AI-визуальное тегирование](./screenshots/en-10-vision-autotag.png)
+
+---
+
+### 12. Тёмная тема (Dark Theme) и 100% локальная безопасность
 Пагинация **11–12 мс** на 10 000+ товаров / 50 000+ активов, **горячий бэкап SQLite**, шифрование ключей DPAPI и защита от SSRF.
 ![Тёмная тема](./screenshots/en-07-dark-mode.png)
 
@@ -93,8 +103,8 @@
 
 ## Скачать
 
-- **Установщик**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-0.9.0-x64.exe`, Windows 10/11 x64, ~488.2 МБ)
-- **SHA-256**: `91CCF7064B931C439ED42E92ED0183B0FD871B88ACF49D4EB3AFD99ED7B12D20`
+- **Установщик**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-1.0.0-x64.exe`, Windows 10/11 x64, ~488.2 МБ)
+- **SHA-256**: `0DE96827E4874EAE6E6704E46ABF680D13835EE026E6039D0152E1FBB6302021`
 - **Разбор обновлений**: **[CHANGELOG.md](./CHANGELOG.md)**
 - *Примечание: при предупреждении SmartScreen нажмите «Подробнее → Выполнить в любом случае».*
 

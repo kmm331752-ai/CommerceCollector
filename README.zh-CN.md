@@ -97,7 +97,19 @@
 
 ---
 
-### 12. 深色模式（Dark Theme）& 100% 本地安全架构（中/英双语即时切换）
+### 12. 选品利润计算器 · 多工作空间项目分库 · 图片视觉自动打标
+- **选品利润计算器 + 多档 MOQ 阶梯表**：内置亚马逊 FBA / TikTok Shop / 独立站 / 国内电商佣金与汇率模板，自动联动供应商起订量报价并一键导出 **Excel / PDF** 决策对比汇报；
+![选品利润计算器与 MOQ 阶梯表](./screenshots/16-profit-calculator.png)
+
+- **多工作空间 / 项目分库无感切换**：按店铺、客户或类目建立独立本地 SQLite 资料库与备份，原默认主库 100% 保持不动；
+![多项目工作空间管理](./screenshots/17-workspaces.png)
+
+- **图片视觉自动打标（视觉大模型 + 本地离线兜底）**：自动提取无文字商品图/灵感图的场景、风格、构图与材质标签并写入搜索索引，立刻支持自然语言秒搜。
+![图片视觉自动打标](./screenshots/18-vision-autotag.png)
+
+---
+
+### 13. 深色模式（Dark Theme）& 100% 本地安全架构（中/英双语即时切换）
 支持浅色 / 深色 / 跟随系统主题与中/英双语即时切换；10,000+ 商品 / 50,000+ 素材实测分页 **11–12 ms**；支持 **SQLite 在线热备份还原**、DPAPI 加密凭据、Electron Fuses 加固与 SSRF 防护，**不内置任何验证码或风控绕过**。
 ![深色模式展示](./screenshots/12-dark-mode.png)
 
@@ -105,8 +117,8 @@
 
 ## 下载与安装
 
-- **下载地址**：[GitHub Releases 最新版](https://github.com/kmm331752-ai/CommerceCollector/releases/latest)（`CommerceCollector-Setup-0.9.0-x64.exe`，Windows 10/11 64 位，约 488.2 MB，内置引擎与浏览器内核开箱即用）
-- **SHA-256**：`91CCF7064B931C439ED42E92ED0183B0FD871B88ACF49D4EB3AFD99ED7B12D20`
+- **下载地址**：[GitHub Releases 最新版](https://github.com/kmm331752-ai/CommerceCollector/releases/latest)（`CommerceCollector-Setup-1.0.0-x64.exe`，Windows 10/11 64 位，约 488.2 MB，内置引擎与浏览器内核开箱即用）
+- **SHA-256**：`0DE96827E4874EAE6E6704E46ABF680D13835EE026E6039D0152E1FBB6302021`
 - **每次更新解析**：查看 **[CHANGELOG.md](./CHANGELOG.md)** 了解每个版本具体更新了什么。
 - *提示：预览版暂未附加商业代码签名，若 Windows 弹出 SmartScreen 提示，点击「更多信息 → 仍要运行」即可。*
 

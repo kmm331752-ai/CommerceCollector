@@ -85,7 +85,17 @@ Rileva 9 CLI integrati/opzionali (`yt-dlp / gallery-dl / BBDown / lux / N_m3u8DL
 
 ---
 
-### 11. Tema scuro (Dark Theme) e sicurezza 100% locale
+### 11. Calcolatore Margini (MOQ + Excel/PDF) · Multi-Workspace · Auto-Tagging Visivo AI
+Template **Amazon FBA / TikTok Shop / Shopify**, database SQLite locali isolati per ogni negozio/cliente e auto-tagging visivo ibrido (Vision LLM + motore offline).
+![Calcolatore Margini e MOQ](./screenshots/en-08-profit-calculator.png)
+
+![Gestione Multi-Workspace](./screenshots/en-09-workspaces.png)
+
+![Auto-Tagging Visivo AI](./screenshots/en-10-vision-autotag.png)
+
+---
+
+### 12. Tema scuro (Dark Theme) e sicurezza 100% locale
 Paginazione **11–12 ms** su 10.000+ prodotti / 50.000+ asset, **backup a caldo SQLite**, cifratura DPAPI e protezioni SSRF.
 ![Tema Scuro](./screenshots/en-07-dark-mode.png)
 
@@ -93,8 +103,8 @@ Paginazione **11–12 ms** su 10.000+ prodotti / 50.000+ asset, **backup a caldo
 
 ## Download
 
-- **Installer**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-0.9.0-x64.exe`, Windows 10/11 x64, ~488.2 MB)
-- **SHA-256**: `91CCF7064B931C439ED42E92ED0183B0FD871B88ACF49D4EB3AFD99ED7B12D20`
+- **Installer**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-1.0.0-x64.exe`, Windows 10/11 x64, ~488.2 MB)
+- **SHA-256**: `0DE96827E4874EAE6E6704E46ABF680D13835EE026E6039D0152E1FBB6302021`
 - **Dettaglio aggiornamenti**: consulta **[CHANGELOG.md](./CHANGELOG.md)** per vedere cosa cambia in ogni rilascio.
 - *Nota: se compare SmartScreen, clicca «Ulteriori informazioni → Esegui comunque».*
 

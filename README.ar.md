@@ -127,7 +127,21 @@
 
 <div dir="rtl">
 
-### 11. الوضع الداكن (Dark Theme) وأمان محلي 100%
+### 11. حاسبة الأرباح وشرائح MOQ · مساحات عمل متعددة · الوسم البصري بالذكاء الاصطناعي
+قوالب **Amazon FBA / TikTok Shop / Shopify** مع تصدير Excel/PDF، قواعد بيانات SQLite معزولة لكل متجر، ووسم بصري تلقائي للصور يعمل محلياً دون إنترنت.
+</div>
+
+![حاسبة الأرباح وشرائح MOQ](./screenshots/en-08-profit-calculator.png)
+
+![مدير مساحات العمل المتعددة](./screenshots/en-09-workspaces.png)
+
+![الوسم البصري التلقائي](./screenshots/en-10-vision-autotag.png)
+
+---
+
+<div dir="rtl">
+
+### 12. الوضع الداكن (Dark Theme) وأمان محلي 100%
 تصفح **11–12 مللي ثانية** على 10,000+ منتج / 50,000+ أصل، **نسخ احتياطي فوري SQLite**، تشفير DPAPI، وحماية SSRF كاملة.
 </div>
 
@@ -139,8 +153,8 @@
 
 ## التحميل
 
-- **ملف التثبيت**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-0.9.0-x64.exe`، لنظام Windows 10/11 64-bit، ~488.2 ميجابايت)
-- **SHA-256**: `91CCF7064B931C439ED42E92ED0183B0FD871B88ACF49D4EB3AFD99ED7B12D20`
+- **ملف التثبيت**: [GitHub Releases](https://github.com/kmm331752-ai/CommerceCollector/releases/latest) (`CommerceCollector-Setup-1.0.0-x64.exe`، لنظام Windows 10/11 64-bit، ~488.2 ميجابايت)
+- **SHA-256**: `0DE96827E4874EAE6E6704E46ABF680D13835EE026E6039D0152E1FBB6302021`
 - **تفاصيل التحديثات**: راجع **[CHANGELOG.md](./CHANGELOG.md)** لمعرفة ما تم تحديثه في كل إصدار.
 - *ملاحظة: عند ظهور تنبيه SmartScreen انقر «مزيد من المعلومات ← التشغيل على أي حال».*
 

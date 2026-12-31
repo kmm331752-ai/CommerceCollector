@@ -1,3 +1,15 @@
+## v1.0.0 — Global Bilingual Milestone, 18-Shot Gallery & Packaged E2E Closeout (2026-12-31)
+
+> **Installer**: `CommerceCollector-Setup-1.0.0-x64.exe` (`511,903,381` bytes · 488.2 MB)  
+> **SHA-256**: `0DE96827E4874EAE6E6704E46ABF680D13835EE026E6039D0152E1FBB6302021`
+
+### What Changed / 本次更新解析
+- **100% Pure English UI Mode (`en-US`)**: Cleared the last remaining residual Chinese UI strings across Product Library filters & pagination, Asset Library card badges/actions/table columns, Workflow Hub export controls, URL Collection status bar, AI provider selector, and Settings Advanced Hot Backup / Hot-Folder sections.
+- **3 New Real Bilingual Feature Showcases (18-Shot Gallery)**: Added real Windows captures for the **Sourcing Profit & Margin Calculator + Supplier MOQ Tiers**, **Multi-Workspace Project Manager**, and **AI Vision Auto-Tagging & Visual Search Indexing** across the website and all 5 READMEs.
+- **Pillow 14 Compatibility & Expanded Packaged E2E**: Replaced deprecated `Image.getdata()` with `get_flattened_data()` (zero pytest warnings) and expanded the packaged Windows Electron + `engine.exe` E2E test suite to verify Profit Calculator, Multi-Workspace lifecycle, and AI Vision Auto-Tagging end-to-end.
+
+---
+
 # 更新日志与版本更新解析 / Changelog & Update Breakdown
 
 > **每次版本更新规则**：每个版本都会在此记录「**更新解析（本次更新了什么 / 解决了什么痛点 / 升级注意事项）**」，并在 GitHub Releases 同步发布，方便用户快速了解改动。GitHub Releases 自动仅保留**最近 5 个正式发布版本**（更早版本会自动归档清理，历史变更说明仍可在本文档查阅）。  
